@@ -1,0 +1,9 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {PipelineMetrics}=require('../src/core.js');
+test('empty metrics do not invent throughput or exposure latency',()=>{const p=new PipelineMetrics('camera');const s=p.snapshot();assert.equal(s.processedFrames,0);assert.equal(s.averageProcessedFps,null);assert.equal(s.captureToResultMs,null);assert.equal(s.inference,null)});
+test('known rate and latency distributions',()=>{const p=new PipelineMetrics('video');for(let i=0;i<101;i++)assert.equal(p.record(i*40,5+i/10,10+i/10),true);const s=p.snapshot();assert.equal(s.averageProcessedFps,25);assert.equal(s.processedFrames,101);assert.equal(s.elapsedMs,4000);assert.equal(s.inference.p50Ms,10);assert.equal(s.inference.p95Ms,14.5);assert.equal(s.callbackToDecision.maxMs,20)});
+test('bounded latest-sample window; counts all processed frames',()=>{const p=new PipelineMetrics('camera',3);for(let i=0;i<10;i++)p.record(i*20,i,i+1);const s=p.snapshot();assert.equal(s.processedFrames,10);assert.equal(s.latencySampleCount,3);assert.equal(s.inference.p50Ms,8);assert.equal(s.inference.maxMs,9);assert.equal(s.averageProcessedFps,50)});
+test('invalid durations and nonmonotonic clocks rejected without polluting metrics',()=>{const p=new PipelineMetrics('camera');p.record(10,2,3);for(const row of [[9,2,3],[11,4,3],[11,-1,3],[NaN,2,3],[11,2,Infinity]])assert.equal(p.record(...row),false);const s=p.snapshot();assert.equal(s.processedFrames,1);assert.equal(s.rejectedMeasurements,5);assert.equal(s.averageProcessedFps,null)});
+test('same rounded wall timestamp accepted without dividing by zero',()=>{const p=new PipelineMetrics('camera');p.record(5,0,0);p.record(5,0,0);assert.equal(p.snapshot().averageProcessedFps,null);assert.equal(p.snapshot().processedFrames,2)});
