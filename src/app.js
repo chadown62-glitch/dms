@@ -9,14 +9,84 @@ function closeModel(m){try{m?.close();}catch(e){console.warn(e);}}
 function stop(reason='Stopped',state='UNKNOWN'){const prior=engine.output.activeWarning;epoch++;if(frameRequest!==null){video.cancelVideoFrameCallback?.(frameRequest);frameRequest=null;}clearTimeout(timer);clearInterval(watchdog);mode='idle';if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.onended=null;video.onerror=null;video.pause();video.srcObject=null;video.removeAttribute('src');video.load();if(url)URL.revokeObjectURL(url);url=null;closeModel(model);model=null;base=null;samples=null;ctx.clearRect(0,0,canvas.width,canvas.height);$('cameraView').hidden=true;$('simView').hidden=false;$('calibrate').disabled=true;$('fps').textContent='—';$('simObservation').textContent='Idle';$('result').textContent='';engine.reset();const r=engine.fail(reason,state);if(state==='FAULT'&&prior)r.activeWarning=prior;show(r);status(reason);}
 function runSimulation(s){stop();mode='simulation';let id=epoch,t=0,i=0,elapsed=0;status('SIMULATED observations — no camera or AI model.');$('simView').hidden=false;function tick(){if(id!==epoch)return;let [obs,duration,kmh=50]=s.steps[i];$('simObservation').textContent=obs;show(engine.step(obs,t,kmh===null?null:{kmh,atMs:t}));t+=100;elapsed+=100;if(elapsed>=duration){i++;elapsed=0;}if(i===s.steps.length){$('result').textContent=`Expected ${s.expect}; observed ${engine.output.state} — ${s.expect===engine.output.state?'PASS':'FAIL'}`;status('Simulation completed.');return;}timer=setTimeout(tick,100);}tick();}
 function manual(obs){if(mode!=='manual'){stop();mode='manual';status('Manual synthetic observations.');let id=epoch,t=0;function tick(){if(id!==epoch)return;show(engine.step($('manual').value,t,manualSpeed(t)));$('simObservation').textContent=$('manual').value;t+=100;timer=setTimeout(tick,100);}tick();}}
+
+let cameraDiscovery=0;
+function cameraReport(message){$('cameraReport').textContent=message;}
+function cameraConstraints(){
+ const video={width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}};
+ const selected=$('cameraDevice').value;if(selected)video.deviceId={exact:selected};
+ return {video,audio:false};
+}
+async function discoverCameras(){
+ const serial=++cameraDiscovery,select=$('cameraDevice'),previous=select.value;
+ if(!window.isSecureContext||typeof navigator.mediaDevices?.enumerateDevices!=='function'){
+  cameraReport('Device listing unavailable in this browser context. Use an approved secure context.');return;
+ }
+ try{
+  const devices=await navigator.mediaDevices.enumerateDevices();if(serial!==cameraDiscovery)return;
+  const cameras=devices.filter(d=>d.kind==='videoinput'&&typeof d.deviceId==='string'&&d.deviceId);
+  select.replaceChildren(new Option('Browser default',''));
+  cameras.forEach((d,i)=>select.add(new Option(d.label||'Camera '+(i+1),d.deviceId)));
+  if(cameras.some(d=>d.deviceId===previous))select.value=previous;
+  cameraReport(cameras.length+' selectable camera(s) reported. Labels and devices may be hidden until permission is granted; listing alone does not establish compatibility.');
+ }catch(e){if(serial===cameraDiscovery)cameraReport('Device listing failed. Check browser permissions.');}
+}
+function describeCamera(tr){
+ const s=tr.getSettings?.()||{};
+ const w=Number.isFinite(s.width)?s.width:video.videoWidth,h=Number.isFinite(s.height)?s.height:video.videoHeight;
+ const rate=Number.isFinite(s.frameRate)?'; negotiated '+s.frameRate+' fps':'';
+ return (w>0&&h>0?w+' × '+h+' RGB video pixels':'resolution unavailable')+rate;
+}
+async function probeCamera(){
+ stop();cameraDiscovery++;const id=epoch;mode='probe-loading';
+ if(!window.isSecureContext||typeof navigator.mediaDevices?.getUserMedia!=='function'||typeof video.requestVideoFrameCallback!=='function'){
+  stop('Camera probe unavailable in this browser context.','FAULT');cameraReport('Probe blocked: camera API or frame callbacks unavailable.');return;
+ }
+ cameraReport('Probe running: waiting for camera permission; no external model or inference.');
+ const fail=(message)=>{if(id===epoch){stop(message,'FAULT');cameraReport('Probe failed: '+message);}};
+ timer=setTimeout(()=>fail('Camera probe timed out.'),15000);
+ try{
+  const candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());
+  if(id!==epoch){candidate.getTracks().forEach(tr=>tr.stop());return;}
+  stream=candidate;const tracks=stream.getVideoTracks();
+  if(tracks.length!==1){fail('Expected exactly one video track.');return;}
+  const tr=tracks[0];
+  tr.addEventListener('ended',()=>fail('Camera disconnected.'));
+  tr.addEventListener('mute',()=>fail('Camera track muted.'));
+  video.srcObject=stream;
+  await video.play();if(id!==epoch)return;
+  mode='probe';$('cameraView').hidden=false;$('simView').hidden=true;
+  status('Checking decoded camera frames; attention inference is disabled.');
+  let count=0,last=-1;
+  function onFrame(now,metadata){
+   frameRequest=null;if(id!==epoch)return;
+   try{
+    const stamp=metadata.mediaTime*1000;
+    if(!Number.isFinite(stamp)||stamp<0||stamp<last){fail('Invalid or backwards probe timestamp.');return;}
+    if(stamp!==last){
+     if(video.videoWidth>0&&video.videoHeight>0){count=last>=0&&stamp-last>DMS.DEFAULTS.maxGapMs?1:count+1;}
+     else count=0;
+     last=stamp;
+    }
+    if(count>=3){
+     const result=describeCamera(tr);stop('Camera probe completed; stream released.');
+     cameraReport('Probe passed: 3 distinct decoded frames; '+result+'. Stream released. Not a performance or vision-accuracy test.');return;
+    }
+    frameRequest=video.requestVideoFrameCallback(onFrame);
+   }catch(e){fail('Unable to inspect decoded frames.');}
+  }
+  frameRequest=video.requestVideoFrameCallback(onFrame);
+ }catch(e){fail('Camera access or playback failed ('+(e?.name||'Error')+').');}
+}
+
 const SDK='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21';const MODEL='https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 async function start(kind,file){stop();const id=epoch;mode='loading';if(!$('consent').checked){stop('Please approve the external model download first.','FAULT');return;}if(typeof video.requestVideoFrameCallback!=='function'){stop('Browser does not support verified video-frame callbacks. Try a newer approved browser.','FAULT');return;}if(kind==='camera'&&(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)){stop('Camera API unavailable. Use approved HTTPS or localhost; local file access varies by browser.','FAULT');return;}
  status('Loading pinned vision runtime and model. No camera opened yet.');let loaded;let timeout=setTimeout(()=>{if(id===epoch)stop('Model startup timed out. Check network and retry.','FAULT');},45000);try{
  const {FilesetResolver,FaceLandmarker}=await import(SDK+'/vision_bundle.mjs');if(id!==epoch)return;
  const resolver=await FilesetResolver.forVisionTasks(SDK+'/wasm');if(id!==epoch)return;
  loaded=await FaceLandmarker.createFromOptions(resolver,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'VIDEO',numFaces:2,minFaceDetectionConfidence:.65,minFacePresenceConfidence:.65,minTrackingConfidence:.65});if(id!==epoch){closeModel(loaded);return;}model=loaded;loaded=null;
- status(kind==='camera'?'Waiting for camera permission…':'Preparing local video…');if(kind==='camera'){let candidate=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}},audio:false});if(id!==epoch){candidate.getTracks().forEach(t=>t.stop());return;}stream=candidate;for(const tr of stream.getVideoTracks()){tr.addEventListener('ended',()=>{if(id===epoch)stop('Camera disconnected.','FAULT');});tr.addEventListener('mute',()=>{if(id===epoch)stop('Camera track muted. Restart required.','FAULT');});}video.srcObject=stream;}else{url=URL.createObjectURL(file);video.src=url;}
- await video.play();if(id!==epoch)return;mode=kind;lastFrame=performance.now();lastMedia=-1;lastInference=0;stalled=false;$('cameraView').hidden=false;$('simView').hidden=true;$('calibrate').disabled=false;status('Look straight at the intended forward reference and select Calibrate. Stationary test only.');unknown('Calibration required');
+ status(kind==='camera'?'Waiting for camera permission…':'Preparing local video…');if(kind==='camera'){let candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());if(id!==epoch){candidate.getTracks().forEach(t=>t.stop());return;}stream=candidate;for(const tr of stream.getVideoTracks()){tr.addEventListener('ended',()=>{if(id===epoch)stop('Camera disconnected.','FAULT');});tr.addEventListener('mute',()=>{if(id===epoch)stop('Camera track muted. Restart required.','FAULT');});}video.srcObject=stream;}else{url=URL.createObjectURL(file);video.src=url;}
+ await video.play();if(id!==epoch)return;if(kind==='camera')cameraReport('Last live acquisition: '+describeCamera(stream.getVideoTracks()[0])+'. Not a hardware qualification.');mode=kind;lastFrame=performance.now();lastMedia=-1;lastInference=0;stalled=false;$('cameraView').hidden=false;$('simView').hidden=true;$('calibrate').disabled=false;status('Look straight at the intended forward reference and select Calibrate. Stationary test only.');unknown('Calibration required');
  const interrupt=(reason)=>{engine.prev='unknown';engine.run=0;engine.episodeFactor=null;engine.recovery=0;show(engine.fail(reason,'FAULT'));};
  watchdog=setInterval(()=>{if(id===epoch&&performance.now()-lastFrame>500&&!stalled){stalled=true;samples=null;base=null;interrupt('No fresh frames; recalibration required');$('fps').textContent='—';status('Frame stream stalled. Recalibrate when frames resume.');}},100);
  function loop(now,metadata){frameRequest=null;if(id!==epoch)return;try{
@@ -36,4 +106,4 @@ async function start(kind,file){stop();const id=epoch;mode='loading';if(!$('cons
  video.onended=()=>{if(id===epoch)stop('Recording completed.');};video.onerror=()=>{if(id===epoch)stop('Video source failed.','FAULT');};frameRequest=video.requestVideoFrameCallback(loop);
 
  }catch(e){if(id===epoch)stop('Cannot start vision: '+e.message,'FAULT');else if(loaded)closeModel(loaded);}finally{clearTimeout(timeout);}}
-$('speed').oninput=()=>{$('speedValue').textContent=$('speed').value+' km/h';};$('run').onclick=()=>runSimulation(DMS.scenarios[Number($('scenario').value)]);$('manual').onchange=()=>manual();$('manualStart').onclick=()=>manual();$('stop').onclick=()=>stop();$('live').onclick=()=>start('camera');$('file').onchange=e=>{let f=e.target.files[0];if(f)start('video',f);e.target.value='';};$('calibrate').onclick=()=>{if(!['camera','video'].includes(mode))return;base=null;samples=[];calStart=null;engine.prev='unknown';engine.run=0;engine.episodeFactor=null;engine.recovery=0;show(engine.fail('Calibration in progress'));status('Hold a natural forward gaze for at least 2 seconds.');};$('export').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify({prototype:'0.3.0',events:[...log].reverse()},null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='dms-events.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='idle')stop('Paused because page became hidden. Restart required.','FAULT');});window.addEventListener('pagehide',()=>{if(mode!=='idle')stop('Page closed.');});for(let i=0;i<DMS.scenarios.length;i++)$('scenario').add(new Option(DMS.scenarios[i].name,i));show(engine.output);
+$('speed').oninput=()=>{$('speedValue').textContent=$('speed').value+' km/h';};$('run').onclick=()=>runSimulation(DMS.scenarios[Number($('scenario').value)]);$('manual').onchange=()=>manual();$('manualStart').onclick=()=>manual();$('stop').onclick=()=>{const probing=mode==='probe'||mode==='probe-loading';stop();if(probing)cameraReport('Probe cancelled; any late camera stream will be released.');};$('live').onclick=()=>start('camera');$('discoverCameras').onclick=()=>discoverCameras();$('probeCamera').onclick=()=>probeCamera();$('file').onchange=e=>{let f=e.target.files[0];if(f)start('video',f);e.target.value='';};$('calibrate').onclick=()=>{if(!['camera','video'].includes(mode))return;base=null;samples=[];calStart=null;engine.prev='unknown';engine.run=0;engine.episodeFactor=null;engine.recovery=0;show(engine.fail('Calibration in progress'));status('Hold a natural forward gaze for at least 2 seconds.');};$('export').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify({prototype:'0.3.0',events:[...log].reverse()},null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='dms-events.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='idle')stop('Paused because page became hidden. Restart required.','FAULT');});window.addEventListener('pagehide',()=>{if(mode!=='idle')stop('Page closed.');});for(let i=0;i<DMS.scenarios.length;i++)$('scenario').add(new Option(DMS.scenarios[i].name,i));show(engine.output);

@@ -18,3 +18,6 @@ Live vision uses MediaPipe Tasks Vision 0.10.21 via jsDelivr and Face Landmarker
 
 ## Change control
 Use Jira work-item keys in branches and PRs. Record affected requirements, verification evidence and limitations. Do not mark requirements accepted without review. Core tests and build reproducibility are checked by CI; hardware and vision tests require independent evidence.
+
+### Camera preflight (SCRUM-18 / SCRUM-19)
+In an approved secure context, use **List cameras**, choose a device, then **Probe camera**. This explicitly requests video access without an external model, checks three distinct decoded frames and releases the stream. Device labels can be withheld before permission; selecting a device requests that exact browser-visible ID, without silently falling back. This is a local connectivity check, not Femto Bolt qualification, latency measurement or vision validation. Device identifiers are not exported. A human must still record the actual hardware/OS/browser configuration and execute TC-18 on the bench.

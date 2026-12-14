@@ -39,6 +39,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: python build.py
       - run: python tests/browser_test.py
+      - run: python tests/camera_preflight_test.py
       - run: python tests/vision_adapter_test.py
       - run: python tests/speed_browser_test.py
       - run: python tests/recorded_video_test.py
