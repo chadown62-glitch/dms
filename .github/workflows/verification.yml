@@ -22,6 +22,9 @@ jobs:
           python-version: '3.12'
       - run: python build.py
       - run: git diff --exit-code -- DMS.html
+      - name: Check one-click launcher (macOS and Linux)
+        if: runner.os != 'Windows'
+        run: bash Launch_DMS.command --check
       - run: node --test tests/core.test.cjs tests/speed.test.cjs
   browser-and-mutation:
     runs-on: ubuntu-24.04
