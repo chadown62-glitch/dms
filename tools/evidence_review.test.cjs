@@ -1,0 +1,12 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {analyze}=require('./evidence_review.cjs');
+const event=(ms,state='FORWARD',warning=null,mode='camera')=>({time:new Date(100000+ms).toISOString(),state,activeWarning:warning,mode,speedStatus:'UNAVAILABLE'});
+test('empty export does not produce invented accuracy',()=>{const r=analyze({events:[]});assert.equal(r.spanMs,0);assert.equal(r.accuracy,null);assert.equal(r.verdict,'REVIEW_REQUIRED')});
+test('retained warning is not onset; recovery counted once',()=>{const r=analyze({events:[event(0,'UNKNOWN','DISTRACTED'),event(100,'DISTRACTED','DISTRACTED'),event(600),event(800,'DISTRACTED','DISTRACTED'),event(1000)]});const c=r.byMode.camera;assert.equal(c.warningOnsets,1);assert.equal(c.verifiedRecoveryTransitions,2);assert.equal(c.activeWarningMs.DISTRACTED,800);assert.equal(c.stateMs.UNKNOWN,100);assert.equal(c.unknownPercent,10)});
+test('excludes cross-mode intervals and unknown final duration',()=>{const r=analyze({events:[event(0),event(100,'UNKNOWN'),event(500,'FORWARD',null,'simulation'),event(700,'UNKNOWN',null,'simulation')]});assert.equal(r.spanMs,700);assert.equal(r.modeBoundaryMs,400);assert.equal(r.byMode.camera.representedMs,100);assert.equal(r.byMode.simulation.representedMs,200)});
+test('does not silently reorder timestamps',()=>{assert.throws(()=>analyze({events:[event(100),event(0)]}),/chronological/)});
+test('malformed state or warning rejected',()=>{assert.throws(()=>analyze({events:[event(0,'bogus')]}));assert.throws(()=>analyze({events:[event(0,'FORWARD','bad')]}))});
+test('capped log marked and private fields omitted',()=>{const r=analyze({events:Array.from({length:100},(_,i)=>({...event(i*30),participant:'private'})),calibration:{validSamples:51,validMs:2021,private:'secret'}});assert.equal(r.retainedLogPossiblyTruncated,true);assert.equal(r.calibration.validSamples,51);assert.equal(JSON.stringify(r).includes('secret'),false);assert.equal(JSON.stringify(r).includes('private'),false)});
+test('equal timestamps contribute no duration',()=>{const r=analyze({events:[event(0),event(0,'UNKNOWN'),event(100)]});assert.equal(r.byMode.camera.stateMs.UNKNOWN,100);assert.equal(r.byMode.camera.unknownPercent,100)});
