@@ -25,7 +25,7 @@ jobs:
       - name: Check one-click launcher (macOS and Linux)
         if: runner.os != 'Windows'
         run: bash Launch_DMS.command --check
-      - run: node --test tests/core.test.cjs tests/speed.test.cjs tests/calibration_window.test.cjs tests/observation_metrics.test.cjs
+      - run: node --test tests/core.test.cjs tests/speed.test.cjs tests/calibration_window.test.cjs tests/observation_metrics.test.cjs tests/geometry_stress.test.cjs
   browser-and-mutation:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
