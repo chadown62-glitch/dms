@@ -134,7 +134,7 @@ async function start(kind,file){stop();const id=epoch;mode='loading';if(!$('cons
  loaded=await FaceLandmarker.createFromOptions(resolver,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'VIDEO',numFaces:2,minFaceDetectionConfidence:.65,minFacePresenceConfidence:.65,minTrackingConfidence:.65});if(id!==epoch){closeModel(loaded);return;}model=loaded;loaded=null;
  status(kind==='camera'?'Waiting for camera permission…':'Preparing local video…');if(kind==='camera'){let candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());if(id!==epoch){candidate.getTracks().forEach(t=>t.stop());return;}stream=candidate;for(const tr of stream.getVideoTracks()){tr.addEventListener('ended',()=>{if(id===epoch)stop('Camera disconnected.','FAULT');});tr.addEventListener('mute',()=>{if(id===epoch)stop('Camera track muted. Restart required.','FAULT');});}revealVideo();video.srcObject=stream;}else{revealVideo();url=URL.createObjectURL(file);video.src=url;}
  await video.play();if(id!==epoch)return;if(kind==='camera')cameraReport('Last live acquisition: '+describeCamera(stream.getVideoTracks()[0])+'. Not a hardware qualification.');mode=kind;observationMetrics=new DMS.ObservationMetrics();calibrationSummary=null;$('calibrationReport').textContent='No calibration attempt yet.';$('quality').textContent='Waiting for observations…';lastFrame=performance.now();lastMedia=-1;lastInference=0;stalled=false;$('cameraView').hidden=false;$('simView').hidden=true;$('calibrate').disabled=false;status('Look straight at the intended forward reference and select Calibrate. Stationary test only.');unknown('Calibration required');
- const readClock=cameraFrameClock(kind==='camera');
+ const readClock=cameraFrameClock(kind==='camera');let frameWidth=null,frameHeight=null;
  const interrupt=(reason)=>{engine.prev='unknown';engine.run=0;engine.episodeFactor=null;engine.recovery=0;show(engine.fail(reason,'FAULT'));};
  watchdog=setInterval(()=>{if(id===epoch&&performance.now()-lastFrame>500&&!stalled){stalled=true;samples=null;base=null;observationMetrics?.interrupt();$('quality').textContent='Frame stream stalled';interrupt('No fresh frames; recalibration required');$('fps').textContent='—';ctx.clearRect(0,0,canvas.width,canvas.height);status('Frame stream stalled. Recalibrate when frames resume.');}},100);
  function loop(now,metadata){frameRequest=null;if(id!==epoch)return;try{
@@ -145,6 +145,14 @@ async function start(kind,file){stop();const id=epoch;mode='loading';if(!$('cons
   const wall=performance.now(),gap=lastMedia>=0&&(media-lastMedia>DMS.DEFAULTS.maxGapMs||wall-lastFrame>500);
   if(gap||stalled){base=null;samples=null;observationMetrics?.interrupt();interrupt('Frame discontinuity; recalibration required');status('Frame stream interrupted. Recalibrate.');}
   stalled=false;lastMedia=media;lastFrame=wall;
+  const w=video.videoWidth,h=video.videoHeight;
+  if(!Number.isInteger(w)||!Number.isInteger(h)||w<=0||h<=0)throw Error('Invalid decoded frame dimensions.');
+  if(frameWidth!==null&&(w!==frameWidth||h!==frameHeight)){
+   base=null;samples=null;observationMetrics?.interrupt();
+   interrupt('Frame dimensions changed; recalibration required');
+   status('Video resolution changed. Recalibrate.');
+  }
+  frameWidth=w;frameHeight=h;
   const result=model.detectForVideo(video,media);const faces=result.faceLandmarks||[];const f=faces.length===1?DMS.features(faces[0],video.videoWidth,video.videoHeight):null;
   if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){canvas.width=video.videoWidth;canvas.height=video.videoHeight;}else ctx.clearRect(0,0,canvas.width,canvas.height);
   if(f){ctx.fillStyle='#51e4c4';for(const p of faces[0]){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;ctx.beginPath();ctx.arc(p.x*canvas.width,p.y*canvas.height,1.3,0,Math.PI*2);ctx.fill();}}

@@ -11,7 +11,7 @@ export const FaceLandmarker={createFromOptions:async()=>({close(){window.closedM
 init='''window.inferenceTimes=[];window.closedModels=0;window.faceCount=1;window.away=false;window.failInference=false;window.stoppedTracks=0;window.permissionMode='allow';window.pendingPermission=null;window.frameCb=null;let id=0;
 Object.defineProperty(window,'isSecureContext',{value:true});
 Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>{const tr=new EventTarget();tr.stop=()=>window.stoppedTracks++;window.track=tr;let stream={getTracks:()=>[tr],getVideoTracks:()=>[tr]};if(window.permissionMode==='deny')return Promise.reject(Error('permission denied'));if(window.permissionMode==='pending')return new Promise(r=>window.pendingPermission=()=>r(stream));return Promise.resolve(stream);}}});
-const v=HTMLVideoElement.prototype;Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});Object.defineProperty(v,'videoWidth',{get(){return 640}});Object.defineProperty(v,'videoHeight',{get(){return 480}});v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=cb=>{window.frameCb=cb;return ++id};v.cancelVideoFrameCallback=()=>{window.frameCb=null};window.testClock=0;Object.defineProperty(v,'currentTime',{get(){return window.testClock;},set(x){window.testClock=x;}});window.frame=(t,p,c,pt)=>{let cb=window.frameCb;if(!cb)throw Error('no callback');window.frameCb=null;if(c!==undefined)testClock=c/1000;cb(performance.now(),{mediaTime:t/1000,presentedFrames:p,presentationTime:pt});};'''
+const v=HTMLVideoElement.prototype;Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});window.frameWidth=640;window.frameHeight=480;Object.defineProperty(v,'videoWidth',{get(){return window.frameWidth}});Object.defineProperty(v,'videoHeight',{get(){return window.frameHeight}});v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=cb=>{window.frameCb=cb;return ++id};v.cancelVideoFrameCallback=()=>{window.frameCb=null};window.testClock=0;Object.defineProperty(v,'currentTime',{get(){return window.testClock;},set(x){window.testClock=x;}});window.frame=(t,p,c,pt)=>{let cb=window.frameCb;if(!cb)throw Error('no callback');window.frameCb=null;if(c!==undefined)testClock=c/1000;cb(performance.now(),{mediaTime:t/1000,presentedFrames:p,presentationTime:pt});};'''
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').is_file() else None),args=['--no-sandbox'])
     page=browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -76,5 +76,21 @@ with sync_playwright() as p:
     assert metrics['reasons']['multiple_faces']==1 and metrics['frames']==24 and not metrics['groundTruth'],metrics
     page.locator('#stop').click();expect(page.locator('#quality')).to_have_text('Not observing')
     print('PASS: observation diagnostics and session counters are separate from decisions')
+    page.evaluate('window.faceCount=1;window.away=false')
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,2200);expect(state).to_have_text('FORWARD')
+    page.evaluate('window.away=true');frames(2300,5300);expect(state).to_have_text('DISTRACTED')
+    page.evaluate('window.frameWidth=1280;window.frameHeight=960;window.away=false');frames(5400,5400)
+    expect(msg).to_contain_text('resolution changed');expect(state).to_have_text('UNKNOWN');expect(warn).to_contain_text('DISTRACTED')
+    frames(5500,6200);expect(state).to_have_text('UNKNOWN');expect(warn).to_contain_text('DISTRACTED')
+    page.locator('#calibrate').click();frames(6300,8300);expect(state).not_to_have_text('FORWARD')
+    frames(8400,8800);expect(state).to_have_text('FORWARD')
+    page.locator('#stop').click();page.evaluate('window.frameWidth=640;window.frameHeight=480')
+    print('PASS: resolution change invalidates active calibration and retains warning until verified recovery')
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,1200)
+    page.evaluate('window.frameWidth=1280;window.frameHeight=960');frames(1300,1300)
+    expect(msg).to_contain_text('resolution changed');frames(1400,4000);expect(state).to_have_text('UNKNOWN')
+    page.locator('#calibrate').click();frames(4100,6100);expect(state).to_have_text('FORWARD')
+    page.evaluate('window.frameWidth=0');frames(6200,6200);expect(state).to_have_text('FAULT');expect(msg).to_contain_text('Invalid decoded frame dimensions')
+    print('PASS: resolution change cancels in-progress calibration and invalid dimensions fail closed')
     assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
     browser.close()
