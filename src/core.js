@@ -1,0 +1,109 @@
+/* DMS prototype. Deterministic decision logic, independent of input source. */
+(function(root){
+'use strict';
+const DEFAULTS=Object.freeze({potentialMs:2000,warningMs:3000,criticalMs:5000,closureMs:1500,maxGapMs:350,windowMs:10000,cumulativeMs:5000,recoveryMs:500});
+// Experimental speed profile: scale the original 50 km/h thresholds. No vehicle speed inference from the camera.
+const SPEED_POINTS=Object.freeze([[0,1.5],[30,7/6],[50,1],[90,2/3],[130,.5]].map(Object.freeze));
+function speedPolicy(sample,t){
+ const valid=!!sample&&Number.isFinite(sample.kmh)&&sample.kmh>=0&&sample.kmh<=350&&Number.isFinite(sample.atMs)&&sample.atMs>=0&&Number.isFinite(t)&&sample.atMs<=t&&t-sample.atMs<=500;
+ if(!valid)return {kmh:null,status:'UNAVAILABLE',factor:.5};
+ const v=sample.kmh;let factor=.5;
+ for(let i=1;i<SPEED_POINTS.length;i++){const [a,x]=SPEED_POINTS[i-1],[b,y]=SPEED_POINTS[i];if(v<=b){factor=x+(y-x)*(v-a)/(b-a);break;}}
+ return {kmh:v,status:'AVAILABLE',factor};
+}
+const OBS=new Set(['forward','away','closed','unknown','fault','glance']);
+class Engine {
+ constructor(config={}){
+  this.cfg=Object.freeze({...DEFAULTS,...config}); const c=this.cfg;
+  if(Object.keys(c).some(k=>!(k in DEFAULTS))||Object.values(c).some(v=>!Number.isFinite(v)||v<=0)||!(c.potentialMs<c.warningMs&&c.warningMs<c.criticalMs&&c.cumulativeMs<=c.windowMs))throw Error('Invalid rule configuration');
+  this.reset();
+ }
+ reset(){this.speed=speedPolicy(null,0);this.episodeFactor=null;this.last=null;this.prev='unknown';this.run=0;this.intervals=[];this.recovery=0;this.latched=null;this.output={state:'UNKNOWN',reason:'Awaiting observations',awayMs:0,closureMs:0,cumulativeMs:0,activeWarning:null,...this.speedInfo()};return this.output;}
+ speedInfo(){const c=this.cfg,f=this.episodeFactor??this.speed.factor;const windowFactor=this.intervals.reduce((m,i)=>Math.min(m,i[2]),this.speed.factor);return {speedKmh:this.speed.kmh,speedStatus:this.speed.status,warningMs:Math.round(c.warningMs*f),potentialMs:Math.round(c.potentialMs*f),criticalMs:Math.round(c.criticalMs*f),cumulativeLimitMs:Math.round(c.cumulativeMs*windowFactor)};}
+ step(obs,t,speedSample){
+  this.speed=speedPolicy(speedSample,t);
+  if(!Number.isFinite(t)||t<0||(this.last!==null&&t<=this.last)){this.prev='unknown';this.run=0;this.episodeFactor=null;this.recovery=0;return this.fail('Invalid or non-monotonic timestamp','FAULT');}
+  if(!OBS.has(obs))obs='unknown';
+  const c=this.cfg,dt=this.last===null?0:t-this.last;
+  const group=o=>o==='glance'?'away':o;
+  const g=group(obs),prev=group(this.prev);
+  const gap=dt>c.maxGapMs;
+  if(gap||obs==='fault'||obs==='unknown'){
+   this.last=t;this.prev='unknown';this.run=0;this.recovery=0;this.episodeFactor=null;
+   this.intervals=this.intervals.filter(([,b])=>b>t-c.windowMs);
+   return this.fail(gap?'Frame gap exceeded; continuous evidence reset':obs==='fault'?'Input fault':'Insufficient observation',obs==='fault'?'FAULT':'UNKNOWN',t);
+  }
+  // Only count consecutive verified observations, merging equivalent off-center labels.
+  if(g==='away')this.episodeFactor=prev==='away'?Math.min(this.episodeFactor??this.speed.factor,this.speed.factor):this.speed.factor;else this.episodeFactor=null;
+  if(g===prev){this.run+=dt;if(g==='away')this.intervals.push([t-dt,t,this.episodeFactor]);}else this.run=0;
+  this.intervals=this.intervals.filter(([,b])=>b>t-c.windowMs);
+  const cumulative=this.total(t);
+  this.recovery=g==='forward'?(prev==='forward'?this.recovery+dt:0):0;
+  const limits=this.speedInfo();
+  let state,reason;
+  if(g==='closed'&&this.run>=c.closureMs){state='EYE_CLOSURE';reason='Prolonged eye closure proxy';}
+  else if(g==='away'&&this.run>=limits.criticalMs){state='CRITICAL';reason='Continuous off-center observation';}
+  else if(g==='away'&&this.run>=limits.warningMs){state='DISTRACTED';reason='Continuous off-center observation';}
+  else if(cumulative>=limits.cumulativeLimitMs&&g!=='forward'){state='DISTRACTED';reason='Cumulative off-center observation';}
+  else if(g==='away'&&this.run>=limits.potentialMs){state='POTENTIAL';reason='Sustained off-center observation';}
+  else if(g==='closed'){state='MONITORING';reason='Eye closure below threshold';}
+  else if(obs==='glance'){state='NORMAL_GLANCE';reason='Simulated driving-related glance; context supplied';}
+  else if(g==='away'){state='MONITORING';reason='Off-center observation below threshold';}
+  else {state='FORWARD';reason='Forward visual proxy only';}
+  const rank={DISTRACTED:1,CRITICAL:2,EYE_CLOSURE:1};
+  if(rank[state]){if(!this.latched||rank[state]>=rank[this.latched.state])this.latched={state,reason};}
+  if(this.recovery>=c.recoveryMs)this.latched=null;
+  if(this.latched&&(!rank[state]||rank[state]<rank[this.latched.state])){state=this.latched.state;reason='Warning retained until forward recovery';}
+  this.prev=obs;this.last=t;
+  return this.output={state,reason,awayMs:g==='away'?this.run:0,closureMs:g==='closed'?this.run:0,cumulativeMs:cumulative,activeWarning:this.latched?.state??null,...this.speedInfo()};
+ }
+ total(t){return this.intervals.reduce((s,[a,b])=>s+Math.max(0,b-Math.max(a,t-this.cfg.windowMs)),0);}
+ fail(reason,state='UNKNOWN',t=this.last){return this.output={state,reason,awayMs:0,closureMs:0,cumulativeMs:t===null?0:this.total(t),activeWarning:this.latched?.state??null,...this.speedInfo()};}
+}
+// All geometry in pixel-equivalent coordinates; ratios are calibrated proxies, not physical gaze angles.
+function features(lm,w,h){
+ if(!Array.isArray(lm)||lm.length<478||!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return null;
+ const ids=[33,133,159,145,468,362,263,386,374,473,1,234,454,10,152];
+ if(ids.some(i=>!lm[i]||!Number.isFinite(lm[i].x)||!Number.isFinite(lm[i].y)||lm[i].x<0||lm[i].x>1||lm[i].y<0||lm[i].y>1))return null;
+ const p=i=>({x:lm[i].x*w,y:lm[i].y*h}),sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),dot=(a,b)=>a.x*b.x+a.y*b.y, norm=a=>Math.hypot(a.x,a.y),mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+ const l=p(234),r=p(454),top=p(10),bottom=p(152),nose=p(1),axis=sub(r,l),fw=norm(axis);if(fw<w*.10)return null;
+ const ux={x:axis.x/fw,y:axis.y/fw},uy={x:-ux.y,y:ux.x};const fh=dot(sub(bottom,top),uy);if(fh<h*.10||fh/fw<.45||fh/fw>2.5)return null;
+ function eye(a,b,u,d,i){const A=p(a),B=p(b),U=p(u),D=p(d),I=p(i),v=sub(B,A),ew=norm(v);if(ew<fw*.09)return null;const ex={x:v.x/ew,y:v.y/ew},ey={x:-ex.y,y:ex.x},op=dot(sub(D,U),ey)/ew;if(op<0||op>.65)return null;return {open:op,x:dot(sub(I,mid(A,B)),ex)/ew,y:dot(sub(I,mid(U,D)),ey)/ew};}
+ const a=eye(33,133,159,145,468),b=eye(362,263,386,374,473);if(!a||!b)return null;
+ return {headX:dot(sub(nose,mid(l,r)),ux)/fw,headY:dot(sub(nose,top),uy)/fh,eyeX:(a.x+b.x)/2,eyeY:(a.y+b.y)/2,openA:a.open,openB:b.open,eyeDiff:Math.abs(a.x-b.x)};
+}
+const KEYS=['headX','headY','eyeX','eyeY','openA','openB','eyeDiff'];
+const valid=f=>!!f&&KEYS.every(k=>Number.isFinite(f[k]))&&Math.abs(f.headX)<=.75&&f.headY>=0&&f.headY<=1&&Math.abs(f.eyeX)<=.75&&Math.abs(f.eyeY)<=.5&&f.openA>=0&&f.openA<=.65&&f.openB>=0&&f.openB<=.65&&f.eyeDiff>=0&&f.eyeDiff<=1.5;
+function calibrate(samples){
+ if(!Array.isArray(samples)||samples.length<20||samples.some(f=>!valid(f)||f.openA<.11||f.openB<.11||f.eyeDiff>.15))return null;
+ const base={};for(const k of KEYS){const v=samples.map(f=>f[k]).sort((a,b)=>a-b);base[k]=v[Math.floor(v.length/2)];if(k.startsWith('head')||k.startsWith('eye')){if(v[v.length-1]-v[0]>.07)return null;}}
+ return base;
+}
+function classify(f,base){
+ if(!valid(f)||!valid(base)||base.openA<.11||base.openB<.11)return 'unknown';
+ if(f.openA<base.openA*.43&&f.openB<base.openB*.43)return 'closed';
+ if(f.openA<base.openA*.55||f.openB<base.openB*.55||f.eyeDiff>.17)return 'unknown';
+ const d=k=>Math.abs(f[k]-base[k]);
+ if(d('headX')>.10||d('headY')>.075||d('eyeX')>.15||d('eyeY')>.065)return 'away';
+ if(d('headX')>.075||d('headY')>.055||d('eyeX')>.11||d('eyeY')>.05)return 'unknown';
+ return 'forward';
+}
+const scenarios=[
+ {name:'Forward',steps:[['forward',6000]],expect:'FORWARD'},
+ {name:'Brief mirror glance (simulated context)',steps:[['forward',1000],['glance',1000],['forward',1000]],expect:'FORWARD'},
+ {name:'Sustained off-center gaze',steps:[['forward',1000],['away',3500]],expect:'DISTRACTED'},
+ {name:'Prolonged off-center gaze',steps:[['forward',1000],['away',5500]],expect:'CRITICAL'},
+ {name:'Repeated short glances',steps:[['away',1900],['forward',700],['away',1900],['forward',700],['away',1900]],expect:'DISTRACTED'},
+ {name:'Brief blink',steps:[['forward',1000],['closed',200],['forward',1000]],expect:'FORWARD'},
+ {name:'Prolonged eye closure',steps:[['forward',1000],['closed',1800]],expect:'EYE_CLOSURE'},
+ {name:'Face lost during warning',steps:[['away',3500],['unknown',1000]],expect:'UNKNOWN'},
+ {name:'Camera failure',steps:[['forward',1000],['fault',1000]],expect:'FAULT'},
+ {name:'Warning recovery',steps:[['away',3500],['forward',1000]],expect:'FORWARD'},
+ {name:'Low speed: 30 km/h, 3 seconds away',steps:[['away',3100,30]],expect:'POTENTIAL'},
+ {name:'High speed: 130 km/h, 2 seconds away',steps:[['away',2100,130]],expect:'DISTRACTED'},
+ {name:'Acceleration during distraction: 30 to 130 km/h',steps:[['away',2000,30],['away',100,130]],expect:'DISTRACTED'},
+ {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
+ {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
+];
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,classify,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+})(globalThis);

@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+node_modules/
+.env
+.env.*
+*.log
+*.mp4
+*.mov
+*.webm
+recordings/
+private/
