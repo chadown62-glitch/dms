@@ -16,4 +16,11 @@ with TemporaryDirectory() as d:
         browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').is_file() else None),args=['--no-sandbox']);page=browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(injected)
         page.locator('#speedAvailable').check();page.locator('#consent').check();page.locator('#file').set_input_files(f);expect(page.locator('#calibrate')).to_be_enabled(timeout=4000);page.locator('#calibrate').click();expect(page.locator('#state')).to_have_text('FORWARD',timeout=4000);print('PASS: generated video decoded and calibrated using actual frame callbacks',flush=True)
         expect(page.locator('#state')).to_have_text('DISTRACTED',timeout=6000);times=page.evaluate('inferenceTimes');assert len(times)>=50 and all(b>a for a,b in zip(times,times[1:]));assert times[-1]>=6500;print(f'PASS: warning on actual media timeline; {len(times)} strictly increasing processed frame times',flush=True)
-        expect(page.locator('#message')).to_have_text('Recording completed.',timeout=4000);assert page.evaluate('closedModels')==1;assert not errors,errors;print('PASS: video completion closes model and returns to idle',flush=True);browser.close()
+        expect(page.locator('#message')).to_have_text('Recording completed.',timeout=4000);assert page.evaluate('closedModels')==1;assert not errors,errors;print('PASS: video completion closes model and returns to idle',flush=True)
+        with page.expect_download() as d:page.locator('#export').click()
+        import json
+        events=json.loads(Path(d.value.path()).read_text())['events']
+        assert any(e['mode']=='video' and e['state']=='DISTRACTED' and e['speedSource']=='synthetic' for e in events),events
+        assert not any(e['mode']=='camera' for e in events),events
+        print('PASS: decoded video warning has recorded-video source')
+        browser.close()

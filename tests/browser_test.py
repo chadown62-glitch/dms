@@ -25,7 +25,7 @@ with sync_playwright() as p:
     print('PASS: vision requires explicit network consent; no HTTP requests in simulation')
     with page.expect_download() as d:page.locator('#export').click()
     import json
-    data=json.loads(Path(d.value.path()).read_text()); assert any(e['state']=='DISTRACTED' for e in data['events'])
+    data=json.loads(Path(d.value.path()).read_text()); assert any(e['state']=='DISTRACTED' and e['mode']=='simulation' and e['speedSource']=='synthetic' for e in data['events']);assert all(e['reason'] and e['time'] for e in data['events'])
     print('PASS: event log export contains simulated warning')
     assert not errors,errors
     print('PASS: no uncaught browser errors')

@@ -3,7 +3,7 @@ Experimental, stationary desk/simulator demonstration only. **Not a validated au
 
 ## Run
 Open DMS.html in a compatible browser. Offline simulation needs no account, camera, administrator rights or network. Select a scenario and run it, or use manual observations and simulated speed.
-For camera testing, use a supported secure browser context and authorized hardware with consenting participants. The runtime and model downloads require explicit consent. Real vision accuracy, Femto Bolt compatibility and Safari compatibility have not been established. If available, serve locally using `python3 -m http.server 8000 --bind 127.0.0.1`, then open http://localhost:8000/DMS.html. No security bypasses.
+For camera testing, use a supported secure browser context and authorized hardware with consenting participants. The runtime and model downloads require explicit consent. An operator stationary smoke test demonstrated Femto Bolt RGB acquisition, facial landmark tracking and calibration in Safari using an experimental presentation clock. This is not a hardware qualification or proof of vision accuracy. If available, serve locally using `python3 -m http.server 8000 --bind 127.0.0.1`, then open http://localhost:8000/DMS.html. No security bypasses. See `docs/MAC_LAUNCH.md` for the one-click launcher and approved manual fallback.
 
 ## Develop
 - `src/core.js`: deterministic rule engine, geometric proxies, calibration and simulated scenarios.
