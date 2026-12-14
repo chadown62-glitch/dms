@@ -12,3 +12,40 @@ test('rolling cumulative threshold catches repeated fast glances even after dece
 test('eye closure unchanged at all speeds and missing speed',()=>{for(let v of [0,30,50,130,null]){let e=new Engine;assert.equal(feed(e,'closed',0,1400,v).activeWarning,null);assert.equal(step(e,'closed',1500,v).state,'EYE_CLOSURE');}});
 test('tracking loss preserves active warning and never counts missing interval',()=>{let e=new Engine;feed(e,'away',0,1500,130);let r=step(e,'unknown',1600,0);assert.equal(r.state,'UNKNOWN');assert.equal(r.activeWarning,'DISTRACTED');assert.equal(r.awayMs,0);assert.equal(step(e,'away',1700,0).activeWarning,'DISTRACTED');});
 test('seeded speed variation: 100,000 transitions with independent threshold oracle',()=>{let seed=123456;const random=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n};const speeds=[0,30,50,90,130,null],limits=[4500,3500,3000,2000,1500,1500];for(let trial=0;trial<500;trial++){let e=new Engine,t=0,last=null,run=0,threshold=Infinity,previous='forward';for(let i=0;i<200;i++){let k=random(6),o=random(10)<8?'away':'forward';let dt=1+random(300);t+=dt;let r=step(e,o,t,speeds[k]);if(o==='away'){run=previous==='away'?run+dt:0;threshold=previous==='away'?Math.min(threshold,limits[k]):limits[k];assert.equal(r.warningMs,threshold);assert.equal(r.awayMs,run);if(run>=threshold)assert.ok(r.activeWarning);}else{run=0;threshold=Infinity;assert.equal(r.warningMs,limits[k]);}previous=o;last=t;}}});
+
+
+/* SCRUM-85 / R13: independently check each required time limit on fresh
+ * engines, so episode/window history cannot mask a profile regression. */
+test('R13: all four effective limits are non-increasing across the supported speed domain',()=>{
+ const keys=['potentialMs','warningMs','criticalMs','cumulativeLimitMs'];
+ const previous=Object.fromEntries(keys.map(k=>[k,Infinity]));
+ for(let i=0;i<=3500;i++){
+  const kmh=i/10,r=step(new Engine,'away',0,kmh);
+  assert.equal(r.speedStatus,'AVAILABLE');
+  for(const k of keys){
+   assert.ok(Number.isFinite(r[k])&&r[k]>0,`${k} invalid at ${kmh} km/h`);
+   assert.ok(r[k]<=previous[k],`${k} increased at ${kmh} km/h: ${previous[k]} -> ${r[k]}`);
+   previous[k]=r[k];
+  }
+ }
+});
+test('R13: independently specified anchors, interpolation and upper clamp for all four limits',()=>{
+ const expected=[
+  [0,3000,4500,7500,7500],
+  [30,2333,3500,5833,5833],
+  [50,2000,3000,5000,5000],
+  [70,1667,2500,4167,4167],
+  [90,1333,2000,3333,3333],
+  [110,1167,1750,2917,2917],
+  [130,1000,1500,2500,2500],
+  [180,1000,1500,2500,2500],
+  [350,1000,1500,2500,2500]
+ ];
+ for(const [kmh,...limits] of expected){
+  const r=step(new Engine,'away',0,kmh);
+  assert.deepEqual([r.potentialMs,r.warningMs,r.criticalMs,r.cumulativeLimitMs],limits,`speed ${kmh}`);
+ }
+ const missing=step(new Engine,'away',0,null);
+ assert.equal(missing.speedStatus,'UNAVAILABLE');
+ assert.deepEqual([missing.potentialMs,missing.warningMs,missing.criticalMs,missing.cumulativeLimitMs],[1000,1500,2500,2500]);
+});
