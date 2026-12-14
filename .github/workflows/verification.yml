@@ -23,3 +23,23 @@ jobs:
       - run: python build.py
       - run: git diff --exit-code -- DMS.html
       - run: node --test tests/core.test.cjs tests/speed.test.cjs
+  browser-and-mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python build.py
+      - run: python tests/browser_test.py
+      - run: python tests/vision_adapter_test.py
+      - run: python tests/speed_browser_test.py
+      - run: python tests/recorded_video_test.py
+      - run: python tests/mutation_test.py

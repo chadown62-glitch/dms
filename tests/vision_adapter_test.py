@@ -1,0 +1,41 @@
+"""Browser lifecycle integration: mocked landmark inference, controllable video callbacks.
+Not a test of real model accuracy or physical camera hardware."""
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+root=Path(__file__).resolve().parents[1]
+html=(root/'DMS.html').read_text()
+mock='''export const FilesetResolver={forVisionTasks:async()=>({})};
+export const FaceLandmarker={createFromOptions:async()=>({close(){window.closedModels++},detectForVideo(v,t){window.inferenceTimes.push(t);if(window.failInference)throw Error('injected inference failure');if(window.faceCount===0)return {faceLandmarks:[]};let a=Array.from({length:478},()=>({x:.5,y:.5}));for(const [i,x,y] of [[234,.25,.5],[454,.75,.5],[10,.5,.2],[152,.5,.8],[1,window.away?.62:.5,.53],[33,.32,.4],[133,.45,.4],[159,.385,.38],[145,.385,.42],[468,.385,.4],[362,.55,.4],[263,.68,.4],[386,.615,.38],[374,.615,.42],[473,.615,.4]])a[i]={x,y};return {faceLandmarks:window.faceCount===2?[a,a]:[a]};}})};'''
+# Explicit mock of browser device and frame APIs, no external traffic, all application code unchanged.
+init='''window.inferenceTimes=[];window.closedModels=0;window.faceCount=1;window.away=false;window.failInference=false;window.stoppedTracks=0;window.permissionMode='allow';window.pendingPermission=null;window.frameCb=null;let id=0;
+Object.defineProperty(window,'isSecureContext',{value:true});
+Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>{const tr=new EventTarget();tr.stop=()=>window.stoppedTracks++;window.track=tr;let stream={getTracks:()=>[tr],getVideoTracks:()=>[tr]};if(window.permissionMode==='deny')return Promise.reject(Error('permission denied'));if(window.permissionMode==='pending')return new Promise(r=>window.pendingPermission=()=>r(stream));return Promise.resolve(stream);}}});
+const v=HTMLVideoElement.prototype;Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});Object.defineProperty(v,'videoWidth',{get(){return 640}});Object.defineProperty(v,'videoHeight',{get(){return 480}});v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=cb=>{window.frameCb=cb;return ++id};v.cancelVideoFrameCallback=()=>{window.frameCb=null};window.frame=t=>{let cb=window.frameCb;if(!cb)throw Error('no callback');window.frameCb=null;cb(performance.now(),{mediaTime:t/1000});};'''
+with sync_playwright() as p:
+    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').is_file() else None),args=['--no-sandbox'])
+    page=browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    # Sandbox denies top-level navigation. Substitute only external SDK import with a local mock.
+    # All production timing, lifecycle, UI and landmark geometry code remains intact.
+    stub=mock.replace('export const ','const ')+"\nwindow.mockSDK={FilesetResolver,FaceLandmarker};"
+    assert html.count("await import(SDK+'/vision_bundle.mjs')")==1
+    injected=html.replace("await import(SDK+'/vision_bundle.mjs')","await Promise.resolve(window.mockSDK)")
+    page.set_content(injected.replace('<head>','<head><script>'+init+stub+'</script>',1))
+    state=page.locator('#state');msg=page.locator('#message');warn=page.locator('#activeWarning')
+    page.locator('#speedAvailable').check();page.locator('#consent').check()
+    def start():
+        page.locator('#live').click();expect(page.locator('#calibrate')).to_be_enabled(timeout=3000);expect(state).to_have_text('UNKNOWN')
+    def frames(a,b):page.evaluate('([a,b])=>{for(let t=a;t<=b;t+=100)frame(t)}',[a,b])
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,2100);expect(state).to_have_text('UNKNOWN');frames(2200,2200);expect(state).to_have_text('FORWARD');print('PASS: calibration uses at least 2 seconds of video time, not processing time')
+    page.evaluate('window.away=true');frames(2300,5200);expect(state).to_have_text('POTENTIAL');frames(5300,5300);expect(state).to_have_text('DISTRACTED');print('PASS: exact 3-second media-clock warning via mocked landmarks')
+    page.evaluate('window.faceCount=2');frames(5400,5400);expect(state).to_have_text('UNKNOWN');expect(warn).to_contain_text('DISTRACTED');print('PASS: multiple faces do not clear active warning')
+    page.evaluate('window.faceCount=1;window.away=false');frames(5500,5900);expect(state).to_have_text('DISTRACTED');frames(6000,6000);expect(state).to_have_text('FORWARD');print('PASS: verified recovery after tracking loss')
+    n=page.evaluate('inferenceTimes.length');frames(6000,6000);assert page.evaluate('inferenceTimes.length')==n;print('PASS: duplicate timestamp does not invoke model')
+    expect(state).to_have_text('FAULT',timeout=2000);expect(msg).to_contain_text('stalled');frames(6100,6100);expect(state).to_have_text('UNKNOWN');print('PASS: stall invalidates calibration; fresh frame does not falsely restore forward')
+    frames(6000,6000);expect(state).to_have_text('FAULT');expect(msg).to_contain_text('backwards');assert page.evaluate('stoppedTracks')==1;assert page.evaluate('closedModels')==1;print('PASS: backwards timestamp stops stream and closes model')
+    start();page.evaluate('window.track.dispatchEvent(new Event("ended"))');expect(msg).to_contain_text('disconnected');assert page.evaluate('stoppedTracks')==2;print('PASS: camera disconnect cleans up')
+    start();page.evaluate('window.failInference=true;frame(0)');expect(msg).to_contain_text('injected inference failure');assert page.evaluate('stoppedTracks')==3;page.evaluate('window.failInference=false');print('PASS: inference exception closes device')
+    page.evaluate('window.permissionMode="deny"');page.locator('#live').click();expect(msg).to_contain_text('permission denied');expect(state).to_have_text('FAULT');print('PASS: permission rejection reported')
+    page.evaluate('window.permissionMode="pending"');page.locator('#live').click();expect(msg).to_contain_text('Waiting for camera');page.locator('#stop').click();page.evaluate('pendingPermission()');page.wait_for_function('stoppedTracks===4');expect(state).to_have_text('UNKNOWN');assert page.evaluate('frameCb===null');print('PASS: late permission after stop releases track; no zombie session')
+    assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
+    browser.close()
