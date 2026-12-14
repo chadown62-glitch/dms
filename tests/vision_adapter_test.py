@@ -11,7 +11,7 @@ export const FaceLandmarker={createFromOptions:async()=>({close(){window.closedM
 init='''window.inferenceTimes=[];window.closedModels=0;window.faceCount=1;window.away=false;window.failInference=false;window.stoppedTracks=0;window.permissionMode='allow';window.pendingPermission=null;window.frameCb=null;let id=0;
 Object.defineProperty(window,'isSecureContext',{value:true});
 Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>{const tr=new EventTarget();tr.stop=()=>window.stoppedTracks++;window.track=tr;let stream={getTracks:()=>[tr],getVideoTracks:()=>[tr]};if(window.permissionMode==='deny')return Promise.reject(Error('permission denied'));if(window.permissionMode==='pending')return new Promise(r=>window.pendingPermission=()=>r(stream));return Promise.resolve(stream);}}});
-const v=HTMLVideoElement.prototype;Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});Object.defineProperty(v,'videoWidth',{get(){return 640}});Object.defineProperty(v,'videoHeight',{get(){return 480}});v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=cb=>{window.frameCb=cb;return ++id};v.cancelVideoFrameCallback=()=>{window.frameCb=null};window.frame=t=>{let cb=window.frameCb;if(!cb)throw Error('no callback');window.frameCb=null;cb(performance.now(),{mediaTime:t/1000});};'''
+const v=HTMLVideoElement.prototype;Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});Object.defineProperty(v,'videoWidth',{get(){return 640}});Object.defineProperty(v,'videoHeight',{get(){return 480}});v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=cb=>{window.frameCb=cb;return ++id};v.cancelVideoFrameCallback=()=>{window.frameCb=null};window.testClock=0;Object.defineProperty(v,'currentTime',{get(){return window.testClock;},set(x){window.testClock=x;}});window.frame=(t,p,c)=>{let cb=window.frameCb;if(!cb)throw Error('no callback');window.frameCb=null;if(c!==undefined)testClock=c/1000;cb(performance.now(),{mediaTime:t/1000,presentedFrames:p});};'''
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').is_file() else None),args=['--no-sandbox'])
     page=browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -37,5 +37,18 @@ with sync_playwright() as p:
     start();page.evaluate('window.failInference=true;frame(0)');expect(msg).to_contain_text('injected inference failure');assert page.evaluate('stoppedTracks')==3;page.evaluate('window.failInference=false');print('PASS: inference exception closes device')
     page.evaluate('window.permissionMode="deny"');page.locator('#live').click();expect(msg).to_contain_text('permission denied');expect(state).to_have_text('FAULT');print('PASS: permission rejection reported')
     page.evaluate('window.permissionMode="pending"');page.locator('#live').click();expect(msg).to_contain_text('Waiting for camera');page.locator('#stop').click();page.evaluate('pendingPermission()');page.wait_for_function('stoppedTracks===4');expect(state).to_have_text('UNKNOWN');assert page.evaluate('frameCb===null');print('PASS: late permission after stop releases track; no zombie session')
+    page.evaluate('window.permissionMode="allow";window.faceCount=1;window.away=false;window.testClock=0')
+    start();n=page.evaluate('inferenceTimes.length')
+    page.evaluate('frame(0,1,0);frame(0,2,0);frame(0,3,100)')
+    expect(page.locator('#cameraReport')).to_contain_text('experimental presentation clock')
+    assert page.evaluate('inferenceTimes.length')==n+2
+    page.evaluate('frame(0,3,200);frame(0,4,100)')
+    assert page.evaluate('inferenceTimes.length')==n+2
+    page.locator('#calibrate').click()
+    page.evaluate('for(let i=2;i<=22;i++)frame(0,i+4,i*100)')
+    expect(state).to_have_text('FORWARD')
+    expect(state).to_have_text('FAULT',timeout=2000)
+    print('PASS: constant native timestamp fallback calibrates; repeated clock/counter skipped; stall watchdog retained')
+    page.locator('#stop').click()
     assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
     browser.close()

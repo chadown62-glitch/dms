@@ -16,7 +16,8 @@ const v=HTMLVideoElement.prototype;
 Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});
 Object.defineProperty(v,'videoWidth',{get(){return 640}});Object.defineProperty(v,'videoHeight',{get(){return 480}});
 v.play=async function(){if(document.getElementById('cameraView').hidden||!this.muted||!this.playsInline)throw new Error('Video must be visible, muted and inline before playback');};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=f=>{window.cb=f;return 1};v.cancelVideoFrameCallback=()=>window.cb=null;
-window.frame=t=>{const f=cb;cb=null;if(!f)throw Error('Missing callback');f(performance.now(),{mediaTime:t/1000});};"""
+window.testClock=0;Object.defineProperty(v,'currentTime',{get(){return window.testClock;},set(x){window.testClock=x;}});
+window.frame=(t,p,c)=>{const f=cb;cb=null;if(!f)throw Error('Missing callback');if(c!==undefined)testClock=c/1000;f(performance.now(),{mediaTime:t/1000,presentedFrames:p});};"""
 with sync_playwright() as p:
     browser=p.chromium.launch(args=['--no-sandbox'])
     page=browser.new_page(); requests=[];errors=[]
@@ -61,5 +62,12 @@ with sync_playwright() as p:
     page.wait_for_function('released===5');expect(state).to_have_text('UNKNOWN')
     assert page.evaluate('cb===null')
     print('PASS: late permission after cancellation releases track')
+    page.evaluate("permission='allow'");page.locator('#probeCamera').click();page.wait_for_function('cb!==null')
+    page.evaluate('frame(0,1,0);frame(0,2,0);frame(0,3,100);frame(0,3,200);frame(0,4,100)')
+    expect(report).not_to_contain_text('Probe passed')
+    page.evaluate('frame(0,5,200);frame(0,6,300)')
+    expect(report).to_contain_text('Probe passed');expect(report).to_contain_text('experimental presentation clock')
+    assert page.evaluate('released')==6
+    print('PASS: Safari constant mediaTime compatibility requires advancing presentation counter AND video clock')
     assert not errors,errors
     browser.close()
