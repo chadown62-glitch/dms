@@ -76,6 +76,7 @@ with sync_playwright() as p:
     assert metrics['reasons']['multiple_faces']==1 and metrics['frames']==24 and not metrics['groundTruth'],metrics
     page.locator('#stop').click();expect(page.locator('#quality')).to_have_text('Not observing')
     print('PASS: observation diagnostics and session counters are separate from decisions')
+    page.evaluate('window.faceCount=1;window.away=false')
     start();frames(0,100);page.locator('#calibrate').click();frames(200,2200);expect(state).to_have_text('FORWARD')
     page.evaluate('window.away=true');frames(2300,5300);expect(state).to_have_text('DISTRACTED')
     page.evaluate('window.frameWidth=1280;window.frameHeight=960;window.away=false');frames(5400,5400)
