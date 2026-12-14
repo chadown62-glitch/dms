@@ -132,6 +132,32 @@ function classify(f,base){
  if(d('headX')>.075||d('headY')>.055||d('eyeX')>.11||d('eyeY')>.05)return 'unknown';
  return 'forward';
 }
+
+function observationReason(f,base,faceCount,obs){
+ if(faceCount===0)return 'no_face';
+ if(faceCount!==1)return 'multiple_faces';
+ if(!valid(f))return 'invalid_geometry';
+ if(!valid(base)||base.openA<.11||base.openB<.11)return 'calibration_required';
+ if(obs==='closed')return 'both_eyes_closed';
+ if(obs==='unknown'){
+  if(f.openA<base.openA*.55||f.openB<base.openB*.55)return 'eye_visibility';
+  if(f.eyeDiff>.17)return 'eye_disagreement';
+  return 'ambiguous_gaze';
+ }
+ return obs==='away'?'off_center':'forward';
+}
+class ObservationMetrics {
+ constructor(){this.frames=0;this.reasons={};this.observations={};this.durationMs={};this.unobservedGapMs=0;this.last=null;this.previous=null;}
+ record(t,obs,reason){
+  if(!Number.isFinite(t)||t<0||(this.last!==null&&t<=this.last))return false;
+  this.frames++;this.reasons[reason]=(this.reasons[reason]||0)+1;this.observations[obs]=(this.observations[obs]||0)+1;
+  if(this.last!==null){const dt=t-this.last;if(dt>DEFAULTS.maxGapMs||this.previous===null)this.unobservedGapMs+=dt;else this.durationMs[this.previous]=(this.durationMs[this.previous]||0)+dt;}
+  this.last=t;this.previous=obs;return true;
+ }
+ interrupt(){this.previous=null;}
+ snapshot(){return {frames:this.frames,reasons:{...this.reasons},observations:{...this.observations},durationMs:{...this.durationMs},unobservedGapMs:this.unobservedGapMs,clock:'effective video presentation time',groundTruth:false};}
+}
+
 const scenarios=[
  {name:'Forward',steps:[['forward',6000]],expect:'FORWARD'},
  {name:'Brief mirror glance (simulated context)',steps:[['forward',1000],['glance',1000],['forward',1000]],expect:'FORWARD'},
@@ -149,5 +175,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,CalibrationWindow,classify,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);
