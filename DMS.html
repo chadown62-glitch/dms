@@ -259,7 +259,19 @@ async function start(kind,file){stop();const id=epoch;mode='loading';if(!$('cons
   const result=model.detectForVideo(video,media);const faces=result.faceLandmarks||[];const f=faces.length===1?DMS.features(faces[0],video.videoWidth,video.videoHeight):null;
   if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){canvas.width=video.videoWidth;canvas.height=video.videoHeight;}else ctx.clearRect(0,0,canvas.width,canvas.height);
   if(f){ctx.fillStyle='#51e4c4';for(const p of faces[0]){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;ctx.beginPath();ctx.arc(p.x*canvas.width,p.y*canvas.height,1.3,0,Math.PI*2);ctx.fill();}}
-  if(samples){if(!f||f.openA<.11||f.openB<.11||f.eyeDiff>.15){samples=[];calStart=null;}else {if(calStart===null)calStart=media;samples.push(f);}if(calStart!==null&&media-calStart>=2000&&samples.length>=20){base=DMS.calibrate(samples);samples=null;status(base?'Calibration completed. Off-center visual proxy active.':'Unstable calibration. Look forward and retry.');}else status(`Calibrating: ${samples.length} stable frames; look forward.`);}
+  if(samples){
+   const why=faces.length!==1?'Exactly one visible face required':!f?'Facial geometry not reliable':f.openA<.11||f.openB<.11?'Eyes not sufficiently open or visible (blink, glasses or angle)':f.eyeDiff>.15?'Eye alignment inconsistent; face the camera':null;
+   if(why){samples=[];calStart=null;status('Calibration waiting: '+why+'. Retrying automatically.');}
+   else {
+    if(calStart===null)calStart=media;
+    samples.push(f);
+    if(media-calStart>=2000&&samples.length>=20){
+     base=DMS.calibrate(samples);
+     if(base){samples=null;status('Calibration completed. Off-center visual proxy active.');}
+     else {samples=[];calStart=null;status('Calibration waiting: unstable head or eye geometry. Retrying automatically.');}
+    }else status(`Calibrating: ${samples.length} stable frames / 20 minimum; ${((media-calStart)/1000).toFixed(1)} / 2.0 s. Look forward.`);
+   }
+  }
   const r=engine.step(DMS.classify(f,base),media,manualSpeed(media));show(r);$('fps').textContent=lastInference?(1000/(wall-lastInference)).toFixed(1):'—';lastInference=wall;
   frameRequest=video.requestVideoFrameCallback(loop);
  }catch(e){stop('Vision processing failed: '+e.message,'FAULT');}}
