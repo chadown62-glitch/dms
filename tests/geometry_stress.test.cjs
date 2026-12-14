@@ -1,0 +1,48 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {features,calibrate,classify,Engine}=require('../src/core.js');
+// Construct pixel-space landmark proxies. These are synthetic geometry, not faces or model outputs.
+function landmarks({w=640,h=480,scale=1,angle=0,dx=0,dy=0,eyeA=20,eyeB=20,noseX=0,irisA=0,irisB=0}={}){
+ const positions={234:[-160,0],454:[160,0],10:[0,-144],152:[0,144],1:[noseX,14],33:[-115,-48],133:[-35,-48],159:[-75,-48-eyeA/2],145:[-75,-48+eyeA/2],468:[-75+irisA,-48],362:[35,-48],263:[115,-48],386:[75,-48-eyeB/2],374:[75,-48+eyeB/2],473:[75+irisB,-48]};
+ const a=Array.from({length:478},()=>({x:.5,y:.5})),c=Math.cos(angle),s=Math.sin(angle);
+ for(const [i,[x,y]] of Object.entries(positions))a[i]={x:(w/2+dx+scale*(x*c-y*s))/w,y:(h/2+dy+scale*(x*s+y*c))/h};
+ return features(a,w,h);
+}
+const forward=landmarks(),base=calibrate(Array(20).fill(forward));
+test('calibration proxy is invariant under in-plane roll, scale and translation',()=>{
+ assert.ok(base);for(const w of [640,1280,1920])for(const angle of [-.35,-.2,0,.2,.35])for(const scale of [.65,.8,1]){
+ const q=landmarks({w,h:480,angle,scale,dx:20,dy:-10});assert.ok(q);assert.equal(classify(q,base),'forward');
+ for(const k of Object.keys(forward))assert.ok(Math.abs(q[k]-forward[k])<1e-10,k);
+ }
+});
+test('bilateral closure, unilateral occlusion and eye disagreement separate',()=>{
+ for(const angle of [-.35,0,.35]){
+ assert.equal(classify(landmarks({angle,eyeA:3,eyeB:3}),base),'closed');
+ assert.equal(classify(landmarks({angle,eyeA:3}),base),'unknown');
+ assert.equal(classify(landmarks({angle,irisA:18,irisB:-18}),base),'unknown');
+ }
+});
+test('head proxy and iris proxy independent displacement',()=>{
+ for(const angle of [-.3,0,.3]){
+ assert.equal(classify(landmarks({angle,noseX:44}),base),'away');
+ assert.equal(classify(landmarks({angle,irisA:16,irisB:16}),base),'away');
+ assert.equal(classify(landmarks({angle,noseX:27}),base),'unknown');
+ }
+});
+test('synthetic landmark closure timer: blink, prolonged closure and recovery',()=>{
+ const e=new Engine(),step=(f,t)=>e.step(classify(f,base),t,{kmh:50,atMs:t});let r;
+ for(let t=0;t<=1000;t+=100)r=step(forward,t);assert.equal(r.state,'FORWARD');
+ for(let t=1100;t<=1300;t+=100)r=step(landmarks({eyeA:3,eyeB:3}),t);assert.notEqual(r.state,'EYE_CLOSURE');
+ for(let t=1400;t<=2000;t+=100)r=step(forward,t);assert.equal(r.state,'FORWARD');
+ for(let t=2100;t<=3500;t+=100)r=step(landmarks({eyeA:3,eyeB:3}),t);assert.notEqual(r.state,'EYE_CLOSURE');
+ r=step(landmarks({eyeA:3,eyeB:3}),3600);assert.equal(r.state,'EYE_CLOSURE');
+ for(let t=3700;t<=4100;t+=100)r=step(forward,t);assert.equal(r.state,'EYE_CLOSURE');
+ assert.equal(step(forward,4200).state,'FORWARD');
+});
+test('seeded synthetic transformations preserve classification',()=>{
+ let seed=246813579;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ for(let i=0;i<1000;i++){const kind=i%5;const opts={angle:(rand()-.5)*.8,scale:.7+rand()*.3,dx:(rand()-.5)*80,dy:(rand()-.5)*50};
+ if(kind===1){opts.eyeA=3;opts.eyeB=3;}if(kind===2)opts.eyeA=3;if(kind===3)opts.noseX=44;if(kind===4){opts.irisA=16;opts.irisB=16;}
+ assert.equal(classify(landmarks(opts),base),['forward','closed','unknown','away','away'][kind]);}
+});
