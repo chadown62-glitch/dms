@@ -15,7 +15,7 @@ if(permission==='pending')return new Promise(resolve=>window.resumePermission=()
 const v=HTMLVideoElement.prototype;
 Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});
 Object.defineProperty(v,'videoWidth',{get(){return 640}});Object.defineProperty(v,'videoHeight',{get(){return 480}});
-v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=f=>{window.cb=f;return 1};v.cancelVideoFrameCallback=()=>window.cb=null;
+v.play=async function(){if(document.getElementById('cameraView').hidden||!this.muted||!this.playsInline)throw new Error('Video must be visible, muted and inline before playback');};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=f=>{window.cb=f;return 1};v.cancelVideoFrameCallback=()=>window.cb=null;
 window.frame=t=>{const f=cb;cb=null;if(!f)throw Error('Missing callback');f(performance.now(),{mediaTime:t/1000});};"""
 with sync_playwright() as p:
     browser=p.chromium.launch(args=['--no-sandbox'])

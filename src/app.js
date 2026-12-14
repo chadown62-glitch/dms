@@ -12,6 +12,8 @@ function manual(obs){if(mode!=='manual'){stop();mode='manual';status('Manual syn
 
 let cameraDiscovery=0;
 function cameraReport(message){$('cameraReport').textContent=message;}
+// Show the media element before playback; Safari may defer hidden video presentation.
+function revealVideo(){video.muted=true;video.playsInline=true;$('cameraView').hidden=false;$('simView').hidden=true;}
 function cameraConstraints(){
  const video={width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}};
  const selected=$('cameraDevice').value;if(selected)video.deviceId={exact:selected};
@@ -44,7 +46,8 @@ async function probeCamera(){
  }
  cameraReport('Probe running: waiting for camera permission; no external model or inference.');
  const fail=(message)=>{if(id===epoch){stop(message,'FAULT');cameraReport('Probe failed: '+message);}};
- timer=setTimeout(()=>fail('Camera probe timed out.'),15000);
+ let stage='camera permission or stream acquisition';
+ timer=setTimeout(()=>fail('Camera probe timed out during '+stage+'.'),15000);
  try{
   const candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());
   if(id!==epoch){candidate.getTracks().forEach(tr=>tr.stop());return;}
@@ -53,9 +56,9 @@ async function probeCamera(){
   const tr=tracks[0];
   tr.addEventListener('ended',()=>fail('Camera disconnected.'));
   tr.addEventListener('mute',()=>fail('Camera track muted.'));
-  video.srcObject=stream;
+  stage='video playback';revealVideo();video.srcObject=stream;
   await video.play();if(id!==epoch)return;
-  mode='probe';$('cameraView').hidden=false;$('simView').hidden=true;
+  stage='decoded frame delivery';mode='probe';
   status('Checking decoded camera frames; attention inference is disabled.');
   let count=0,last=-1;
   function onFrame(now,metadata){
@@ -85,7 +88,7 @@ async function start(kind,file){stop();const id=epoch;mode='loading';if(!$('cons
  const {FilesetResolver,FaceLandmarker}=await import(SDK+'/vision_bundle.mjs');if(id!==epoch)return;
  const resolver=await FilesetResolver.forVisionTasks(SDK+'/wasm');if(id!==epoch)return;
  loaded=await FaceLandmarker.createFromOptions(resolver,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'VIDEO',numFaces:2,minFaceDetectionConfidence:.65,minFacePresenceConfidence:.65,minTrackingConfidence:.65});if(id!==epoch){closeModel(loaded);return;}model=loaded;loaded=null;
- status(kind==='camera'?'Waiting for camera permission…':'Preparing local video…');if(kind==='camera'){let candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());if(id!==epoch){candidate.getTracks().forEach(t=>t.stop());return;}stream=candidate;for(const tr of stream.getVideoTracks()){tr.addEventListener('ended',()=>{if(id===epoch)stop('Camera disconnected.','FAULT');});tr.addEventListener('mute',()=>{if(id===epoch)stop('Camera track muted. Restart required.','FAULT');});}video.srcObject=stream;}else{url=URL.createObjectURL(file);video.src=url;}
+ status(kind==='camera'?'Waiting for camera permission…':'Preparing local video…');if(kind==='camera'){let candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());if(id!==epoch){candidate.getTracks().forEach(t=>t.stop());return;}stream=candidate;for(const tr of stream.getVideoTracks()){tr.addEventListener('ended',()=>{if(id===epoch)stop('Camera disconnected.','FAULT');});tr.addEventListener('mute',()=>{if(id===epoch)stop('Camera track muted. Restart required.','FAULT');});}revealVideo();video.srcObject=stream;}else{revealVideo();url=URL.createObjectURL(file);video.src=url;}
  await video.play();if(id!==epoch)return;if(kind==='camera')cameraReport('Last live acquisition: '+describeCamera(stream.getVideoTracks()[0])+'. Not a hardware qualification.');mode=kind;lastFrame=performance.now();lastMedia=-1;lastInference=0;stalled=false;$('cameraView').hidden=false;$('simView').hidden=true;$('calibrate').disabled=false;status('Look straight at the intended forward reference and select Calibrate. Stationary test only.');unknown('Calibration required');
  const interrupt=(reason)=>{engine.prev='unknown';engine.run=0;engine.episodeFactor=null;engine.recovery=0;show(engine.fail(reason,'FAULT'));};
  watchdog=setInterval(()=>{if(id===epoch&&performance.now()-lastFrame>500&&!stalled){stalled=true;samples=null;base=null;interrupt('No fresh frames; recalibration required');$('fps').textContent='—';status('Frame stream stalled. Recalibrate when frames resume.');}},100);
