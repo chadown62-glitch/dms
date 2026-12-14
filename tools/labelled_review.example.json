@@ -1,0 +1,36 @@
+{
+  "schema": "dms-labelled-bench-1",
+  "sessions": [
+    {
+      "groundTruth": "independent",
+      "condition": "synthetic-example-not-a-physical-test",
+      "durationMs": 10000,
+      "expected": [
+        {
+          "type": "distraction",
+          "startMs": 1000,
+          "expectedWarningAtMs": 4000,
+          "endMs": 5000
+        }
+      ],
+      "warnings": [
+        {
+          "type": "distraction",
+          "onsetMs": 4200
+        }
+      ],
+      "coverage": [
+        {
+          "startMs": 0,
+          "endMs": 9000,
+          "state": "observed"
+        },
+        {
+          "startMs": 9000,
+          "endMs": 10000,
+          "state": "unknown"
+        }
+      ]
+    }
+  ]
+}
