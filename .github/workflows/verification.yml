@@ -24,7 +24,7 @@ jobs:
       - run: git diff --exit-code -- DMS.html
       - run: node --test tests/core.test.cjs tests/speed.test.cjs
   browser-and-mutation:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
