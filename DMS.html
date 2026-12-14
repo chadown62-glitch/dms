@@ -123,6 +123,50 @@ function manual(obs){if(mode!=='manual'){stop();mode='manual';status('Manual syn
 
 let cameraDiscovery=0;
 function cameraReport(message){$('cameraReport').textContent=message;}
+// Show the media element before playback; Safari may defer hidden video presentation.
+function revealVideo(){video.muted=true;video.playsInline=true;$('cameraView').hidden=false;$('simView').hidden=true;}
+
+// Live-camera compatibility only. Recorded video retains the native media timestamp.
+// A presentation clock is not a sensor exposure timestamp. Require BOTH a newer
+// presentation counter and advancing video.currentTime; never synthesize time
+// from wall time or count a repeated counter. Stick to one fallback per session.
+function cameraFrameClock(live){
+ let last=-1,nativeLast=-1,acceptedClock=null,acceptedPresentation=null,acceptedFrames=null,fallback=null,offset=0;
+ return function(metadata,videoSeconds){
+  const native=metadata.mediaTime*1000,c=videoSeconds*1000,p=metadata.presentedFrames,pt=metadata.presentationTime;
+  if(!Number.isFinite(native)||native<0||native<nativeLast)throw Error('Invalid or backwards video timestamp.');
+  const counter=live&&Number.isSafeInteger(p)&&p>=0;
+  const validClock=live&&Number.isFinite(c)&&c>=0;
+  const validPresentation=live&&Number.isFinite(pt)&&pt>=0;
+  if(counter&&acceptedFrames!==null&&p<acceptedFrames)throw Error('Backwards presentation counter.');
+  const newFrame=counter&&acceptedFrames!==null&&p>acceptedFrames;
+  let stamp=native,switched=false;
+  if(fallback){
+   const current=fallback==='presentation'?pt:c;
+   const prior=fallback==='presentation'?acceptedPresentation:acceptedClock;
+   if(!counter||!(fallback==='presentation'?validPresentation:validClock)||prior===null)throw Error('Presentation clock unavailable.');
+   if(current<prior)throw Error('Backwards presentation clock.');
+   if(!newFrame||current===prior)return null;
+   stamp=current+offset;
+  }else if(native===nativeLast){
+   if(!newFrame)return null;
+   // Prefer compositor presentation timestamps, which can advance per frame
+   // even when privacy rounding makes currentTime coarse. No invented sensor time.
+   if(validPresentation&&acceptedPresentation!==null&&pt>acceptedPresentation){
+    fallback='presentation';offset=last-acceptedPresentation;stamp=pt+offset;
+   }else if(validClock&&acceptedClock!==null&&c>acceptedClock){
+    fallback='video';offset=last-acceptedClock;stamp=c+offset;
+   }else return null;
+   switched=true;
+  }else if(counter&&acceptedFrames!==null&&p===acceptedFrames)return null;
+  if(!Number.isFinite(stamp)||stamp<last)throw Error('Invalid or backwards effective frame clock.');
+  if(stamp===last)return null;
+  nativeLast=native;last=stamp;
+  acceptedClock=validClock?c:null;acceptedPresentation=validPresentation?pt:null;acceptedFrames=counter?p:null;
+  return {stamp,switched,source:fallback?'experimental presentation clock':'native media timestamp',detail:fallback==='presentation'?'compositor presentationTime':fallback==='video'?'video.currentTime':'mediaTime'};
+ };
+}
+
 function cameraConstraints(){
  const video={width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}};
  const selected=$('cameraDevice').value;if(selected)video.deviceId={exact:selected};
@@ -155,7 +199,8 @@ async function probeCamera(){
  }
  cameraReport('Probe running: waiting for camera permission; no external model or inference.');
  const fail=(message)=>{if(id===epoch){stop(message,'FAULT');cameraReport('Probe failed: '+message);}};
- timer=setTimeout(()=>fail('Camera probe timed out.'),15000);
+ let stage='camera permission or stream acquisition';
+ timer=setTimeout(()=>fail('Camera probe timed out during '+stage+'.'),15000);
  try{
   const candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());
   if(id!==epoch){candidate.getTracks().forEach(tr=>tr.stop());return;}
@@ -164,16 +209,18 @@ async function probeCamera(){
   const tr=tracks[0];
   tr.addEventListener('ended',()=>fail('Camera disconnected.'));
   tr.addEventListener('mute',()=>fail('Camera track muted.'));
-  video.srcObject=stream;
+  stage='video playback';revealVideo();video.srcObject=stream;
   await video.play();if(id!==epoch)return;
-  mode='probe';$('cameraView').hidden=false;$('simView').hidden=true;
+  stage='decoded frame delivery';mode='probe';
   status('Checking decoded camera frames; attention inference is disabled.');
-  let count=0,last=-1;
+  let count=0,last=-1,clockSource='native media timestamp';const readClock=cameraFrameClock(true);
   function onFrame(now,metadata){
    frameRequest=null;if(id!==epoch)return;
    try{
-    const stamp=metadata.mediaTime*1000;
-    if(!Number.isFinite(stamp)||stamp<0||stamp<last){fail('Invalid or backwards probe timestamp.');return;}
+    const observation=readClock(metadata,video.currentTime);
+    if(!observation){frameRequest=video.requestVideoFrameCallback(onFrame);return;}
+    const {stamp,switched,source}=observation;clockSource=source+' ('+observation.detail+')';
+    if(switched){count=0;last=-1;}
     if(stamp!==last){
      if(video.videoWidth>0&&video.videoHeight>0){count=last>=0&&stamp-last>DMS.DEFAULTS.maxGapMs?1:count+1;}
      else count=0;
@@ -181,10 +228,10 @@ async function probeCamera(){
     }
     if(count>=3){
      const result=describeCamera(tr);stop('Camera probe completed; stream released.');
-     cameraReport('Probe passed: 3 distinct decoded frames; '+result+'. Stream released. Not a performance or vision-accuracy test.');return;
+     cameraReport('Probe passed: 3 distinct decoded frames; '+result+'; '+clockSource+'. Stream released. Not a performance or vision-accuracy test.');return;
     }
     frameRequest=video.requestVideoFrameCallback(onFrame);
-   }catch(e){fail('Unable to inspect decoded frames.');}
+   }catch(e){fail('Unable to inspect decoded frames: '+e.message);}
   }
   frameRequest=video.requestVideoFrameCallback(onFrame);
  }catch(e){fail('Camera access or playback failed ('+(e?.name||'Error')+').');}
@@ -196,14 +243,16 @@ async function start(kind,file){stop();const id=epoch;mode='loading';if(!$('cons
  const {FilesetResolver,FaceLandmarker}=await import(SDK+'/vision_bundle.mjs');if(id!==epoch)return;
  const resolver=await FilesetResolver.forVisionTasks(SDK+'/wasm');if(id!==epoch)return;
  loaded=await FaceLandmarker.createFromOptions(resolver,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'VIDEO',numFaces:2,minFaceDetectionConfidence:.65,minFacePresenceConfidence:.65,minTrackingConfidence:.65});if(id!==epoch){closeModel(loaded);return;}model=loaded;loaded=null;
- status(kind==='camera'?'Waiting for camera permission…':'Preparing local video…');if(kind==='camera'){let candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());if(id!==epoch){candidate.getTracks().forEach(t=>t.stop());return;}stream=candidate;for(const tr of stream.getVideoTracks()){tr.addEventListener('ended',()=>{if(id===epoch)stop('Camera disconnected.','FAULT');});tr.addEventListener('mute',()=>{if(id===epoch)stop('Camera track muted. Restart required.','FAULT');});}video.srcObject=stream;}else{url=URL.createObjectURL(file);video.src=url;}
+ status(kind==='camera'?'Waiting for camera permission…':'Preparing local video…');if(kind==='camera'){let candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());if(id!==epoch){candidate.getTracks().forEach(t=>t.stop());return;}stream=candidate;for(const tr of stream.getVideoTracks()){tr.addEventListener('ended',()=>{if(id===epoch)stop('Camera disconnected.','FAULT');});tr.addEventListener('mute',()=>{if(id===epoch)stop('Camera track muted. Restart required.','FAULT');});}revealVideo();video.srcObject=stream;}else{revealVideo();url=URL.createObjectURL(file);video.src=url;}
  await video.play();if(id!==epoch)return;if(kind==='camera')cameraReport('Last live acquisition: '+describeCamera(stream.getVideoTracks()[0])+'. Not a hardware qualification.');mode=kind;lastFrame=performance.now();lastMedia=-1;lastInference=0;stalled=false;$('cameraView').hidden=false;$('simView').hidden=true;$('calibrate').disabled=false;status('Look straight at the intended forward reference and select Calibrate. Stationary test only.');unknown('Calibration required');
+ const readClock=cameraFrameClock(kind==='camera');
  const interrupt=(reason)=>{engine.prev='unknown';engine.run=0;engine.episodeFactor=null;engine.recovery=0;show(engine.fail(reason,'FAULT'));};
- watchdog=setInterval(()=>{if(id===epoch&&performance.now()-lastFrame>500&&!stalled){stalled=true;samples=null;base=null;interrupt('No fresh frames; recalibration required');$('fps').textContent='—';status('Frame stream stalled. Recalibrate when frames resume.');}},100);
+ watchdog=setInterval(()=>{if(id===epoch&&performance.now()-lastFrame>500&&!stalled){stalled=true;samples=null;base=null;interrupt('No fresh frames; recalibration required');$('fps').textContent='—';ctx.clearRect(0,0,canvas.width,canvas.height);status('Frame stream stalled. Recalibrate when frames resume.');}},100);
  function loop(now,metadata){frameRequest=null;if(id!==epoch)return;try{
-  const media=metadata.mediaTime*1000;
-  if(!Number.isFinite(media)||media<0||media<lastMedia){stop('Invalid or backwards video timestamp. Restart required.','FAULT');return;}
-  if(media===lastMedia){frameRequest=video.requestVideoFrameCallback(loop);return;}
+  const observation=readClock(metadata,video.currentTime);
+  if(!observation){frameRequest=video.requestVideoFrameCallback(loop);return;}
+  const media=observation.stamp;
+  if(observation.switched){base=null;samples=null;interrupt('Camera timestamp fallback; recalibration required');cameraReport('Live acquisition uses experimental presentation clock: '+observation.detail+' (not sensor time). Stationary prototype only.');status('Camera timestamp fallback activated. Recalibrate.');}
   const wall=performance.now(),gap=lastMedia>=0&&(media-lastMedia>DMS.DEFAULTS.maxGapMs||wall-lastFrame>500);
   if(gap||stalled){base=null;samples=null;interrupt('Frame discontinuity; recalibration required');status('Frame stream interrupted. Recalibrate.');}
   stalled=false;lastMedia=media;lastFrame=wall;
