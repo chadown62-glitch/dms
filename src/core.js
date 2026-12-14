@@ -79,6 +79,50 @@ function calibrate(samples){
  const base={};for(const k of KEYS){const v=samples.map(f=>f[k]).sort((a,b)=>a-b);base[k]=v[Math.floor(v.length/2)];if(k.startsWith('head')||k.startsWith('eye')){if(v[v.length-1]-v[0]>.07)return null;}}
  return base;
 }
+
+// Calibration commissioning only. The strict final calibrate() acceptance stays unchanged.
+// Short rejected observations add neither samples nor valid duration. A long interruption
+// or insufficient quality starts a new window. Never calibrate across a stream fault.
+class CalibrationWindow {
+ constructor(){this.counts={accepted:0,blinkOrOcclusion:0,invalidGeometry:0,eyeAlignment:0,unstable:0,noFace:0,resets:0};this.reset();}
+ reset(){this.items=[];this.validMs=0;this.last=null;this.lastGood=null;this.previousGood=false;this.rejected=0;this.started=null;this.low={};this.high={};}
+ restart(){this.counts.resets++;this.reset();}
+ snapshot(){return {validSamples:this.items.length,validMs:Math.round(this.validMs),windowRejected:this.rejected,...this.counts};}
+ update(f,t,faceCount=1){
+  if(!Number.isFinite(t)||t<0||(this.last!==null&&(t<=this.last||t-this.last>DEFAULTS.maxGapMs)))this.restart();
+  if(!Number.isFinite(t)||t<0)return {reason:'Invalid calibration timestamp',base:null};
+  if(this.started!==null&&t-this.started>10000)this.restart();
+  this.last=t;
+  let kind=null,reason='';
+  if(faceCount!==1){kind='noFace';reason='Exactly one visible face required';}
+  else if(!valid(f)){kind='invalidGeometry';reason='Facial geometry not reliable';}
+  else if(f.openA<.11||f.openB<.11){kind='blinkOrOcclusion';reason='Eyes not sufficiently open or visible (blink, glasses or angle)';}
+  else if(f.eyeDiff>.15){kind='eyeAlignment';reason='Eye alignment inconsistent; face the camera';}
+  const keys=['headX','headY','eyeX','eyeY'];
+  if(!kind&&this.items.length&&keys.some(k=>Math.max(this.high[k],f[k])-Math.min(this.low[k],f[k])>.07)){kind='unstable';reason='Unstable head or eye geometry';}
+  if(kind){
+   this.counts[kind]++;this.rejected++;this.previousGood=false;
+   // No-face/invalid geometry cannot be assumed to be the same person.
+   if(kind==='noFace'||kind==='invalidGeometry'||(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs))this.restart();
+   return {reason,base:null};
+  }
+  if(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs){this.restart();this.last=t;}
+  if(this.started===null)this.started=t;
+  if(this.previousGood&&this.lastGood!==null)this.validMs+=t-this.lastGood;
+  this.previousGood=true;this.lastGood=t;
+  for(const k of keys){this.low[k]=this.items.length?Math.min(this.low[k],f[k]):f[k];this.high[k]=this.items.length?Math.max(this.high[k],f[k]):f[k];}
+  this.items.push({...f});this.counts.accepted++;
+  // Do not cherry-pick a small fraction of a bad observation window.
+  if(this.items.length+this.rejected>=20&&this.rejected/(this.items.length+this.rejected)>.25){this.restart();return {reason:'Too many rejected observations; restarting',base:null};}
+  if(this.items.length>=20&&this.validMs>=2000){
+   const base=calibrate(this.items);
+   if(base)return {reason:null,base};
+   this.restart();return {reason:'Final stability check failed; restarting',base:null};
+  }
+  return {reason:null,base:null};
+ }
+}
+
 function classify(f,base){
  if(!valid(f)||!valid(base)||base.openA<.11||base.openB<.11)return 'unknown';
  if(f.openA<base.openA*.43&&f.openB<base.openB*.43)return 'closed';
@@ -105,5 +149,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,classify,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,CalibrationWindow,classify,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);
