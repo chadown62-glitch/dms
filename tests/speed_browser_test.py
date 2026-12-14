@@ -16,12 +16,17 @@ with sync_playwright() as p:
     page.locator('#speed').fill('50');page.clock.run_for(200);expect(page.locator('#state')).to_have_text('FORWARD')
     page.locator('#speed').fill('90');page.clock.run_for(200);expect(page.locator('#state')).to_have_text('FORWARD')
     page.clock.run_for(500)
+    expect(page.locator('#speedActual')).to_have_text('90 km/h (simulated)')
+    expect(page.locator('#criticalLimit')).to_have_text('3.33')
+    expect(page.locator('#cumulativeLimit')).to_have_text('3.33')
     with page.expect_download() as d:page.locator('#export').click()
     events=json.loads(Path(d.value.path()).read_text())['events']
     forward=[x for x in events if x['mode']=='manual' and x['state']=='FORWARD']
     assert [x['speedKmh'] for x in forward][-3:]==[30,50,90],forward
     assert [x['warningMs'] for x in forward][-3:]==[3500,3000,2000],forward
     assert [x['potentialMs'] for x in forward][-3:]==[2333,2000,1333],forward
+    assert all(x['speedSource']=='synthetic' and x['speedStatus']=='AVAILABLE' for x in forward[-3:])
+    assert any(x['speedSource']=='unavailable' and x['speedKmh'] is None for x in events)
     assert not errors,errors
     print('PASS: unchanged state logs speed/threshold changes once and exports potential threshold')
     browser.close()
