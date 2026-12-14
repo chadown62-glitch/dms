@@ -69,5 +69,12 @@ with sync_playwright() as p:
     expect(state).to_have_text('FORWARD');expect(msg).to_contain_text('Calibration completed')
     page.locator('#stop').click()
     print('PASS: rejected and unstable calibration retry without relaxing acceptance')
+    start();frames(0,100);expect(page.locator('#quality')).to_have_text('calibration required')
+    page.locator('#calibrate').click();frames(200,2200);expect(page.locator('#quality')).to_have_text('forward')
+    page.evaluate('window.faceCount=2');frames(2300,2300);expect(page.locator('#quality')).to_have_text('multiple faces')
+    metrics=page.evaluate('observationMetrics.snapshot()')
+    assert metrics['reasons']['multiple_faces']==1 and metrics['frames']==24 and not metrics['groundTruth'],metrics
+    page.locator('#stop').click();expect(page.locator('#quality')).to_have_text('Not observing')
+    print('PASS: observation diagnostics and session counters are separate from decisions')
     assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
     browser.close()
