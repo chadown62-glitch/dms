@@ -30,12 +30,12 @@ def main():
     cmd = ["ffmpeg","-nostdin","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s","960x480","-r","30","-i","pipe:0","-an","-c:v","libvpx","-deadline","realtime","-threads","2",str(args.output)]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         try:
-            for i in range(450):
+            for i in range(540):
                 proc.stdin.write(frames[0 if i<150 else 1 if i<300 or i>=390 else 2])
         finally:
             proc.stdin.close()
         if proc.wait(timeout=60):
             raise RuntimeError("Unable to generate multi-face fixture")
-    print("0-5s left only; 5-10s both; 10-13s right only; 13-15s both.")
+    print("0-5s left only; 5-10s both; 10-13s right only; 13-18s both.")
 if __name__=="__main__":
     main()

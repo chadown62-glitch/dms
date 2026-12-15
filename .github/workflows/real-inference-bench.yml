@@ -60,8 +60,8 @@ jobs:
       - name: Real-model multiple-face and spatial-zone control
         run: |
           python tools/generate_multiface_control.py --output /tmp/multiface.webm
-          python tools/real_video_bench.py --video /tmp/multiface.webm --mode replay --backend CPU --zone all --seconds 14.8 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-multi-all.json --trace-output /tmp/dms-multi-all-trace.json
-          python tools/real_video_bench.py --video /tmp/multiface.webm --mode replay --backend CPU --zone left --seconds 14.8 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-multi-left.json --trace-output /tmp/dms-multi-left-trace.json
+          python tools/real_video_bench.py --video /tmp/multiface.webm --mode replay --backend CPU --zone all --seconds 17.8 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-multi-all.json --trace-output /tmp/dms-multi-all-trace.json
+          python tools/real_video_bench.py --video /tmp/multiface.webm --mode replay --backend CPU --zone left --seconds 17.8 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-multi-left.json --trace-output /tmp/dms-multi-left-trace.json
           node tools/check_multiface_control.cjs /tmp/dms-multi-all-trace.json /tmp/dms-multi-left-trace.json
       - name: Actual MediaPipe virtual camera, CPU, face-free control
         if: always()
