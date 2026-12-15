@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Stationary DMS bench. Real application, real MediaPipe; no mock inference.
+Replay a local approved video or feed it through Chromium's virtual camera.
+Outputs aggregate diagnostics only. A replay is not physical hardware qualification.
+"""
+import argparse
+import contextlib
+import functools
+import hashlib
+import http.server
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import threading
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task"
+SDK = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/"
+STATES = ("forward", "away", "closed", "unknown")
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+@contextlib.contextmanager
+def serve():
+    # Serve only the application's generated HTML, not the repository or footage.
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "DMS.html").write_bytes((ROOT / "DMS.html").read_bytes())
+        handler = functools.partial(QuietHandler, directory=d)
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}"
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join()
+
+
+def video_duration(path):
+    p = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        capture_output=True, text=True, check=True, timeout=30
+    )
+    duration = float(p.stdout.strip())
+    if not math.isfinite(duration) or duration <= 0 or duration > 180:
+        raise ValueError("Video must have a finite duration in (0, 180] seconds")
+    return duration
+
+
+def allowed_request(url, method, origin):
+    # Limit the external requests to the pinned runtime and model. This is a
+    # network allowlist for this harness, not a general application privacy audit.
+    if url.startswith(origin + "/"):
+        return method == "GET"
+    return method == "GET" and (url == MODEL or url.startswith(SDK))
+
+
+def summarize(raw, mode, backend, source_sha, duration):
+    evidence = raw.get("visionEvidence") or {}
+    obs = raw.get("observationMetrics") or {}
+    pipe = raw.get("pipelineMetrics") or {}
+    if obs.get("frames", 0) <= 0 or pipe.get("processedFrames", 0) <= 0:
+        raise ValueError("No processed observations; do not report a passing run")
+    if evidence.get("source") != ("camera" if mode == "virtual-camera" else "video"):
+        raise ValueError("Unexpected acquisition source")
+    if evidence.get("inferenceDelegate") not in ("CPU", "GPU"):
+        raise ValueError("Backend not recorded by this application version")
+    durations = obs.get("durationMs") or {}
+    if any(k not in STATES or not isinstance(v, (int, float))
+           or not math.isfinite(v) or v < 0 for k, v in durations.items()):
+        raise ValueError("Invalid observation durations")
+    total = sum(durations.values())
+    unknown = durations.get("unknown", 0)
+    if total <= 0:
+        raise ValueError("No represented observation duration")
+    return {
+        "schema": "dms-real-inference-bench-1",
+        "sourceCommit": source_sha,
+        "mode": mode,
+        "inputDurationSeconds": duration,
+        "requestedBackend": backend,
+        "initializedBackend": evidence["inferenceDelegate"],
+        "fallbackReason": evidence.get("fallbackReason"),
+        "driverZone": evidence.get("driverZone"),
+        "overlayEnabled": evidence.get("overlayAtExport", evidence.get("overlayInitiallyEnabled")),
+        "calibrationValidAtEnd": evidence.get("calibrationValidAtEnd"),
+        "calibration": raw.get("calibration"),
+        "observations": obs,
+        "observedUnknownFraction": unknown / total,
+        "pipeline": pipe,
+        "verdict": "REVIEW_REQUIRED",
+        "groundTruth": False,
+        "limitations": [
+            "Actual MediaPipe inference, no substituted landmarks.",
+            "Replay/virtual camera is not a physical sensor or Safari qualification.",
+            "No independent accuracy conclusion without separately approved labels.",
+            "Processing latency is not capture-to-result latency.",
+            "Virtual camera starts at acquisition and may loop; do not use looped runs as event ground truth."
+        ]
+    }
+
+
+def negative_control(report):
+    obs = report["observations"]
+    if obs.get("reasons", {}).get("no_face", 0) < 10:
+        raise ValueError("Insufficient negative-control observations")
+    if any(obs.get("observations", {}).get(k, 0) for k in ("forward", "away", "closed")):
+        raise ValueError("Face-free control produced a classified face observation")
+    if report["calibrationValidAtEnd"] or report.get("calibration", {}).get("validSamples", 0):
+        raise ValueError("Face-free control accepted calibration")
+    report["verdict"] = "PASS_NO_FACE_CONTROL_ONLY"
+
+
+def run(args):
+    from playwright.sync_api import sync_playwright
+    path = args.video.resolve(strict=True)
+    duration = video_duration(path)
+    if args.seconds <= 0 or args.seconds > 120 or args.calibrate_at < 0:
+        raise ValueError("Invalid bench duration or calibration offset")
+    if args.mode == "virtual-camera" and args.seconds + 2 >= duration:
+        raise ValueError("Virtual camera input must exceed the run by at least 2 seconds")
+    if not args.negative_control and args.calibrate_at + 3 >= min(duration, args.seconds):
+        raise ValueError("Provide at least 3 seconds after the independently selected calibration offset")
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    with tempfile.TemporaryDirectory() as d, serve() as origin, sync_playwright() as pw:
+        launch_args = []
+        if args.mode == "virtual-camera":
+            y4m = Path(d) / "camera.y4m"
+            subprocess.run(
+                ["ffmpeg", "-nostdin", "-v", "error", "-i", str(path),
+                 "-map", "0:v:0", "-an", "-vf", "scale=640:480:force_original_aspect_ratio=decrease,pad=640:480:(ow-iw)/2:(oh-ih)/2,fps=30",
+                 "-t", str(args.seconds + 2), "-pix_fmt", "yuv420p", "-f", "yuv4mpegpipe", str(y4m)],
+                check=True, timeout=120
+            )
+            launch_args = ["--use-fake-device-for-media-stream",
+                           "--use-file-for-fake-video-capture=" + str(y4m)]
+        browser = pw.chromium.launch(headless=not args.headed, args=launch_args,
+                                      executable_path=os.environ.get("CHROMIUM_PATH") or None)
+        context = browser.new_context(accept_downloads=True)
+        if args.mode == "virtual-camera":
+            context.grant_permissions(["camera"], origin=origin)
+        page = context.new_page()
+        # Do not log request URLs or image contents. Block unrelated external traffic.
+        def route_request(route):
+            request = route.request
+            if allowed_request(request.url, request.method, origin):
+                route.continue_()
+            else:
+                route.abort()
+        context.route("**/*", route_request)
+        errors = []
+        page.on("pageerror", lambda _: errors.append(True))
+        try:
+            page.goto(origin + "/DMS.html", wait_until="load")
+            page.locator("#consent").check()
+            page.locator("#inferenceDelegate").select_option(args.backend)
+            page.locator("#driverZone").select_option(args.zone)
+            page.locator("#landmarkOverlay").set_checked(args.overlay)
+            page.locator("#speedAvailable").check()
+            page.locator("#speed").evaluate("(el,v)=>{el.value=String(v);el.dispatchEvent(new Event('input'))}", args.speed)
+            if args.mode == "replay":
+                page.locator("#file").set_input_files(path)
+            else:
+                page.locator("#live").click()
+            page.wait_for_function("!document.getElementById('calibrate').disabled || (mode==='idle'&&engine.output.state==='FAULT')", timeout=60000)
+            if page.locator("#calibrate").is_disabled():
+                raise RuntimeError("Vision startup failed; check model/network/browser")
+            start = time.monotonic()
+            # Calibrate only when the independently chosen forward segment starts.
+            # Negative controls deliberately attempt calibration on no-face input.
+            if args.mode == "replay":
+                page.wait_for_function("video.currentTime >= " + str(args.calibrate_at) + " || mode==='idle'", timeout=1000 * (args.calibrate_at + 10))
+            else:
+                page.wait_for_timeout(int(args.calibrate_at * 1000))
+            if page.locator("#calibrate").is_disabled():
+                raise RuntimeError("Input stopped before calibration")
+            page.locator("#calibrate").click()
+            deadline = start + min(args.seconds, duration)
+            while time.monotonic() < deadline:
+                if page.evaluate("mode==='idle'"):
+                    break
+                page.wait_for_timeout(100)
+            if page.evaluate("mode!=='idle'"):
+                page.locator("#stop").click()
+            elif page.locator("#message").inner_text() != "Recording completed.":
+                raise RuntimeError("Vision stopped unexpectedly")
+            if errors:
+                raise RuntimeError("Uncaught browser errors during inference")
+            with page.expect_download() as downloaded:
+                page.locator("#export").click()
+            raw = json.loads(Path(downloaded.value.path()).read_text())
+            report = summarize(raw, args.mode, args.backend, sha, duration)
+            if args.negative_control:
+                negative_control(report)
+            elif not report["calibrationValidAtEnd"]:
+                report["verdict"] = "CALIBRATION_NOT_VALID_AT_END"
+            return report
+        finally:
+            context.close()
+            browser.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--video", type=Path, required=True)
+    parser.add_argument("--mode", choices=["replay", "virtual-camera"], default="replay")
+    parser.add_argument("--backend", choices=["CPU", "GPU", "AUTO"], default="CPU")
+    parser.add_argument("--zone", choices=["all", "left", "right"], default="all")
+    parser.add_argument("--seconds", type=float, default=60)
+    parser.add_argument("--calibrate-at", type=float, required=True)
+    parser.add_argument("--speed", type=int, choices=range(0, 131), default=50)
+    parser.add_argument("--overlay", action="store_true")
+    parser.add_argument("--headed", action="store_true")
+    parser.add_argument("--negative-control", action="store_true")
+    parser.add_argument("--authorized-input", action="store_true", required=True,
+                        help="Confirm rights/consent for this local input and environment")
+    parser.add_argument("--allow-external-runtime", action="store_true", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if not all(map(math.isfinite, (args.seconds, args.calibrate_at))):
+        parser.error("Times must be finite")
+    if args.output.exists():
+        parser.error("Output already exists; choose a fresh report path")
+    report = run(args)
+    args.output.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

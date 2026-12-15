@@ -1,0 +1,29 @@
+name: Real inference bench smoke
+on:
+  pull_request:
+    paths:
+      - 'tools/real_video_bench.py'
+      - 'tools/real_video_bench_test.py'
+      - '.github/workflows/real-inference-bench.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  negative-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools -p real_video_bench_test.py
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Generate face-free video (no personal data)
+        run: ffmpeg -nostdin -v error -f lavfi -i color=c=gray:s=640x480:r=30 -t 12 -an -c:v libvpx -threads 2 /tmp/negative.webm
+      - name: Actual MediaPipe replay, CPU, face-free control
+        run: python tools/real_video_bench.py --video /tmp/negative.webm --mode replay --backend CPU --seconds 7 --calibrate-at 0 --negative-control --authorized-input --allow-external-runtime --output /tmp/dms-replay.json
+      - name: Actual MediaPipe virtual camera, CPU, face-free control
+        run: python tools/real_video_bench.py --video /tmp/negative.webm --mode virtual-camera --backend CPU --seconds 7 --calibrate-at 0 --negative-control --authorized-input --allow-external-runtime --output /tmp/dms-virtual.json
