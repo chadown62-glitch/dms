@@ -180,7 +180,7 @@ class PipelineMetrics {
 class FaceContinuity {
  constructor(){this.missingSince=null;this.invalidated=false;}
  update(t,hasGeometry){
-  if(hasGeometry){this.missingSince=null;this.invalidated=false;return false;}
+  if(hasGeometry){const expired=this.missingSince!==null&&!this.invalidated&&t-this.missingSince>=DEFAULTS.maxGapMs;this.missingSince=null;this.invalidated=false;return expired;}
   if(this.missingSince===null)this.missingSince=t;
   if(!this.invalidated&&t-this.missingSince>=DEFAULTS.maxGapMs){this.invalidated=true;return true;}
   return false;

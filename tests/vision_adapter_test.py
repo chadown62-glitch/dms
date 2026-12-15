@@ -104,5 +104,21 @@ with sync_playwright() as p:
     frames(9100,9500);expect(state).to_have_text('FORWARD')
     page.locator('#stop').click()
     print('PASS: prolonged face loss requires new calibration and retains unresolved warning')
+    # Session provenance: a finished vision run remains inspectable during simulation,
+    # but a new failed vision attempt cannot export stale summaries as its own.
+    import json
+    def export_report():
+        with page.expect_download() as d:page.locator('#export').click()
+        return json.loads(Path(d.value.path()).read_text())
+    data=export_report()
+    assert data['currentMode']=='idle' and data['visionEvidence']['source']=='camera' and not data['visionEvidence']['active'],data
+    assert data['visionEvidence']['calibrationValidAtEnd'] and not data['visionEvidence']['calibrationCurrentlyValid'],data
+    assert data['pipelineMetrics']['source']=='camera' and data['calibration']['validSamples']>=20,data
+    page.locator('#manualStart').click()
+    data=export_report();assert data['currentMode']=='manual' and not data['visionEvidence']['active'],data
+    page.locator('#stop').click();page.locator('#consent').uncheck();page.locator('#live').click()
+    data=export_report()
+    assert data['currentMode']=='idle' and all(data[k] is None for k in ['visionEvidence','calibration','observationMetrics','pipelineMetrics']),data
+    print('PASS: vision evidence is scoped to the latest successful vision session and cleared on new attempt')
     assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
     browser.close()
