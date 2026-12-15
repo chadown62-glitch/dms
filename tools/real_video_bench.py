@@ -174,6 +174,22 @@ def negative_control(report):
     report["verdict"] = "PASS_NO_FACE_CONTROL_ONLY"
 
 
+def apply_control(report, negative=False, positive=False):
+    """Preserve measured data even when a functional control fails."""
+    try:
+        if negative:
+            negative_control(report)
+        elif positive:
+            positive_control(report)
+        elif not report["calibrationValidAtEnd"]:
+            report["verdict"] = "CALIBRATION_NOT_VALID_AT_END"
+    except ValueError as exc:
+        # Only the fixed, non-identifying messages from control validators.
+        report["verdict"] = "FAIL_FUNCTIONAL_CONTROL"
+        report["controlFailure"] = str(exc)
+    return report
+
+
 def run(args):
     from playwright.sync_api import sync_playwright
     path = args.video.resolve(strict=True)
@@ -275,13 +291,7 @@ def run(args):
             report["inputSha256"] = sha256_file(path)
             report["applicationSha256"] = sha256_file(ROOT / "DMS.html")
             report["platform"] = {"os": platform.system(), "release": platform.release(), "architecture": platform.machine(), "browser": browser.version}
-            if args.negative_control:
-                negative_control(report)
-            elif args.positive_control:
-                positive_control(report)
-            elif not report["calibrationValidAtEnd"]:
-                report["verdict"] = "CALIBRATION_NOT_VALID_AT_END"
-            return report
+            return apply_control(report, args.negative_control, args.positive_control)
         finally:
             context.close()
             browser.close()
@@ -316,6 +326,8 @@ def main():
     report = run(args)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
+    if report["verdict"] == "FAIL_FUNCTIONAL_CONTROL":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

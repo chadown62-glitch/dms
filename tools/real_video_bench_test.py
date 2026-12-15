@@ -1,5 +1,5 @@
 import unittest
-from real_video_bench import allowed_request, summarize, negative_control, positive_control
+from real_video_bench import allowed_request, summarize, negative_control, positive_control, apply_control
 
 class BenchTests(unittest.TestCase):
     def raw(self):
@@ -40,6 +40,15 @@ class BenchTests(unittest.TestCase):
         r["observations"]["calibratedMs"]=1200
         positive_control(r)
         self.assertEqual(r["verdict"],"PASS_STATIC_PORTRAIT_CONTROL_ONLY")
+
+    def test_failed_control_preserves_measurements(self):
+        r=summarize(self.raw(),"replay","CPU","abc",2)
+        result=apply_control(r, positive=True)
+        self.assertEqual(result["verdict"],"FAIL_FUNCTIONAL_CONTROL")
+        self.assertEqual(result["controlFailure"],"Static portrait calibration failed")
+        self.assertEqual(result["observations"]["frames"],40)
+        self.assertEqual(result["pipeline"]["processedFrames"],40)
+        self.assertEqual(result["calibration"]["validSamples"],0)
 
     def test_allowlist(self):
         origin="http://127.0.0.1:8000"

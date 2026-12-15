@@ -30,18 +30,28 @@ def main():
                     "platform":r["platform"],"fps":r["pipeline"]["averageProcessedFps"],
                     "p95Ms":r["pipeline"]["callbackToDecision"]["p95Ms"],
                     "calibratedUnknownFraction":r["observations"]["calibratedUnknownFraction"],
+                    "calibrationValidAtEnd":r["calibrationValidAtEnd"],
+                    "calibration":r["calibration"],"observations":r["observations"],
+                    "pipeline":r["pipeline"],"controlFailure":r.get("controlFailure"),
                     "verdict":r["verdict"]})
             except Exception as exc:
                 results.append({"repeat":repeat+1,"requested":backend,"verdict":"BLOCKED_OR_FAILED","errorType":type(exc).__name__})
     usable=[r for r in results if r["verdict"]=="PASS_STATIC_PORTRAIT_CONTROL_ONLY"]
     matched=len(usable)==6 and len({(r["inputSha256"],r["applicationSha256"],json.dumps(r["platform"],sort_keys=True)) for r in usable})==1
     summary={}
-    if matched:
-        for backend in ("CPU","AUTO"):
-            rows=[r for r in usable if r["requested"]==backend]
-            summary[backend]={"initialized":list(sorted({r["initialized"] for r in rows})),
-                "medianFPS":median(r["fps"] for r in rows),"medianP95Ms":median(r["p95Ms"] for r in rows),
-                "worstCalibratedUnknown":max(r["calibratedUnknownFraction"] for r in rows)}
+    for backend in ("CPU","AUTO"):
+        rows=[r for r in usable if r["requested"]==backend]
+        summary[backend]={"successfulControls":len(rows),"attemptedControls":3,
+            "initialized":list(sorted({r["initialized"] for r in rows})),
+            "medianFPS":median(r["fps"] for r in rows) if rows else None,
+            "medianP95Ms":median(r["p95Ms"] for r in rows) if rows else None,
+            "worstCalibratedUnknown":max(r["calibratedUnknownFraction"] for r in rows) if rows else None,
+            "descriptiveSuccessfulRunsOnly":not matched}
+    if matched and (summary["CPU"]["initialized"] != ["CPU"] or summary["AUTO"]["initialized"] != ["GPU"]):
+        # AUTO fallback is useful operationally but not a GPU comparison.
+        matched=False
+        for item in summary.values():
+            item["descriptiveSuccessfulRunsOnly"]=True
     out={"schema":"dms-backend-comparison-1","verdict":"REVIEW_REQUIRED" if matched else "BLOCKED_OR_FAILED",
         "runs":results,"summary":summary,
         "limitations":["Same portrait/host/browser, alternating order; no claim of hardware GPU acceleration or target Mac equivalence.",
