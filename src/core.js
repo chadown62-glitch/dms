@@ -148,15 +148,15 @@ function observationReason(f,base,faceCount,obs){
  return obs==='away'?'off_center':'forward';
 }
 class ObservationMetrics {
- constructor(){this.frames=0;this.reasons={};this.observations={};this.durationMs={};this.unobservedGapMs=0;this.last=null;this.previous=null;}
- record(t,obs,reason){
+ constructor(){this.frames=0;this.reasons={};this.observations={};this.durationMs={};this.reasonDurationMs={};this.calibratedMs=0;this.calibratedUnknownMs=0;this.uncalibratedMs=0;this.interruptions={};this.unobservedGapMs=0;this.last=null;this.previous=null;}
+ record(t,obs,reason,calibrated=false){
   if(!Number.isFinite(t)||t<0||(this.last!==null&&t<=this.last))return false;
   this.frames++;this.reasons[reason]=(this.reasons[reason]||0)+1;this.observations[obs]=(this.observations[obs]||0)+1;
-  if(this.last!==null){const dt=t-this.last;if(dt>DEFAULTS.maxGapMs||this.previous===null)this.unobservedGapMs+=dt;else this.durationMs[this.previous]=(this.durationMs[this.previous]||0)+dt;}
-  this.last=t;this.previous=obs;return true;
+  if(this.last!==null){const dt=t-this.last;if(dt>DEFAULTS.maxGapMs||this.previous===null)this.unobservedGapMs+=dt;else{const p=this.previous;this.durationMs[p.obs]=(this.durationMs[p.obs]||0)+dt;this.reasonDurationMs[p.reason]=(this.reasonDurationMs[p.reason]||0)+dt;if(p.calibrated){this.calibratedMs+=dt;if(p.obs==='unknown')this.calibratedUnknownMs+=dt;}else this.uncalibratedMs+=dt;}}
+  this.last=t;this.previous={obs,reason,calibrated:calibrated===true};return true;
  }
- interrupt(){this.previous=null;}
- snapshot(){return {frames:this.frames,reasons:{...this.reasons},observations:{...this.observations},durationMs:{...this.durationMs},unobservedGapMs:this.unobservedGapMs,clock:'effective video presentation time',groundTruth:false};}
+ interrupt(reason='unspecified'){this.previous=null;this.interruptions[reason]=(this.interruptions[reason]||0)+1;}
+ snapshot(){return {frames:this.frames,reasons:{...this.reasons},observations:{...this.observations},durationMs:{...this.durationMs},reasonDurationMs:{...this.reasonDurationMs},calibratedMs:this.calibratedMs,calibratedUnknownMs:this.calibratedUnknownMs,calibratedUnknownFraction:this.calibratedMs?this.calibratedUnknownMs/this.calibratedMs:null,uncalibratedMs:this.uncalibratedMs,interruptions:{...this.interruptions},unobservedGapMs:this.unobservedGapMs,clock:'effective video presentation time',groundTruth:false};}
 }
 
 

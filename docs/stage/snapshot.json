@@ -159,6 +159,11 @@
           "Essai fonctionnel Mac — 15/12",
           "12/12 déclarés PASS",
           "Femto Bolt, 60 s, regard, fermeture, récupération, masquage et reconnexion; mesures indépendantes manquantes."
+        ],
+        [
+          "UNKNOWN excessif — Mac",
+          "Investigation candidate",
+          "Durées par cause, taux calibré + total, réduction de charge affichage; cause réelle non confirmée."
         ]
       ]
     },
@@ -4026,6 +4031,12 @@
           "Essai physique Mac / Femto Bolt",
           "12/12 scénarios déclarés PASS, 8 tickets passés en cours",
           "SHA testé, export JSON, métriques, répétitions et revue indépendante manquants."
+        ],
+        [
+          "15/12/2026",
+          "UNKNOWN signalé sur Mac",
+          "Diagnostic candidat par durée, phase calibrée et interruptions; rendu optimisé",
+          "Comparer 60 s overlay ON/OFF; seuils inchangés. Refonte menus après validation."
         ]
       ]
     },
@@ -4229,6 +4240,14 @@
           "Horloge murale contrôlée uniquement dans mock; stalls injectés explicitement",
           "Échec push puis relance verte sur même SHA; régression de discontinuité ajoutée",
           "Candidat; CI requise"
+        ],
+        [
+          "L3",
+          "UNKNOWN trop fréquent signalé par opérateur",
+          "Disponibilité du suivi insuffisante",
+          "Diagnostic par durée et interruption; rendu groupé et option overlay",
+          "6 tests de métriques via harnais JS; cause physique non démontrée",
+          "Candidat, CI et export réel requis"
         ]
       ]
     },

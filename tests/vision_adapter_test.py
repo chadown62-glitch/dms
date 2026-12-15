@@ -71,9 +71,16 @@ with sync_playwright() as p:
     print('PASS: rejected and unstable calibration retry without relaxing acceptance')
     start();frames(0,100);expect(page.locator('#quality')).to_have_text('calibration required')
     page.locator('#calibrate').click();frames(200,2200);expect(page.locator('#quality')).to_have_text('forward')
+    page.locator('#landmarkOverlay').uncheck()
+    # Disabling the overlay must not disable inference or change the observation.
+    n=page.evaluate('inferenceTimes.length')
     page.evaluate('window.faceCount=2');frames(2300,2300);expect(page.locator('#quality')).to_have_text('multiple faces')
+    assert page.evaluate('inferenceTimes.length')==n+1
     metrics=page.evaluate('observationMetrics.snapshot()')
     assert metrics['reasons']['multiple_faces']==1 and metrics['frames']==24 and not metrics['groundTruth'],metrics
+    assert metrics['uncalibratedMs']>0 and metrics['calibratedMs']>0 and metrics['reasonDurationMs']['calibration_required']>0,metrics
+    assert metrics['interruptions']['operator_calibration']==1,metrics
+    page.locator('#landmarkOverlay').check()
     page.locator('#stop').click();expect(page.locator('#quality')).to_have_text('Not observing')
     print('PASS: observation diagnostics and session counters are separate from decisions')
     page.evaluate('window.faceCount=1;window.away=false')
