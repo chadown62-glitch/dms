@@ -1,7 +1,7 @@
 # DMS — Requirements and Automotive SPICE 4.1 work plan
 Date: 15 December 2026. Stationary internship prototype only. This is a project-specific alignment with the VDA QMC Automotive SPICE PRM/PAM 4.1 (24 August 2026; https://vda-qmc.de/en/automotive-spice/automotive-spice-veroeffentlichungen/), not an assessment, certificate, or claim of process capability. The V-cycle is a chosen lifecycle, not prescribed by the PAM.
 
-**Jira snapshot:** 47/106 Done, 40 In progress, 19 To do; four generic issues outside DMS. 16 provisional baseline requirements in progress, R17 to do, seven additional proposals to do. No formal requirement approval established. Done tickets do not establish formal acceptance. Main code 8fd603362ce98ebe4e7d9a679a0b1c4417076f79; candidate PR #27 c1c9e8878066bd70eb85477f9559f159c8a9beb2 passed all five PR and push workflows, not merged at snapshot. Latest physical evidence is from a candidate without embedded exact SHA. 
+**Jira snapshot (RC1 closure review):** 47/106 Done, 45 In progress, 14 To do; four generic issues outside DMS. No formal requirement approval established. Main remains 8fd603362ce98ebe4e7d9a679a0b1c4417076f79; integrated candidate PR #29, application fingerprint ea5920e180bd9a0aa724967e7b26e3e94d574a4a. See [closure dossier](RC1_CLOSURE_DOSSIER.md) for latest gates; no acceptance implied.
 
 ## SYS.2 and SWE.1: requirement catalogue
 System shall statements retain R01–R17 identifiers and source wording from REQUIREMENTS.md. SW-01–SW-17 are draft software allocations, not approved new baseline items. Test references retain the existing mapping. No additional Jira IDs are invented.

@@ -46,7 +46,7 @@
           "En cours",
           {
             "f": "COUNTIF(Jira!C2:C107,\"En cours\")",
-            "v": 44
+            "v": 45
           },
           "Statut Jira."
         ],
@@ -54,7 +54,7 @@
           "À faire",
           {
             "f": "COUNTIF(Jira!C2:C107,\"À faire\")",
-            "v": 15
+            "v": 14
           },
           "Statut Jira."
         ],
@@ -224,6 +224,11 @@
           "DMS Studio 0.4.0 RC1",
           "Candidat intégré PR #29 → main",
           "Empreinte compilation ea5920e180bd9a0aa724967e7b26e3e94d574a4a; interface structurée, preuves et checklist. CI exacte et qualification physique ouvertes."
+        ],
+        [
+          "Clôture RC1",
+          "59 tickets ouverts catégorisés",
+          "Dossier de clôture et revue fault-policy; SCRUM-16 en cours. Aucun PASS inventé; CI, matériel, indépendance et approbations restants."
         ]
       ]
     },
@@ -386,7 +391,7 @@
         [
           "SCRUM-16",
           "US-01.4 — Approve fault and degraded-mode policies",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "p0",
@@ -4232,6 +4237,12 @@
           "Livraison RC1",
           "Consolidation #27–29, HMI et provenance export, checklist physique",
           "Banc réel f6d0d3f 3/3 jobs verts; RC1 non fusionnée. Jira 47/44/15."
+        ],
+        [
+          "15/12/2026",
+          "Revue clôture Jira",
+          "59 tickets ouverts, 9 groupes exhaustifs; revue fault-policy RC1 préparée",
+          "Relance job Playwright HTTP 403; aucune clôture sans preuve. {\"Terminé\":47,\"En cours\":45,\"À faire\":14}"
         ]
       ]
     },
@@ -4362,6 +4373,11 @@
           "Checklist RC1",
           "docs/RELEASE_CANDIDATE.md",
           "Périmètre, preuves, critères de livraison et procédure de lancement."
+        ],
+        [
+          "Clôture RC1",
+          "docs/RC1_CLOSURE_DOSSIER.md; docs/RC1_FAULT_POLICY_REVIEW.md",
+          "Disposition par groupe, preuves, dépendances et approbations."
         ]
       ]
     },

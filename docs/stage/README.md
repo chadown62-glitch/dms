@@ -1,6 +1,6 @@
 # DMS — Dossier de suivi du stage
 
-**Version documentaire : 15 décembre 2026** · **Référence du code :** `8fd603362ce98ebe4e7d9a679a0b1c4417076f79` · **Jira :** 47/106 terminés, 44 en cours, 15 à faire.
+**Version documentaire : 15 décembre 2026** · **Référence du code :** `8fd603362ce98ebe4e7d9a679a0b1c4417076f79` · **Jira :** 47/106 terminés, 45 en cours, 14 à faire.
 
 ## Livrables
 
@@ -62,3 +62,5 @@ Trois contrôles initiaux réussis dans le cloud (run 49546613499), sans validat
 
 ## DMS Studio RC1
 Voir [checklist de livraison](../RELEASE_CANDIDATE.md). PR #29 consolidée vers main. Validation physique, CI exacte et approbations encore ouvertes.
+
+Voir aussi [dossier de clôture](../RC1_CLOSURE_DOSSIER.md) et [revue des politiques de défaut](../RC1_FAULT_POLICY_REVIEW.md).
