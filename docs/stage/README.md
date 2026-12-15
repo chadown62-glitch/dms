@@ -32,3 +32,7 @@ Le dépôt est public : ne jamais committer de photos, vidéos, identifiants, lo
 ## Mise à jour du 15 décembre — PR #20
 
 78 tests du moteur réussis, CI candidate complète verte (Windows/Linux/macOS et navigateur/mutation), fusion sur main. Le suivi inclut les nouvelles protections de continuité faciale et la provenance des agrégats. Les statuts sont un instantané Jira; le classeur ne contacte pas Jira automatiquement. La preuve réelle après ce changement reste à produire.
+
+## Contrôle de cohérence
+
+Les statuts des exigences et tests sont des formules reliées à l'onglet Jira. Le générateur recalcule les caches et refuse les références incohérentes, la matrice invalide et les exigences baseline sans cas de test. `node docs/stage/regenerate.cjs --check` contrôle la cohérence interne et le XLSX exact; le workflow Stage documentation verification l'exécute sur chaque push/PR. Modifier `snapshot.json` après un relevé réel Jira, régénérer et committer les deux fichiers ensemble. Les résultats d'essais et approbations ne sont pas déduits automatiquement d'un statut; cette CI ne contacte pas Jira et ne vérifie pas l'actualité externe.
