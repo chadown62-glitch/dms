@@ -8,6 +8,13 @@ from statistics import median
 from types import SimpleNamespace
 from real_video_bench import run
 
+def expected_size(decoded, profile):
+    w,h=decoded["width"],decoded["height"]
+    if not isinstance(w,int) or not isinstance(h,int) or min(w,h)<1:
+        raise ValueError("Invalid decoded dimensions")
+    scale=1 if profile=="native" else min(1,int(profile)/max(w,h))
+    return {"width":max(1,int(w*scale+.5)),"height":max(1,int(h*scale+.5))}
+
 def summarize(rows):
     out={}
     for profile in ("native","480","360"):
@@ -21,7 +28,8 @@ def summarize(rows):
     complete=all(v["attempts"]==v["successful"]==3 for v in out.values())
     if complete:
         complete=(len({(r["inputSha256"],r["applicationSha256"],json.dumps(r["platform"],sort_keys=True),json.dumps(r["decodedSize"],sort_keys=True)) for r in rows})==1
-                  and all(r["backend"]=="CPU" for r in rows))
+                  and all(r["backend"]=="CPU" and r["size"]==expected_size(r["decodedSize"],r["profile"]) for r in rows)
+                  and all({r["repeat"] for r in rows if r["profile"]==p}=={1,2,3} for p in out))
     return {"schema":"dms-resolution-comparison-1","verdict":"REVIEW_REQUIRED" if complete else "BLOCKED_OR_FAILED",
             "summary":out,"runs":rows,
             "limitations":["Static portrait control only; no dynamic human gaze accuracy or physical camera qualification.",

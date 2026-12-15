@@ -9,6 +9,7 @@ on:
       - 'tools/check_multiface_control*.cjs'
       - 'tools/compare_backends.py'
       - 'tools/compare_input_profiles*.py'
+      - 'tools/compare_profile_stress*.cjs'
       - 'tools/real_video_bench.py'
       - 'tools/real_video_bench_test.py'
       - 'tools/generate_portrait_control.py'
@@ -33,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tools/correlation_gate.test.cjs tools/score_video_trace.test.cjs tools/summarize_portrait_stress.test.cjs tools/check_multiface_control.test.cjs
+      - run: node --test tools/correlation_gate.test.cjs tools/score_video_trace.test.cjs tools/summarize_portrait_stress.test.cjs tools/check_multiface_control.test.cjs tools/compare_profile_stress.test.cjs
       - run: python -m unittest discover -s tools -p real_video_bench_test.py
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
@@ -64,6 +65,15 @@ jobs:
           python tools/real_video_bench.py --video /tmp/multiface.webm --mode replay --backend CPU --zone all --seconds 17.8 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-multi-all.json --trace-output /tmp/dms-multi-all-trace.json
           python tools/real_video_bench.py --video /tmp/multiface.webm --mode replay --backend CPU --zone left --seconds 17.8 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-multi-left.json --trace-output /tmp/dms-multi-left-trace.json
           node tools/check_multiface_control.cjs /tmp/dms-multi-all-trace.json /tmp/dms-multi-left-trace.json
+      - name: Reduced full-frame 480 profile non-regression controls
+        run: |
+          python tools/real_video_bench.py --video /tmp/stress.webm --mode replay --backend CPU --input-profile 480 --seconds 29 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-stress-480.json --trace-output /tmp/dms-stress-480-trace.json
+          node tools/compare_profile_stress.cjs /tmp/dms-stress-trace.json /tmp/dms-stress-480-trace.json
+          python tools/real_video_bench.py --video /tmp/occlusion.webm --mode replay --backend CPU --input-profile 480 --seconds 11 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-occlusion-480.json --trace-output /tmp/dms-occlusion-480-trace.json
+          node tools/check_occlusion_control.cjs /tmp/dms-occlusion-480-trace.json
+          python tools/real_video_bench.py --video /tmp/multiface.webm --mode replay --backend CPU --input-profile 480 --zone all --seconds 17.8 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-multi-all-480.json --trace-output /tmp/dms-multi-all-480-trace.json
+          python tools/real_video_bench.py --video /tmp/multiface.webm --mode replay --backend CPU --input-profile 480 --zone left --seconds 17.8 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-multi-left-480.json --trace-output /tmp/dms-multi-left-480-trace.json
+          node tools/check_multiface_control.cjs /tmp/dms-multi-all-480-trace.json /tmp/dms-multi-left-480-trace.json
       - name: Actual MediaPipe virtual camera, CPU, face-free control
         if: always()
         run: python tools/real_video_bench.py --video /tmp/negative.webm --mode virtual-camera --backend CPU --seconds 7 --calibrate-at 0 --negative-control --authorized-input --allow-external-runtime --output /tmp/dms-virtual.json
