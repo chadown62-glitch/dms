@@ -27,3 +27,17 @@ test('no calibrated denominator does not invent a zero percent UNKNOWN rate',()=
  assert.equal(m.snapshot().calibratedUnknownFraction,null);
  const s=m.snapshot();s.reasonDurationMs.calibration_required=999;assert.equal(m.snapshot().reasonDurationMs.calibration_required,100);
 });
+
+test('calibration invalidation on observed face loss does not hide UNKNOWN time',()=>{
+ const m=new ObservationMetrics();
+ m.record(0,'forward','forward',true);
+ m.record(100,'unknown','no_face',true);
+ m.record(200,'unknown','no_face',true);
+ m.note('prolonged_face_loss');
+ m.record(300,'unknown','no_face',false);
+ m.record(400,'unknown','calibration_required',false);
+ const s=m.snapshot();
+ assert.equal(s.durationMs.unknown,300);assert.equal(s.calibratedUnknownMs,200);
+ assert.equal(s.uncalibratedMs,100);assert.equal(s.unobservedGapMs,0);
+ assert.equal(s.interruptions.prolonged_face_loss,1);
+});

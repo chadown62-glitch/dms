@@ -167,7 +167,7 @@ async function start(kind,file){stop();const id=epoch;calibrationSummary=null;ob
   }
   frameWidth=w;frameHeight=h;
   const inferenceStart=performance.now(),result=model.detectForVideo(video,media),inferenceMs=performance.now()-inferenceStart;const faces=result.faceLandmarks||[],selected=DMS.selectDriverFace(faces,$('driverZone').value),face=selected.landmarks;const f=face?DMS.features(face,video.videoWidth,video.videoHeight):null;const selectedCount=face?1:selected.reason==='multiple_faces'||selected.reason==='ambiguous_driver_zone'?2:0;
-  if(faceContinuity.update(media,!!f&&(!f.lidOnly||DMS.classify(f,base)==='closed'),DMS.hasSpatialFace(face))&&base){base=null;samples=null;observationMetrics?.interrupt('prolonged_face_loss');interrupt('Prolonged face loss; recalibration required');status('Face geometry lost for an extended interval. Recalibrate.');}
+  if(faceContinuity.update(media,!!f&&(!f.lidOnly||DMS.classify(f,base)==='closed'),DMS.hasSpatialFace(face))&&base){base=null;samples=null;observationMetrics?.note('prolonged_face_loss');interrupt('Prolonged face loss; recalibration required');status('Face geometry lost for an extended interval. Recalibrate.');}
   const drawOverlay=!!f&&$('landmarkOverlay').checked;
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}else if(drawOverlay||overlayWasDrawn)ctx.clearRect(0,0,canvas.width,canvas.height);
   overlayWasDrawn=drawOverlay;

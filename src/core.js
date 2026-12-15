@@ -214,7 +214,8 @@ class ObservationMetrics {
   if(this.last!==null){const dt=t-this.last;if(dt>DEFAULTS.maxGapMs||this.previous===null)this.unobservedGapMs+=dt;else{const p=this.previous;this.durationMs[p.obs]=(this.durationMs[p.obs]||0)+dt;this.reasonDurationMs[p.reason]=(this.reasonDurationMs[p.reason]||0)+dt;if(p.calibrated){this.calibratedMs+=dt;if(p.obs==='unknown')this.calibratedUnknownMs+=dt;}else this.uncalibratedMs+=dt;}}
   this.last=t;this.previous={obs,reason,calibrated:calibrated===true};return true;
  }
- interrupt(reason='unspecified'){this.previous=null;this.interruptions[reason]=(this.interruptions[reason]||0)+1;}
+ interrupt(reason='unspecified'){this.previous=null;this.note(reason);}
+ note(reason='unspecified'){this.interruptions[reason]=(this.interruptions[reason]||0)+1;}
  snapshot(){return {frames:this.frames,reasons:{...this.reasons},observations:{...this.observations},durationMs:{...this.durationMs},reasonDurationMs:{...this.reasonDurationMs},calibratedMs:this.calibratedMs,calibratedUnknownMs:this.calibratedUnknownMs,calibratedUnknownFraction:this.calibratedMs?this.calibratedUnknownMs/this.calibratedMs:null,uncalibratedMs:this.uncalibratedMs,interruptions:{...this.interruptions},unobservedGapMs:this.unobservedGapMs,clock:'effective video presentation time',groundTruth:false};}
 }
 
