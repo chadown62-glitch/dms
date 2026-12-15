@@ -3,8 +3,8 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {features,calibrate,classify,Engine}=require('../src/core.js');
 // Construct pixel-space landmark proxies. These are synthetic geometry, not faces or model outputs.
-function landmarks({w=640,h=480,scale=1,angle=0,dx=0,dy=0,eyeA=20,eyeB=20,noseX=0,irisA=0,irisB=0}={}){
- const positions={234:[-160,0],454:[160,0],10:[0,-144],152:[0,144],1:[noseX,14],33:[-115,-48],133:[-35,-48],159:[-75,-48-eyeA/2],145:[-75,-48+eyeA/2],468:[-75+irisA,-48],362:[35,-48],263:[115,-48],386:[75,-48-eyeB/2],374:[75,-48+eyeB/2],473:[75+irisB,-48]};
+function landmarks({w=640,h=480,scale=1,angle=0,dx=0,dy=0,eyeA=20,eyeB=20,noseX=0,noseY=14,irisA=0,irisB=0,irisY=0}={}){
+ const positions={234:[-160,0],454:[160,0],10:[0,-144],152:[0,144],1:[noseX,noseY],33:[-115,-48],133:[-35,-48],159:[-75,-48-eyeA/2],145:[-75,-48+eyeA/2],468:[-75+irisA,-48+irisY],362:[35,-48],263:[115,-48],386:[75,-48-eyeB/2],374:[75,-48+eyeB/2],473:[75+irisB,-48+irisY]};
  const a=Array.from({length:478},()=>({x:.5,y:.5})),c=Math.cos(angle),s=Math.sin(angle);
  for(const [i,[x,y]] of Object.entries(positions))a[i]={x:(w/2+dx+scale*(x*c-y*s))/w,y:(h/2+dy+scale*(x*s+y*c))/h};
  return features(a,w,h);
@@ -45,4 +45,10 @@ test('seeded synthetic transformations preserve classification',()=>{
  for(let i=0;i<1000;i++){const kind=i%5;const opts={angle:(rand()-.5)*.8,scale:.7+rand()*.3,dx:(rand()-.5)*80,dy:(rand()-.5)*50};
  if(kind===1){opts.eyeA=3;opts.eyeB=3;}if(kind===2)opts.eyeA=3;if(kind===3)opts.noseX=44;if(kind===4){opts.irisA=16;opts.irisB=16;}
  assert.equal(classify(landmarks(opts),base),['forward','closed','unknown','away','away'][kind]);}
+});
+
+test('impossible derived geometry is rejected at the feature boundary',()=>{
+ for(const options of [{noseY:200},{noseY:-200},{irisY:70},{irisY:-70}]){
+  const q=landmarks(options);assert.equal(q,null,JSON.stringify(options));assert.equal(classify(q,base),'unknown');
+ }
 });

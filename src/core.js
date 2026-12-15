@@ -70,7 +70,8 @@ function features(lm,w,h){
  const ux={x:axis.x/fw,y:axis.y/fw},uy={x:-ux.y,y:ux.x};const fh=dot(sub(bottom,top),uy);if(fh<h*.10||fh/fw<.45||fh/fw>2.5)return null;
  function eye(a,b,u,d,i){const A=p(a),B=p(b),U=p(u),D=p(d),I=p(i),v=sub(B,A),ew=norm(v);if(ew<fw*.09)return null;const ex={x:v.x/ew,y:v.y/ew},ey={x:-ex.y,y:ex.x},op=dot(sub(D,U),ey)/ew;if(op<0||op>.65)return null;return {open:op,x:dot(sub(I,mid(A,B)),ex)/ew,y:dot(sub(I,mid(U,D)),ey)/ew};}
  const a=eye(33,133,159,145,468),b=eye(362,263,386,374,473);if(!a||!b)return null;
- return {headX:dot(sub(nose,mid(l,r)),ux)/fw,headY:dot(sub(nose,top),uy)/fh,eyeX:(a.x+b.x)/2,eyeY:(a.y+b.y)/2,openA:a.open,openB:b.open,eyeDiff:Math.abs(a.x-b.x)};
+ const geometry={headX:dot(sub(nose,mid(l,r)),ux)/fw,headY:dot(sub(nose,top),uy)/fh,eyeX:(a.x+b.x)/2,eyeY:(a.y+b.y)/2,openA:a.open,openB:b.open,eyeDiff:Math.abs(a.x-b.x)};
+ return valid(geometry)?geometry:null;
 }
 const KEYS=['headX','headY','eyeX','eyeY','openA','openB','eyeDiff'];
 const valid=f=>!!f&&KEYS.every(k=>Number.isFinite(f[k]))&&Math.abs(f.headX)<=.75&&f.headY>=0&&f.headY<=1&&Math.abs(f.eyeX)<=.75&&Math.abs(f.eyeY)<=.5&&f.openA>=0&&f.openA<=.65&&f.openB>=0&&f.openB<=.65&&f.eyeDiff>=0&&f.eyeDiff<=1.5;

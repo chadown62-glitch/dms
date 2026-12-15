@@ -8,7 +8,7 @@ mock="""window.calls=[];window.released=0;window.cb=null;window.permission='allo
 Object.defineProperty(window,'isSecureContext',{value:true});
 Object.defineProperty(navigator,'mediaDevices',{value:{
 enumerateDevices:async()=>[{kind:'audioinput',deviceId:'mic',label:'Microphone'},{kind:'videoinput',deviceId:'local-a',label:'Test RGB camera'},{kind:'videoinput',deviceId:'local-b',label:''}],
-getUserMedia:constraints=>{calls.push(constraints);const tr=new EventTarget();tr.stop=()=>released++;tr.getSettings=()=>({width:640,height:480,frameRate:30,deviceId:'local-a'});window.track=tr;
+getUserMedia:constraints=>{calls.push(constraints);const tr=new EventTarget();tr.stop=()=>released++;tr.getSettings=()=>({width:640,height:480,frameRate:30,deviceId:'local-a'});window.track=tr;tr.readyState='live';tr.muted=false;
 const stream={getTracks:()=>[tr],getVideoTracks:()=>[tr]};
 if(permission==='deny')return Promise.reject(new DOMException('Denied','NotAllowedError'));
 if(permission==='pending')return new Promise(resolve=>window.resumePermission=()=>resolve(stream));return Promise.resolve(stream);}}});
