@@ -46,7 +46,7 @@
           "En cours",
           {
             "f": "COUNTIF(Jira!C2:C107,\"En cours\")",
-            "v": 40
+            "v": 42
           },
           "Statut Jira."
         ],
@@ -54,7 +54,7 @@
           "À faire",
           {
             "f": "COUNTIF(Jira!C2:C107,\"À faire\")",
-            "v": 19
+            "v": 17
           },
           "Statut Jira."
         ],
@@ -179,6 +179,11 @@
           "Mac export #4",
           "31,22 % UNKNOWN global; 6,29 % calibré",
           "18,99 FPS; p95 traitement 63 ms; pas de vérité terrain, GPU non mesuré."
+        ],
+        [
+          "Banc LAB MediaPipe réel",
+          "3/3 contrôles initiaux PASS",
+          "Run 49546613499 : vidéo vide, portrait fixe, caméra virtuelle vide. Portrait 16,97 FPS / p95 37,1 ms / 0% UNKNOWN calibré sur 5,067 s; pas de précision conducteur ni corrélation physique."
         ]
       ]
     },
@@ -674,7 +679,7 @@
         [
           "SCRUM-53",
           "Prepare independent labelled video test set",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-44",
           "p0",
@@ -683,7 +688,7 @@
         [
           "SCRUM-54",
           "Measure event-level detection metrics",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-44",
           "p0",
@@ -3939,6 +3944,13 @@
           "Fusionnée, 5/5 PR et push verts",
           "790d4a52975ad3c96f7bf10067520befff37416d",
           "https://github.com/chadown62-glitch/dms/pull/25"
+        ],
+        [
+          "PR #28",
+          "Banc réel, trace et corrélation",
+          "Ouverte; 3 contrôles réels sur révision antérieure",
+          "3d2f8bcd285b3d881f0a20cb80f3d00eb85e848c",
+          "https://github.com/chadown62-glitch/dms/pull/28"
         ]
       ]
     },
@@ -4070,6 +4082,12 @@
           "PR #27",
           "CI exacte c1c9e88 5/5 PR et push verts",
           "Candidat non fusionné; validation physique et nouvelle CI documentaire requises."
+        ],
+        [
+          "15/12/2026",
+          "PR #28 — tests LAB réels",
+          "3/3 contrôles initiaux PASS (run 49546613499), correctif caméra virtuelle confirmé",
+          "Timeline et corrélation renforcées; 17 tests synthétiques V8; CI nouvelle tête et corpus conducteur réel ouverts."
         ]
       ]
     },
@@ -4185,6 +4203,11 @@
           "Dossier ASPICE 4.1",
           "docs/ASPICE_REQUIREMENTS_PLAN.md",
           "Exigences système, allocations SWE proposées, cycle V, statuts et preuves."
+        ],
+        [
+          "Banc LAB / corrélation",
+          "docs/REAL_INFERENCE_BENCH.md; docs/PHYSICAL_CORRELATION_GATE.md",
+          "Contrôles réels de chaîne, trace locale, protocole comparatif."
         ]
       ]
     },
