@@ -3,10 +3,11 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {features,calibrate,classify,Engine}=require('../src/core.js');
 // Construct pixel-space landmark proxies. These are synthetic geometry, not faces or model outputs.
-function landmarks({w=640,h=480,scale=1,angle=0,dx=0,dy=0,eyeA=20,eyeB=20,noseX=0,noseY=14,irisA=0,irisB=0,irisY=0,irisAY=irisY,irisBY=irisY}={}){
+function landmarks({w=640,h=480,scale=1,angle=0,dx=0,dy=0,eyeA=20,eyeB=20,noseX=0,noseY=14,irisA=0,irisB=0,irisY=0,irisAY=irisY,irisBY=irisY,missingIris=false}={}){
  const positions={234:[-160,0],454:[160,0],10:[0,-144],152:[0,144],1:[noseX,noseY],33:[-115,-48],133:[-35,-48],159:[-75,-48-eyeA/2],145:[-75,-48+eyeA/2],468:[-75+irisA,-48+irisAY],362:[35,-48],263:[115,-48],386:[75,-48-eyeB/2],374:[75,-48+eyeB/2],473:[75+irisB,-48+irisBY]};
  const a=Array.from({length:478},()=>({x:.5,y:.5})),c=Math.cos(angle),s=Math.sin(angle);
  for(const [i,[x,y]] of Object.entries(positions))a[i]={x:(w/2+dx+scale*(x*c-y*s))/w,y:(h/2+dy+scale*(x*s+y*c))/h};
+ if(missingIris){a[468]=null;a[473]=null;}
  return features(a,w,h);
 }
 const forward=landmarks(),base=calibrate(Array(20).fill(forward));
@@ -63,4 +64,36 @@ test('opposing vertical iris displacement cannot masquerade as forward or calibr
   const q=landmarks({angle,irisAY:16,irisBY:-16});
   assert.ok(q);assert.equal(classify(q,base),'unknown');assert.equal(calibrate(Array(20).fill(q)),null);
  }
+});
+
+test('bilateral eyelids remain measurable when iris evidence fails',()=>{
+ for(const opts of [{eyeA:3,eyeB:3,missingIris:true},{eyeA:3,eyeB:3,irisAY:55,irisBY:-55}]){
+  const q=landmarks(opts);assert.ok(q);assert.equal(q.lidOnly,true);assert.equal(classify(q,base),'closed');
+  assert.equal('eyeX' in q,false);assert.equal(calibrate(Array(20).fill(q)),null);
+ }
+});
+test('unilateral and open-eye iris loss never invent gaze or closure',()=>{
+ for(const opts of [{missingIris:true},{eyeA:3,missingIris:true},{eyeA:3,eyeB:20,irisAY:55}]){
+  const q=landmarks(opts);assert.equal(q,null);assert.equal(classify(q,base),'unknown');
+ }
+ const q=landmarks({eyeA:8,eyeB:8,missingIris:true});
+ assert.ok(q);assert.equal(classify(q,{...base,openA:.15,openB:.15}),'unknown');
+ assert.equal(classify({...q,headY:2},base),'unknown');
+});
+test('prolonged bilateral closure with unavailable irises triggers existing timer',()=>{
+ const e=new Engine();let r;for(let t=0;t<=1000;t+=100)r=e.step(classify(forward,base),t,{kmh:50,atMs:t});
+ for(let t=1100;t<=2600;t+=100)r=e.step(classify(landmarks({eyeA:3,eyeB:3,missingIris:true}),base),t,{kmh:50,atMs:t});
+ assert.equal(r.state,'EYE_CLOSURE');
+});
+
+const {inferenceInputSize}=require('../src/core.js');
+test('inference image resize preserves complete frame and never upscales',()=>{
+ assert.deepEqual(inferenceInputSize(640,480),{width:640,height:480});
+ assert.deepEqual(inferenceInputSize(640,480,'480'),{width:480,height:360});
+ assert.deepEqual(inferenceInputSize(1920,1080,'360'),{width:360,height:203});
+ assert.deepEqual(inferenceInputSize(480,640,'480'),{width:360,height:480});
+ assert.deepEqual(inferenceInputSize(320,240,'480'),{width:320,height:240});
+});
+test('invalid input profile and dimensions fail closed',()=>{
+ for(const args of [[0,480,'native'],[640,NaN,'480'],[640,480,'crop'],[640.5,480,'native']])assert.throws(()=>inferenceInputSize(...args));
 });

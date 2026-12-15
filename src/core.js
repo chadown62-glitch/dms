@@ -35,7 +35,13 @@ class Engine {
   }
   // Only count consecutive verified observations, merging equivalent off-center labels.
   if(g==='away')this.episodeFactor=prev==='away'?Math.min(this.episodeFactor??this.speed.factor,this.speed.factor):this.speed.factor;else this.episodeFactor=null;
-  if(g===prev){this.run+=dt;if(g==='away')this.intervals.push([t-dt,t,this.episodeFactor]);}else this.run=0;
+  if(g===prev){this.run+=dt;if(g==='away'){
+   // Compact only contiguous evidence with identical historical speed limits.
+   // Keep the boundary of every change in severity and every unobserved gap.
+   const lastInterval=this.intervals[this.intervals.length-1];
+   if(lastInterval&&lastInterval[1]===this.last&&lastInterval[2]===this.episodeFactor)lastInterval[1]=t;
+   else this.intervals.push([this.last,t,this.episodeFactor]);
+  }}else this.run=0;
   this.intervals=this.intervals.filter(([,b])=>b>t-c.windowMs);
   const cumulative=this.total(t);
   this.recovery=g==='forward'?(prev==='forward'?this.recovery+dt:0):0;
@@ -60,19 +66,75 @@ class Engine {
  total(t){return this.intervals.reduce((s,[a,b])=>s+Math.max(0,b-Math.max(a,t-this.cfg.windowMs)),0);}
  fail(reason,state='UNKNOWN',t=this.last){return this.output={state,reason,awayMs:0,closureMs:0,cumulativeMs:t===null?0:this.total(t),activeWarning:this.latched?.state??null,...this.speedInfo()};}
 }
+// Optional spatial observation zone for stationary bench use. Not identity recognition.
+function selectDriverFace(faces,zone='all'){
+ if(!Array.isArray(faces)||!faces.length)return {landmarks:null,reason:'no_face'};
+ if(!['all','left','right'].includes(zone))return {landmarks:null,reason:'ambiguous_driver_zone'};
+ if(zone==='all')return faces.length===1?{landmarks:faces[0],reason:null}:{landmarks:null,reason:'multiple_faces'};
+ const selected=[];
+ for(const face of faces){
+  const pts=[face?.[234],face?.[454],face?.[10],face?.[152]];
+  if(pts.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1))return {landmarks:null,reason:'ambiguous_driver_zone'};
+  const lo=Math.min(...pts.map(p=>p.x)),hi=Math.max(...pts.map(p=>p.x));
+  if(zone==='left'?hi<=.48:lo>=.52)selected.push(face);
+  else if(!(zone==='left'?lo>=.52:hi<=.48))return {landmarks:null,reason:'ambiguous_driver_zone'};
+ }
+ return selected.length===1?{landmarks:selected[0],reason:null}:{landmarks:null,reason:selected.length?'multiple_faces':'driver_outside_zone'};
+}
+// A detected face with sane spatial landmarks is distinct from valid eye geometry.
+// This does not establish identity or make an UNKNOWN observation valid.
+function hasSpatialFace(lm){
+ const a=lm?.[234],b=lm?.[454];
+ return !!a&&!!b&&[a,b].every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1)&&Math.hypot(a.x-b.x,a.y-b.y)>=.08;
+}
+// Ephemeral spatial evidence, not identity recognition. Only used to
+// decide whether rejected calibration samples require discarding a window.
+function spatialSignature(lm){
+ const p=[lm?.[234],lm?.[454],lm?.[10],lm?.[152]];
+ if(p.some(v=>!v||!Number.isFinite(v.x)||!Number.isFinite(v.y)||v.x<0||v.x>1||v.y<0||v.y>1))return null;
+ const x=Math.min(...p.map(v=>v.x)),X=Math.max(...p.map(v=>v.x)),y=Math.min(...p.map(v=>v.y)),Y=Math.max(...p.map(v=>v.y));
+ const w=X-x,h=Y-y;
+ return w>=.10&&h>=.10?{x:(x+X)/2,y:(y+Y)/2,w,h}:null;
+}
+function spatiallyConsistent(a,b){
+ if(!a||!b||[a,b].some(s=>!['x','y','w','h'].every(k=>Number.isFinite(s[k]))||s.w<.10||s.h<.10||s.w>1||s.h>1||s.x<s.w/2||s.x>1-s.w/2||s.y<s.h/2||s.y>1-s.h/2))return false;
+ return Math.abs(a.x-b.x)<=.20*Math.min(a.w,b.w)&&Math.abs(a.y-b.y)<=.20*Math.min(a.h,b.h)&&Math.min(a.w,b.w)/Math.max(a.w,b.w)>=.8&&Math.min(a.h,b.h)/Math.max(a.h,b.h)>=.8;
+}
+// Full-frame downscale only; no crop or change in spatial driver zone.
+function inferenceInputSize(w,h,profile='native'){
+ if(!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||w<=0||h<=0||!['native','480','360'].includes(profile))throw Error('Invalid inference input dimensions or profile');
+ const limit=profile==='native'?Math.max(w,h):Number(profile);
+ const scale=Math.min(1,limit/Math.max(w,h));
+ return {width:Math.max(1,Math.round(w*scale)),height:Math.max(1,Math.round(h*scale))};
+}
 // All geometry in pixel-equivalent coordinates; ratios are calibrated proxies, not physical gaze angles.
 function features(lm,w,h){
  if(!Array.isArray(lm)||lm.length<478||!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return null;
- const ids=[33,133,159,145,468,362,263,386,374,473,1,234,454,10,152];
- if(ids.some(i=>!lm[i]||!Number.isFinite(lm[i].x)||!Number.isFinite(lm[i].y)||lm[i].x<0||lm[i].x>1||lm[i].y<0||lm[i].y>1))return null;
+ // Separate eyelid geometry from iris evidence. An iris can be unreliable
+ // during bilateral closure; never manufacture a gaze coordinate.
+ const ids=[33,133,159,145,362,263,386,374,1,234,454,10,152];
+ const pointOK=i=>!!lm[i]&&Number.isFinite(lm[i].x)&&Number.isFinite(lm[i].y)&&lm[i].x>=0&&lm[i].x<=1&&lm[i].y>=0&&lm[i].y<=1;
+ if(ids.some(i=>!pointOK(i)))return null;
  const p=i=>({x:lm[i].x*w,y:lm[i].y*h}),sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),dot=(a,b)=>a.x*b.x+a.y*b.y, norm=a=>Math.hypot(a.x,a.y),mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
  const l=p(234),r=p(454),top=p(10),bottom=p(152),nose=p(1),axis=sub(r,l),fw=norm(axis);if(fw<w*.10)return null;
  const ux={x:axis.x/fw,y:axis.y/fw},uy={x:-ux.y,y:ux.x};const fh=dot(sub(bottom,top),uy);if(fh<h*.10||fh/fw<.45||fh/fw>2.5)return null;
- function eye(a,b,u,d,i){const A=p(a),B=p(b),U=p(u),D=p(d),I=p(i),v=sub(B,A),ew=norm(v);if(ew<fw*.09)return null;const ex={x:v.x/ew,y:v.y/ew},ey={x:-ex.y,y:ex.x},op=dot(sub(D,U),ey)/ew;if(op<0||op>.65)return null;const x=dot(sub(I,mid(A,B)),ex)/ew,y=dot(sub(I,mid(U,D)),ey)/ew;if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(x)>.75||Math.abs(y)>.5)return null;return {open:op,x,y};}
+ function eye(a,b,u,d,i){const A=p(a),B=p(b),U=p(u),D=p(d),v=sub(B,A),ew=norm(v);if(ew<fw*.09)return null;const ex={x:v.x/ew,y:v.y/ew},ey={x:-ex.y,y:ex.x},op=dot(sub(D,U),ey)/ew;if(op<0||op>.65)return null;
+  if(!pointOK(i))return {open:op,irisOK:false};
+  const I=p(i),x=dot(sub(I,mid(A,B)),ex)/ew,y=dot(sub(I,mid(U,D)),ey)/ew;
+  return {open:op,x,y,irisOK:Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x)<=.75&&Math.abs(y)<=.5};}
  const a=eye(33,133,159,145,468),b=eye(362,263,386,374,473);if(!a||!b)return null;
- const geometry={headX:dot(sub(nose,mid(l,r)),ux)/fw,headY:dot(sub(nose,top),uy)/fh,eyeX:(a.x+b.x)/2,eyeY:(a.y+b.y)/2,openA:a.open,openB:b.open,eyeDiff:Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))};
+ const lids={headX:dot(sub(nose,mid(l,r)),ux)/fw,headY:dot(sub(nose,top),uy)/fh,openA:a.open,openB:b.open};
+ if(!validLids(lids))return null;
+ if(!a.irisOK||!b.irisOK){
+  // Absolute aperture guard is additional to the calibrated relative
+  // closure threshold. Neither an open eye nor unilateral occlusion qualifies.
+  return a.open<.11&&b.open<.11?{...lids,lidOnly:true}:null;
+ }
+ const geometry={headX:lids.headX,headY:lids.headY,eyeX:(a.x+b.x)/2,eyeY:(a.y+b.y)/2,openA:a.open,openB:b.open,eyeDiff:Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))};
  return valid(geometry)?geometry:null;
 }
+const validLids=f=>!!f&&['headX','headY','openA','openB'].every(k=>Number.isFinite(f[k]))&&Math.abs(f.headX)<=.75&&f.headY>=0&&f.headY<=1&&f.openA>=0&&f.openA<=0.65&&f.openB>=0&&f.openB<=0.65;
+const lidOnlyValid=f=>f?.lidOnly===true&&validLids(f)&&f.openA<.11&&f.openB<.11&&!('eyeX' in f)&&!('eyeY' in f)&&!('eyeDiff' in f);
 const KEYS=['headX','headY','eyeX','eyeY','openA','openB','eyeDiff'];
 const valid=f=>!!f&&KEYS.every(k=>Number.isFinite(f[k]))&&Math.abs(f.headX)<=.75&&f.headY>=0&&f.headY<=1&&Math.abs(f.eyeX)<=.75&&Math.abs(f.eyeY)<=.5&&f.openA>=0&&f.openA<=.65&&f.openB>=0&&f.openB<=.65&&f.eyeDiff>=0&&f.eyeDiff<=1.5;
 function calibrate(samples){
@@ -85,17 +147,21 @@ function calibrate(samples){
 // Short rejected observations add neither samples nor valid duration. A long interruption
 // or insufficient quality starts a new window. Never calibrate across a stream fault.
 class CalibrationWindow {
- constructor(){this.counts={accepted:0,blinkOrOcclusion:0,invalidGeometry:0,eyeAlignment:0,unstable:0,noFace:0,resets:0};this.reset();}
- reset(){this.items=[];this.validMs=0;this.last=null;this.lastGood=null;this.previousGood=false;this.rejected=0;this.started=null;this.low={};this.high={};}
+ constructor(){this.counts={accepted:0,blinkOrOcclusion:0,invalidGeometry:0,eyeAlignment:0,unstable:0,noFace:0,multipleFaces:0,spatialBreaks:0,briefGeometryRejects:0,resets:0};this.reset();}
+ reset(){this.items=[];this.validMs=0;this.last=null;this.lastGood=null;this.previousGood=false;this.rejected=0;this.started=null;this.low={};this.high={};this.spatialAnchor=null;}
  restart(){this.counts.resets++;this.reset();}
  snapshot(){return {validSamples:this.items.length,validMs:Math.round(this.validMs),windowRejected:this.rejected,...this.counts};}
- update(f,t,faceCount=1){
+ update(f,t,faceCount=1,spatial=null){
   if(!Number.isFinite(t)||t<0||(this.last!==null&&(t<=this.last||t-this.last>DEFAULTS.maxGapMs)))this.restart();
   if(!Number.isFinite(t)||t<0)return {reason:'Invalid calibration timestamp',base:null};
   if(this.started!==null&&t-this.started>10000)this.restart();
   this.last=t;
+  // Compare to last accepted geometry, never chain a series of invalid frames.
+  const consistent=spatiallyConsistent(this.spatialAnchor,spatial);
+  if(faceCount===1&&this.spatialAnchor&&!consistent){this.counts.spatialBreaks++;this.restart();this.last=t;}
   let kind=null,reason='';
-  if(faceCount!==1){kind='noFace';reason='Exactly one visible face required';}
+  if(faceCount!==1){kind=faceCount>1?'multipleFaces':'noFace';reason=faceCount>1?'Multiple faces in monitoring area; select an unambiguous driver zone':'Exactly one visible face required';}
+  else if(lidOnlyValid(f)){kind='blinkOrOcclusion';reason='Bilateral eyelid closure; iris unavailable';}
   else if(!valid(f)){kind='invalidGeometry';reason='Facial geometry not reliable';}
   else if(f.openA<.11||f.openB<.11){kind='blinkOrOcclusion';reason='Eyes not sufficiently open or visible (blink, glasses or angle)';}
   else if(f.eyeDiff>.15){kind='eyeAlignment';reason='Eye alignment inconsistent; face the camera';}
@@ -103,14 +169,17 @@ class CalibrationWindow {
   if(!kind&&this.items.length&&keys.some(k=>Math.max(this.high[k],f[k])-Math.min(this.low[k],f[k])>.07)){kind='unstable';reason='Unstable head or eye geometry';}
   if(kind){
    this.counts[kind]++;this.rejected++;this.previousGood=false;
-   // No-face/invalid geometry cannot be assumed to be the same person.
-   if(kind==='noFace'||kind==='invalidGeometry'||(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs))this.restart();
+   // A short geometry-only rejection can preserve accepted samples only
+   // while spatial evidence stays consistent. No invalid frame or time is credited.
+   const briefGeometry=kind==='invalidGeometry'&&consistent&&this.lastGood!==null&&t-this.lastGood<=DEFAULTS.maxGapMs;
+   if(briefGeometry)this.counts.briefGeometryRejects++;
+   if(kind==='noFace'||kind==='multipleFaces'||(kind==='invalidGeometry'&&!briefGeometry)||(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs)){if(this.items.length||this.started!==null)this.restart();else{this.rejected=0;this.previousGood=false;}this.last=t;}
    return {reason,base:null};
   }
   if(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs){this.restart();this.last=t;}
   if(this.started===null)this.started=t;
   if(this.previousGood&&this.lastGood!==null)this.validMs+=t-this.lastGood;
-  this.previousGood=true;this.lastGood=t;
+  this.previousGood=true;this.lastGood=t;this.spatialAnchor=spatial?{...spatial}:null;
   for(const k of keys){this.low[k]=this.items.length?Math.min(this.low[k],f[k]):f[k];this.high[k]=this.items.length?Math.max(this.high[k],f[k]):f[k];}
   this.items.push({...f});this.counts.accepted++;
   // Do not cherry-pick a small fraction of a bad observation window.
@@ -125,7 +194,9 @@ class CalibrationWindow {
 }
 
 function classify(f,base){
- if(!valid(f)||!valid(base)||base.openA<.11||base.openB<.11)return 'unknown';
+ if(!valid(base)||base.openA<.11||base.openB<.11)return 'unknown';
+ if(lidOnlyValid(f))return f.openA<base.openA*.43&&f.openB<base.openB*.43?'closed':'unknown';
+ if(!valid(f))return 'unknown';
  if(f.openA<base.openA*.43&&f.openB<base.openB*.43)return 'closed';
  if(f.openA<base.openA*.55||f.openB<base.openB*.55||f.eyeDiff>.17)return 'unknown';
  const d=k=>Math.abs(f[k]-base[k]);
@@ -137,6 +208,7 @@ function classify(f,base){
 function observationReason(f,base,faceCount,obs){
  if(faceCount===0)return 'no_face';
  if(faceCount!==1)return 'multiple_faces';
+ if(lidOnlyValid(f))return !valid(base)||base.openA<.11||base.openB<.11?'calibration_required':obs==='closed'?'both_eyes_closed':'eye_visibility';
  if(!valid(f))return 'invalid_geometry';
  if(!valid(base)||base.openA<.11||base.openB<.11)return 'calibration_required';
  if(obs==='closed')return 'both_eyes_closed';
@@ -148,45 +220,80 @@ function observationReason(f,base,faceCount,obs){
  return obs==='away'?'off_center':'forward';
 }
 class ObservationMetrics {
- constructor(){this.frames=0;this.reasons={};this.observations={};this.durationMs={};this.unobservedGapMs=0;this.last=null;this.previous=null;}
- record(t,obs,reason){
+ constructor(){this.frames=0;this.reasons={};this.observations={};this.durationMs={};this.reasonDurationMs={};this.calibratedMs=0;this.calibratedUnknownMs=0;this.uncalibratedMs=0;this.interruptions={};this.unobservedGapMs=0;this.last=null;this.previous=null;}
+ record(t,obs,reason,calibrated=false){
   if(!Number.isFinite(t)||t<0||(this.last!==null&&t<=this.last))return false;
   this.frames++;this.reasons[reason]=(this.reasons[reason]||0)+1;this.observations[obs]=(this.observations[obs]||0)+1;
-  if(this.last!==null){const dt=t-this.last;if(dt>DEFAULTS.maxGapMs||this.previous===null)this.unobservedGapMs+=dt;else this.durationMs[this.previous]=(this.durationMs[this.previous]||0)+dt;}
-  this.last=t;this.previous=obs;return true;
+  if(this.last!==null){const dt=t-this.last;if(dt>DEFAULTS.maxGapMs||this.previous===null)this.unobservedGapMs+=dt;else{const p=this.previous;this.durationMs[p.obs]=(this.durationMs[p.obs]||0)+dt;this.reasonDurationMs[p.reason]=(this.reasonDurationMs[p.reason]||0)+dt;if(p.calibrated){this.calibratedMs+=dt;if(p.obs==='unknown')this.calibratedUnknownMs+=dt;}else this.uncalibratedMs+=dt;}}
+  this.last=t;this.previous={obs,reason,calibrated:calibrated===true};return true;
  }
- interrupt(){this.previous=null;}
- snapshot(){return {frames:this.frames,reasons:{...this.reasons},observations:{...this.observations},durationMs:{...this.durationMs},unobservedGapMs:this.unobservedGapMs,clock:'effective video presentation time',groundTruth:false};}
+ interrupt(reason='unspecified'){this.previous=null;this.note(reason);}
+ note(reason='unspecified'){this.interruptions[reason]=(this.interruptions[reason]||0)+1;}
+ snapshot(){return {frames:this.frames,reasons:{...this.reasons},observations:{...this.observations},durationMs:{...this.durationMs},reasonDurationMs:{...this.reasonDurationMs},calibratedMs:this.calibratedMs,calibratedUnknownMs:this.calibratedUnknownMs,calibratedUnknownFraction:this.calibratedMs?this.calibratedUnknownMs/this.calibratedMs:null,uncalibratedMs:this.uncalibratedMs,interruptions:{...this.interruptions},unobservedGapMs:this.unobservedGapMs,clock:'effective video presentation time',groundTruth:false};}
 }
 
 
+// A synchronous inference can block the watchdog itself. Reject the result
+// before it reaches calibration or decision logic if processing is too old.
+function processingFresh(elapsedMs){
+ return Number.isFinite(elapsedMs)&&elapsedMs>=0&&elapsedMs<=DEFAULTS.maxGapMs;
+}
 class PipelineMetrics {
  constructor(source,capacity=1000){
   if(!['camera','video'].includes(source)||!Number.isSafeInteger(capacity)||capacity<1||capacity>10000)throw Error('Invalid pipeline metrics configuration');
-  this.source=source;this.capacity=capacity;this.frames=0;this.rejected=0;this.first=null;this.last=null;this.samples=[];
+  this.source=source;this.capacity=capacity;this.frames=0;this.rejected=0;this.first=null;this.last=null;this.samples=[];this.presentationCounter=null;this.presentationIntervals=0;this.presentationSkipped=0;this.presentationDiscontinuities=0;
  }
- record(t,inferenceMs,callbackToDecisionMs){
+ record(t,inferenceMs,callbackToDecisionMs,presentedFrames=null){
   if(![t,inferenceMs,callbackToDecisionMs].every(Number.isFinite)||t<0||inferenceMs<0||callbackToDecisionMs<inferenceMs||(this.last!==null&&t<this.last)){this.rejected++;return false;}
   if(this.first===null)this.first=t;
-  this.last=t;this.samples[this.frames%this.capacity]=[inferenceMs,callbackToDecisionMs];this.frames++;return true;
+  this.last=t;this.samples[this.frames%this.capacity]=[inferenceMs,callbackToDecisionMs,callbackToDecisionMs-inferenceMs];this.frames++;
+  // Count skipped compositor presentations, not sensor frames. Missing or
+  // non-increasing counters break the measurable interval; no extrapolation.
+  const validCounter=Number.isSafeInteger(presentedFrames)&&presentedFrames>=0;
+  if(this.presentationCounter!==null){
+   if(validCounter&&presentedFrames>this.presentationCounter){this.presentationIntervals++;this.presentationSkipped+=presentedFrames-this.presentationCounter-1;}
+   else this.presentationDiscontinuities++;
+  }
+  this.presentationCounter=validCounter?presentedFrames:null;return true;
  }
  snapshot(){
   const stats=i=>{const x=this.samples.map(v=>v[i]).sort((a,b)=>a-b);if(!x.length)return null;const p=q=>x[Math.max(0,Math.ceil(q*x.length)-1)];return {p50Ms:p(.5),p95Ms:p(.95),maxMs:x[x.length-1]};};
   const elapsedMs=this.first===null?0:this.last-this.first;
-  return {source:this.source,processedFrames:this.frames,rejectedMeasurements:this.rejected,elapsedMs,averageProcessedFps:elapsedMs>0?(this.frames-1)*1000/elapsedMs:null,latencySampleCount:this.samples.length,latencyWindowCapacity:this.capacity,inference:stats(0),callbackToDecision:stats(1),captureToResultMs:null,clock:'performance.now() monotonic browser clock',limitations:'Callback-to-decision excludes camera exposure, transfer before callback, and display paint. Not capture-to-result latency.'};
+  return {source:this.source,processedFrames:this.frames,rejectedMeasurements:this.rejected,elapsedMs,averageProcessedFps:elapsedMs>0?(this.frames-1)*1000/elapsedMs:null,latencySampleCount:this.samples.length,latencyWindowCapacity:this.capacity,inference:stats(0),callbackToDecision:stats(1),otherProcessing:stats(2),presentationIntervals:this.presentationIntervals,skippedPresentations:this.presentationIntervals?this.presentationSkipped:null,presentationDiscontinuities:this.presentationDiscontinuities,presentationSkipFraction:this.presentationIntervals?this.presentationSkipped/(this.presentationIntervals+this.presentationSkipped):null,captureToResultMs:null,clock:'performance.now() monotonic browser clock',limitations:'Callback-to-decision excludes camera exposure, transfer before callback, and display paint. Not capture-to-result latency. Presentation counters measure browser presentations skipped between evaluated frames, not physical sensor loss.'};
  }
 }
 
 
+// Preserve reference for a bounded geometry-only dropout while a unique spatial
+// face remains detected. True face loss/ambiguity retains the original 350 ms limit.
+// No missing interval is credited to the decision engine.
 class FaceContinuity {
- constructor(){this.missingSince=null;this.invalidated=false;}
- update(t,hasGeometry){
-  if(hasGeometry){const expired=this.missingSince!==null&&!this.invalidated&&t-this.missingSince>=DEFAULTS.maxGapMs;this.missingSince=null;this.invalidated=false;return expired;}
-  if(this.missingSince===null)this.missingSince=t;
-  if(!this.invalidated&&t-this.missingSince>=DEFAULTS.maxGapMs){this.invalidated=true;return true;}
-  return false;
+ constructor(){this.missingSince=null;this.missingFaceSince=null;this.invalidated=false;this.lastSpatial=null;this.reason=null;}
+ update(t,hasGeometry,hasUniqueFace=hasGeometry,spatial=null){
+  this.reason=null;
+  // Geometry is usable only with a unique spatial face. Conflicting flags
+  // cannot reset continuity or repeatedly re-arm invalidation.
+  hasGeometry=!!hasGeometry&&!!hasUniqueFace;
+  if(!hasUniqueFace&&this.missingFaceSince===null)this.missingFaceSince=t;
+  const faceExpired=this.missingFaceSince!==null&&t-this.missingFaceSince>=DEFAULTS.maxGapMs;
+  // A short disappearance does not prove continuity. If a valid spatial
+  // signature existed before loss, reject a discontinuous reappearance.
+  // Continuous motion remains unrestricted; this is not identity recognition.
+  // A geometry-only dropout can conceal a replacement even if the detector
+  // continuously reports one spatial face. Check its first usable return too.
+  const interrupted=this.missingFaceSince!==null||(hasGeometry&&this.missingSince!==null);
+  const spatialBreak=hasUniqueFace&&interrupted&&this.lastSpatial!==null&&!spatiallyConsistent(this.lastSpatial,spatial);
+  if(hasUniqueFace)this.missingFaceSince=null;
+  if(!hasGeometry&&this.missingSince===null)this.missingSince=t;
+  const geometryExpired=this.missingSince!==null&&t-this.missingSince>=1000;
+  const expired=!this.invalidated&&(faceExpired||geometryExpired||spatialBreak);
+  if(expired)this.reason=spatialBreak?'face_discontinuity':'prolonged_face_loss';
+  if(hasGeometry){this.missingSince=null;this.invalidated=false;this.lastSpatial=spatial?{...spatial}:null;return expired;}
+  if(expired)this.invalidated=true;
+  return expired;
  }
 }
+
 
 const scenarios=[
  {name:'Forward',steps:[['forward',6000]],expect:'FORWARD'},
@@ -205,5 +312,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,processingFresh,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);
