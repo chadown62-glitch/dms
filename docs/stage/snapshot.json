@@ -1,7 +1,7 @@
 {
   "schema": "dms-stage-tracker-1",
   "asOf": "2026-12-15",
-  "sourceCommit": "433ca9ebab7c46b6ef7c0606c42f9b971aa122d4",
+  "sourceCommit": "790d4a52975ad3c96f7bf10067520befff37416d",
   "sheets": [
     {
       "name": "Pilotage",
@@ -23,8 +23,8 @@
         ],
         [
           "Référence logicielle",
-          "433ca9ebab7c46b6ef7c0606c42f9b971aa122d4",
-          "PR #24 fusionnée; 5/5 workflows PR verts, relance push réussie."
+          "790d4a52975ad3c96f7bf10067520befff37416d",
+          "PR #25 fusionnée, 5/5 CI PR et push verts; SHA de l'essai Mac non confirmé."
         ],
         [
           "Tickets total",
@@ -46,7 +46,7 @@
           "En cours",
           {
             "f": "COUNTIF(Jira!C2:C107,\"En cours\")",
-            "v": 8
+            "v": 16
           },
           "Statut Jira."
         ],
@@ -54,7 +54,7 @@
           "À faire",
           {
             "f": "COUNTIF(Jira!C2:C107,\"À faire\")",
-            "v": 51
+            "v": 43
           },
           "Statut Jira."
         ],
@@ -154,6 +154,11 @@
           "Revue privacy/dépendances",
           "Partielle",
           "Inventaire, revue statique, information consentement et retrait; preuve réseau et licences exactes à valider."
+        ],
+        [
+          "Essai fonctionnel Mac — 15/12",
+          "12/12 déclarés PASS",
+          "Femto Bolt, 60 s, regard, fermeture, récupération, masquage et reconnexion; mesures indépendantes manquantes."
         ]
       ]
     },
@@ -361,7 +366,7 @@
         [
           "SCRUM-21",
           "US-02.4 — Camera diagnostics",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-6",
           "p0",
@@ -370,7 +375,7 @@
         [
           "SCRUM-22",
           "US-03.1 — Facial tracking",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-7",
           "p0",
@@ -388,7 +393,7 @@
         [
           "SCRUM-24",
           "US-03.3 — Eye gaze estimation",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-7",
           "p0",
@@ -577,7 +582,7 @@
         [
           "SCRUM-45",
           "US-07.5 — Physical validation",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-11",
           "p0",
@@ -982,7 +987,7 @@
         [
           "SCRUM-90",
           "TC-18 — Femto Bolt RGB acquisition on supported host",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-45",
           "",
@@ -991,7 +996,7 @@
         [
           "SCRUM-91",
           "TC-19 — Real blink and closure perception",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-44",
           "",
@@ -1000,7 +1005,7 @@
         [
           "SCRUM-92",
           "TC-20 — Physical stream fault injection",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-45",
           "",
@@ -1009,7 +1014,7 @@
         [
           "SCRUM-93",
           "TC-21 — Real forward-gaze calibration",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-45",
           "",
@@ -1626,7 +1631,7 @@
         [
           "R04",
           "SCRUM-59",
-          "SCRUM-22 (À faire); SCRUM-25 (Terminé)",
+          "SCRUM-22 (En cours); SCRUM-25 (Terminé)",
           "SCRUM-41; SCRUM-44",
           "TC-04 / SCRUM-76; TC-19 / SCRUM-91",
           {
@@ -1672,7 +1677,7 @@
         [
           "R06",
           "SCRUM-61",
-          "SCRUM-20 (Terminé); SCRUM-21 (À faire)",
+          "SCRUM-20 (Terminé); SCRUM-21 (En cours)",
           "SCRUM-42; SCRUM-45",
           "TC-06 / SCRUM-78; TC-20 / SCRUM-92; TC-23 / SCRUM-102",
           {
@@ -1718,7 +1723,7 @@
         [
           "R08",
           "SCRUM-63",
-          "SCRUM-22 (À faire); SCRUM-23 (À faire); SCRUM-24 (À faire); SCRUM-26 (Terminé)",
+          "SCRUM-22 (En cours); SCRUM-23 (À faire); SCRUM-24 (En cours); SCRUM-26 (Terminé)",
           "SCRUM-41; SCRUM-45",
           "TC-08 / SCRUM-80; TC-21 / SCRUM-93",
           {
@@ -1971,7 +1976,7 @@
         [
           "R19",
           "SCRUM-96",
-          "SCRUM-24 (À faire)",
+          "SCRUM-24 (En cours)",
           "SCRUM-55",
           "",
           {
@@ -2063,7 +2068,7 @@
         [
           "R23",
           "SCRUM-100",
-          "SCRUM-21 (À faire)",
+          "SCRUM-21 (En cours)",
           "SCRUM-55",
           "",
           {
@@ -2359,9 +2364,9 @@
           "R01",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B19,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
-          "NON VALIDÉ",
+          "PASS fonctionnel partiel déclaré; validation complète ouverte",
           "Connect powered camera over USB 3; record OS/SDK/firmware and capture sustained RGB stream through supported interface, then test source identification.",
           "Camera recognized; stable timestamped acquisition and correct source in logs; unsupported platforms explicitly reported."
         ],
@@ -2372,9 +2377,9 @@
           "R04",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B20,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
-          "NON VALIDÉ",
+          "PASS fonctionnel partiel déclaré; validation complète ouverte",
           "Use consented stationary participants and independently annotated blinks/closures under varied lighting and eyewear; run actual vision model.",
           "Report detection error and warning timing versus ground truth; distinguish normal blink and prolonged closure; agree acceptance limits."
         ],
@@ -2385,9 +2390,9 @@
           "R06",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B21,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
-          "NON VALIDÉ",
+          "PASS fonctionnel partiel déclaré; validation complète ouverte",
           "On bench, unplug/reconnect camera, obstruct lens and stop or freeze acquisition; observe timestamps and warning state; test recovery.",
           "No fabricated distraction evidence; UNKNOWN/FAULT clearly indicated; stalled streams detected; safe explicit recovery. Frozen-content detection remains a known gap."
         ],
@@ -2398,9 +2403,9 @@
           "R08",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B22,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
-          "NON VALIDÉ",
+          "PASS fonctionnel partiel déclaré; validation complète ouverte",
           "With consented seated participants, capture stable forward reference and incorrect/off-center calibration attempts; repeat for eyewear and seating positions.",
           "Stable reference established using >=20 samples over >=2 s; outliers rejected; false forward reference risk measured and resolved or documented."
         ],
@@ -3183,19 +3188,19 @@
           },
           {
             "f": "Tests!E19",
-            "v": "À faire"
+            "v": "En cours"
           },
           {
             "f": "Tests!E20",
-            "v": "À faire"
+            "v": "En cours"
           },
           {
             "f": "Tests!E21",
-            "v": "À faire"
+            "v": "En cours"
           },
           {
             "f": "Tests!E22",
-            "v": "À faire"
+            "v": "En cours"
           },
           {
             "f": "Tests!E23",
@@ -3907,6 +3912,13 @@
           "Succès tentative 2",
           "3b488f637b139d54368fcfa055c81d0d6a2687b3",
           "https://github.com/chadown62-glitch/dms/actions/runs/49519541240"
+        ],
+        [
+          "PR #25",
+          "Confidentialité et horloge mock",
+          "Fusionnée, 5/5 PR et push verts",
+          "790d4a52975ad3c96f7bf10067520befff37416d",
+          "https://github.com/chadown62-glitch/dms/pull/25"
         ]
       ]
     },
@@ -4002,6 +4014,18 @@
           "Privacy et fiabilité de vérification",
           "Inventaire + revue statique, retrait du consentement, horloge mock contrôlée",
           "Candidat; TC-22 et approbations restent ouverts."
+        ],
+        [
+          "15/12/2026",
+          "PR #25 fusionnée",
+          "5 workflows PR et 5 push réussis",
+          "Revue réelle confidentialité/licences ouverte."
+        ],
+        [
+          "15/12/2026",
+          "Essai physique Mac / Femto Bolt",
+          "12/12 scénarios déclarés PASS, 8 tickets passés en cours",
+          "SHA testé, export JSON, métriques, répétitions et revue indépendante manquants."
         ]
       ]
     },
@@ -4107,6 +4131,11 @@
           "Licence upstream MediaPipe",
           "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE",
           "Apache-2.0 upstream; termes du bundle non vérifiés"
+        ],
+        [
+          "Essai physique Mac",
+          "docs/MAC_PHYSICAL_SMOKE_2026-12-15.md",
+          "Compte rendu opérateur non indépendant, 12/12 déclarés PASS"
         ]
       ]
     },
