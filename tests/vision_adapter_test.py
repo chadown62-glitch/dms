@@ -6,9 +6,9 @@ from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 html=(root/'DMS.html').read_text()
 mock='''export const FilesetResolver={forVisionTasks:async()=>({})};
-export const FaceLandmarker={createFromOptions:async()=>({close(){window.closedModels++},detectForVideo(v,t){window.inferenceTimes.push(t);if(window.failInference)throw Error('injected inference failure');if(window.faceCount===0)return {faceLandmarks:[]};let a=Array.from({length:478},()=>({x:.5,y:.5}));for(const [i,x,y] of [[234,.25,.5],[454,.75,.5],[10,.5,.2],[152,.5,.8],[1,window.away?.62:.5,window.badGeometry?.95:.53],[33,.32,.4],[133,.45,.4],[159,.385,.38],[145,.385,.42],[468,.385,.4],[362,.55,.4],[263,.68,.4],[386,.615,.38],[374,.615,.42],[473,.615,.4]])a[i]={x,y};const place=(shift)=>a.map(p=>({x:p.x*.5+shift,y:p.y*.5+.25}));const layout=window.faceLayout;return {faceLandmarks:layout==='left'?[place(0)]:layout==='split'?[place(.5),place(0)]:layout==='right'?[place(.5)]:layout==='two-left'?[place(0),place(0)]:layout==='overlap'?[place(0),place(.25)]:window.faceCount===2?[a,a]:[a]};}})};'''
+export const FaceLandmarker={createFromOptions:async(_resolver,opts)=>{window.delegateAttempts.push(opts.baseOptions.delegate);if(window.failGpu&&opts.baseOptions.delegate==='GPU')throw Error('GPU unavailable');return {close(){window.closedModels++},detectForVideo(v,t){window.inferenceTimes.push(t);if(window.failInference)throw Error('injected inference failure');if(window.faceCount===0)return {faceLandmarks:[]};let a=Array.from({length:478},()=>({x:.5,y:.5}));for(const [i,x,y] of [[234,.25,.5],[454,.75,.5],[10,.5,.2],[152,.5,.8],[1,window.away?.62:.5,window.badGeometry?.95:.53],[33,.32,.4],[133,.45,.4],[159,.385,.38],[145,.385,.42],[468,.385,.4],[362,.55,.4],[263,.68,.4],[386,.615,.38],[374,.615,.42],[473,.615,.4]])a[i]={x,y};const place=(shift)=>a.map(p=>({x:p.x*.5+shift,y:p.y*.5+.25}));const layout=window.faceLayout;return {faceLandmarks:layout==='left'?[place(0)]:layout==='split'?[place(.5),place(0)]:layout==='right'?[place(.5)]:layout==='two-left'?[place(0),place(0)]:layout==='overlap'?[place(0),place(.25)]:window.faceCount===2?[a,a]:[a]};}};}};'''
 # Explicit mock of browser device and frame APIs, no external traffic, all application code unchanged.
-init='''window.inferenceTimes=[];window.closedModels=0;window.faceCount=1;window.faceLayout='default';window.away=false;window.badGeometry=false;window.trackMode='live';window.failInference=false;window.stoppedTracks=0;window.permissionMode='allow';window.pendingPermission=null;window.frameCb=null;let id=0;
+init='''window.inferenceTimes=[];window.delegateAttempts=[];window.failGpu=false;window.closedModels=0;window.faceCount=1;window.faceLayout='default';window.away=false;window.badGeometry=false;window.trackMode='live';window.failInference=false;window.stoppedTracks=0;window.permissionMode='allow';window.pendingPermission=null;window.frameCb=null;let id=0;
 Object.defineProperty(window,'isSecureContext',{value:true});
 Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>{const tr=new EventTarget();tr.stop=()=>window.stoppedTracks++;window.track=tr;tr.readyState=window.trackMode==='ended'?'ended':'live';tr.muted=window.trackMode==='muted';let tracks=window.trackMode==='empty'?[]:window.trackMode==='multiple'?[tr,Object.assign(new EventTarget(),{stop:()=>window.stoppedTracks++,readyState:'live',muted:false})]:[tr];let stream={getTracks:()=>tracks,getVideoTracks:()=>tracks};if(window.permissionMode==='deny')return Promise.reject(Error('permission denied'));if(window.permissionMode==='pending')return new Promise(r=>window.pendingPermission=()=>r(stream));return Promise.resolve(stream);}}});
 const v=HTMLVideoElement.prototype;Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});window.frameWidth=640;window.frameHeight=480;Object.defineProperty(v,'videoWidth',{get(){return window.frameWidth}});Object.defineProperty(v,'videoHeight',{get(){return window.frameHeight}});v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=cb=>{window.frameCb=cb;return ++id};v.cancelVideoFrameCallback=()=>{window.frameCb=null};window.testClock=0;window.testWall=1;Object.defineProperty(performance,'now',{value:()=>window.testWall});Object.defineProperty(v,'currentTime',{get(){return window.testClock;},set(x){window.testClock=x;}});window.frame=(t,p,c,pt)=>{window.testWall+=10;let cb=window.frameCb;if(!cb)throw Error('no callback');window.frameCb=null;if(c!==undefined)testClock=c/1000;cb(performance.now(),{mediaTime:t/1000,presentedFrames:p,presentationTime:pt});};'''
@@ -22,7 +22,7 @@ with sync_playwright() as p:
     injected=html.replace("await import(SDK+'/vision_bundle.mjs')","await Promise.resolve(window.mockSDK)")
     page.set_content(injected.replace('<head>','<head><script>'+init+stub+'</script>',1))
     state=page.locator('#state');msg=page.locator('#message');warn=page.locator('#activeWarning')
-    page.locator('#speedAvailable').check();page.locator('#consent').check()
+    page.locator('#speedAvailable').check();page.locator('#consent').check();page.locator('#inferenceDelegate').select_option('CPU')
     def start():
         page.locator('#live').click();expect(page.locator('#calibrate')).to_be_enabled(timeout=3000);expect(state).to_have_text('UNKNOWN')
     def frames(a,b):page.evaluate('([a,b])=>{for(let t=a;t<=b;t+=100)frame(t)}',[a,b])
@@ -194,5 +194,20 @@ with sync_playwright() as p:
     page.locator('#driverZone').select_option('right');expect(state).to_have_text('FAULT');expect(msg).to_contain_text('Driver zone changed')
     assert page.evaluate('frameCb===null')
     print('PASS: explicit driver zone permits outside bystander; ambiguity/loss/restart remain conservative')
+    # Backend startup is explicit; automatic GPU failure retries CPU only at initialization.
+    page.locator('#driverZone').select_option('all')
+    page.locator('#inferenceDelegate').select_option('AUTO')
+    page.evaluate('window.faceLayout="default";window.failGpu=true;window.delegateAttempts=[];window.faceCount=1')
+    start();assert page.evaluate('delegateAttempts')==['GPU','CPU']
+    expect(page.locator('#delegateActual')).to_contain_text('CPU fallback')
+    assert page.evaluate('visionEvidence.inferenceDelegate')=='CPU'
+    page.locator('#stop').click()
+    page.evaluate('window.failGpu=false;window.delegateAttempts=[]')
+    start();assert page.evaluate('delegateAttempts')==['GPU']
+    expect(page.locator('#delegateActual')).to_have_text('GPU')
+    assert page.evaluate('visionEvidence.inferenceDelegate')=='GPU'
+    page.locator('#inferenceDelegate').select_option('CPU');expect(state).to_have_text('FAULT')
+    assert page.evaluate('frameCb===null')
+    print('PASS: GPU preference, startup fallback and backend-change lifecycle')
     assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
     browser.close()
