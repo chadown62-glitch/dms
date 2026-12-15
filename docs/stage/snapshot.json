@@ -493,22 +493,22 @@
           "R20",
           "SCRUM-97",
           "À faire",
-          "N02; N03",
+          "N02; N03; N09",
           "Keep mirror/instrument context synthetic-only until authorized driving context exists; avoid calling off-center gaze unsafe automatically.",
           "Not allocated — proposed gap",
-          "ARCH:SW-07",
+          "ARCH:SW-07; ARCH:SIM-03",
           "IF-05; IF-06; IF-07",
-          "SCRUM-8; SCRUM-5",
-          "SCRUM-29 (Terminé)",
+          "SCRUM-8; SCRUM-5; SCRUM-108",
+          "SCRUM-29 (Terminé); SCRUM-115 (À faire); SCRUM-116 (À faire)",
           "Synthetic glance context only; no live driving context",
           "src/core.js",
           "SCRUM-55",
-          "No formal TC — proposal",
-          "",
+          "TC-27 / SCRUM-131 (À faire) — planned; not baseline",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
           "EV-OPEN",
           "G1 G4",
           "Superviseur (revue proposée)",
-          "Proposition, non approuvée; Define driving context and false-warning acceptance; proposal only",
+          "Proposition, non approuvée; Define driving context and false-warning acceptance; proposal only; extension verification planned, approval pending",
           "K03; K08",
           "SCRUM-5; SCRUM-13; SCRUM-14; SCRUM-15; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-50; SCRUM-55; SCRUM-106"
         ],
@@ -539,22 +539,22 @@
           "R22",
           "SCRUM-99",
           "À faire",
-          "N03; N05",
+          "N03; N05; N10",
           "Review opt-in audible warning design separately; visual alerts exist. Do not claim automotive audibility or human-factor validation.",
           "Not allocated — proposed gap",
-          "",
+          "ARCH:SIM-04",
           "IF-08",
-          "SCRUM-10; SCRUM-5",
-          "SCRUM-37 (Terminé)",
+          "SCRUM-10; SCRUM-5; SCRUM-109",
+          "SCRUM-37 (Terminé); SCRUM-117 (À faire); SCRUM-118 (À faire); SCRUM-119 (À faire)",
           "Visual warnings only; audible warning not implemented",
           "src/template.html",
           "SCRUM-55",
-          "No formal TC — proposal",
-          "",
+          "TC-28 / SCRUM-132 (À faire) — planned; not baseline",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
           "EV-OPEN",
           "G1",
           "Superviseur (revue proposée)",
-          "Proposition, non approuvée; Agree audible warning scope and human factors; proposal only",
+          "Proposition, non approuvée; Agree audible warning scope and human factors; proposal only; extension verification planned, approval pending",
           "K08",
           "SCRUM-5; SCRUM-13; SCRUM-14; SCRUM-15; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-50; SCRUM-55; SCRUM-106"
         ],
@@ -603,6 +603,121 @@
           "Proposition, non approuvée; Qualify exact host, camera, firmware, timing and supported modes",
           "K02; K07",
           "SCRUM-5; SCRUM-13; SCRUM-14; SCRUM-15; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-50; SCRUM-51; SCRUM-52; SCRUM-55; SCRUM-106"
+        ],
+        [
+          "R25",
+          "SCRUM-123",
+          "À faire",
+          "N08",
+          "Three-lane infinite road, original generic car/cockpit and bounded recycled scene resources.",
+          "SWREQ-25 (draft): deterministic three-lane scene and segment pool",
+          "ARCH:SIM-01",
+          "IF-11",
+          "SCRUM-107; SCRUM-110",
+          "SCRUM-111 (À faire); SCRUM-112 (À faire)",
+          "Planned scene renderer/cockpit",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "SCRUM-121; SCRUM-122",
+          "TC-24 / SCRUM-128 (À faire) — planned",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Not executed",
+          "G1 G2 G3 G4 G5",
+          "Proposed engineering / IVV roles",
+          "Draft, approval pending; Review 30-minute endurance, visual continuity and resource targets.",
+          "Extension risk review pending",
+          "SCRUM-14; SCRUM-17; SCRUM-110"
+        ],
+        [
+          "R26",
+          "SCRUM-124",
+          "À faire",
+          "N08 N09",
+          "Publish lane, direction, intent, lateral movement, crossing/cancellation, event ID and monotonic time; stale context invalid.",
+          "SWREQ-26 (draft): simulated vehicle, maneuver state and clock",
+          "ARCH:SIM-02",
+          "IF-11 IF-12",
+          "SCRUM-107; SCRUM-108; SCRUM-110",
+          "SCRUM-113 (À faire); SCRUM-114 (À faire)",
+          "Planned vehicle simulation and maneuver adapter",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "SCRUM-121; SCRUM-122",
+          "TC-25 / SCRUM-129 (À faire) — planned",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Not executed",
+          "G1 G2 G3 G4 G5",
+          "Proposed engineering / IVV roles",
+          "Draft, approval pending; Correct event, direction and timing; no real speed input.",
+          "Extension risk review pending",
+          "SCRUM-14; SCRUM-17; SCRUM-110"
+        ],
+        [
+          "R27",
+          "SCRUM-125",
+          "À faire",
+          "N09",
+          "Warn for simulated lane crossing without fresh calibrated correct-side gaze evidence; wrong-side, stale and UNKNOWN do not qualify; preserve closure/critical priority.",
+          "SWREQ-27 (draft): directional observation and maneuver warning",
+          "ARCH:SIM-02 ARCH:SIM-03",
+          "IF-12 IF-13",
+          "SCRUM-108; SCRUM-110",
+          "SCRUM-115 (À faire); SCRUM-116 (À faire)",
+          "Planned contextual gaze and lane-check decision",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "SCRUM-121; SCRUM-122",
+          "TC-26 / SCRUM-130 (À faire) — planned; TC-27 / SCRUM-131 (À faire) — planned",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Not executed",
+          "G1 G2 G3 G4 G5",
+          "Proposed engineering / IVV roles",
+          "Draft, approval pending; R19/R20 review, approved timing and independent labels; no blind-spot clearance guarantee.",
+          "Extension risk review pending",
+          "SCRUM-14; SCRUM-17; SCRUM-110"
+        ],
+        [
+          "R28",
+          "SCRUM-126",
+          "À faire",
+          "N10",
+          "Distinct directional visual and opt-in audible warnings, priority, mute, bounded volume, text/icon and no repeated tone flood.",
+          "SWREQ-28 (draft): dashboard and audio arbitration",
+          "ARCH:SIM-04",
+          "IF-13 IF-14",
+          "SCRUM-109; SCRUM-110",
+          "SCRUM-117 (À faire); SCRUM-118 (À faire); SCRUM-119 (À faire)",
+          "Planned HMI and sound controller",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "SCRUM-121; SCRUM-122",
+          "TC-28 / SCRUM-132 (À faire) — planned",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Not executed",
+          "G1 G2 G3 G4 G5",
+          "Proposed engineering / IVV roles",
+          "Draft, approval pending; R22 review, usability, nuisance and recovery.",
+          "Extension risk review pending",
+          "SCRUM-14; SCRUM-17; SCRUM-110"
+        ],
+        [
+          "R29",
+          "SCRUM-127",
+          "À faire",
+          "N08 N09 N10",
+          "Separate simulated context from real/replay/synthetic perception, synchronize clocks and export versioned evidence without raw images/audio.",
+          "SWREQ-29 (draft): source-tagged context join, event export and verification",
+          "ARCH:SIM-05",
+          "IF-12 IF-13 IF-14",
+          "SCRUM-110",
+          "SCRUM-120 (À faire); SCRUM-121 (À faire); SCRUM-122 (À faire)",
+          "Planned integration and independent IVV harness",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "SCRUM-121; SCRUM-122",
+          "TC-29 / SCRUM-133 (À faire) — planned; TC-30 / SCRUM-134 (À faire) — planned",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Not executed",
+          "G1 G2 G3 G4 G5",
+          "Proposed engineering / IVV roles",
+          "Draft, approval pending; Independent stationary labels, physical correlation, RC1 regression.",
+          "Extension risk review pending",
+          "SCRUM-14; SCRUM-17; SCRUM-110"
         ]
       ]
     },
@@ -1058,6 +1173,17 @@
           "SCRUM-16; SCRUM-21; SCRUM-22; SCRUM-30; SCRUM-31; SCRUM-32",
           "",
           "Review; not approval",
+          "1f68b488c7ccce64c89964e6a20a5bb03f204ead"
+        ],
+        [
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Simulator extension plan",
+          "SYS.1 / SYS.2 / SYS.3 / SWE.1 / SWE.2 / IVV",
+          "R20; R22; R12",
+          "R25; R26; R27; R28; R29; R20; R22",
+          "SCRUM-107; SCRUM-108; SCRUM-109; SCRUM-110; SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-122; SCRUM-123; SCRUM-124; SCRUM-125; SCRUM-126; SCRUM-127; SCRUM-128; SCRUM-129; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133; SCRUM-134",
+          "TC-24; TC-25; TC-26; TC-27; TC-28; TC-29; TC-30",
+          "Shared planning only; not implementation or execution evidence",
           "1f68b488c7ccce64c89964e6a20a5bb03f204ead"
         ],
         [
@@ -3084,6 +3210,370 @@
           "",
           "governed/supporting item",
           "Mapped; not accepted by linkage"
+        ],
+        [
+          "SCRUM-107",
+          "EP-09 — DMS 3D driving simulator",
+          "À faire",
+          "DMS",
+          "",
+          "R25; R26",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-108",
+          "EP-10 — Lane-change context and gaze supervision",
+          "À faire",
+          "DMS",
+          "",
+          "R26; R27; R20",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-109",
+          "EP-11 — Dashboard visual and audible alerts",
+          "À faire",
+          "DMS",
+          "",
+          "R28; R22",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-110",
+          "EP-12 — Simulator integration, IVV and release",
+          "À faire",
+          "DMS",
+          "",
+          "R25; R26; R27; R28; R29",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-111",
+          "US-09.1 — Procedural infinite three-lane road",
+          "À faire",
+          "DMS",
+          "SCRUM-107",
+          "R25",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-112",
+          "US-09.2 — 3D vehicle and cockpit",
+          "À faire",
+          "DMS",
+          "SCRUM-107",
+          "R25",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-113",
+          "US-09.3 — Steering, speed and lane simulation",
+          "À faire",
+          "DMS",
+          "SCRUM-107",
+          "R26",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-114",
+          "US-10.1 — Maneuver context and event clock",
+          "À faire",
+          "DMS",
+          "SCRUM-108",
+          "R26",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-115",
+          "US-10.2 — Directional gaze and mirror checks",
+          "À faire",
+          "DMS",
+          "SCRUM-108",
+          "R27; R20",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-116",
+          "US-10.3 — Context-aware lane-change warning policy",
+          "À faire",
+          "DMS",
+          "SCRUM-108",
+          "R27; R20",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-117",
+          "US-11.1 — Integrated digital dashboard",
+          "À faire",
+          "DMS",
+          "SCRUM-109",
+          "R28; R22",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-118",
+          "US-11.2 — Audible alerts and sound controls",
+          "À faire",
+          "DMS",
+          "SCRUM-109",
+          "R28; R22",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-119",
+          "US-11.3 — HMI escalation, recovery and accessibility",
+          "À faire",
+          "DMS",
+          "SCRUM-109",
+          "R28; R22",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-120",
+          "US-12.1 — Simulator and DMS integration/provenance",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R29",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-121",
+          "US-12.2 — Automated scenario and regression campaign",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R25; R26; R27; R28; R29",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-122",
+          "US-12.3 — Stationary physical validation and release",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R25; R26; R27; R28; R29",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-123",
+          "R25 — DRAFT — Three-lane infinite driving environment",
+          "À faire",
+          "DMS",
+          "SCRUM-107",
+          "R25",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-124",
+          "R26 — DRAFT — Time-synchronized lane maneuver context",
+          "À faire",
+          "DMS",
+          "SCRUM-108",
+          "R26",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-125",
+          "R27 — DRAFT — Directional check before lane crossing",
+          "À faire",
+          "DMS",
+          "SCRUM-108",
+          "R27",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-126",
+          "R28 — DRAFT — Visual and audible cockpit warnings",
+          "À faire",
+          "DMS",
+          "SCRUM-109",
+          "R28",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-127",
+          "R29 — DRAFT — Simulator integration and evidence provenance",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R29",
+          "",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-128",
+          "TC-24 — Three-lane scene continuity and resource endurance",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R25",
+          "TC-24",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-129",
+          "TC-25 — Maneuver detection and synchronized context",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R26",
+          "TC-25",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-130",
+          "TC-26 — Correct-side check versus missed check",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R27",
+          "TC-26",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-131",
+          "TC-27 — Maneuver context and legitimate glance policy",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R20; R27",
+          "TC-27",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-132",
+          "TC-28 — Dashboard and sound priority/recovery",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R22; R28",
+          "TC-28",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-133",
+          "TC-29 — Simulator/DMS integration, timing and export",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R29",
+          "TC-29",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
+        ],
+        [
+          "SCRUM-134",
+          "TC-30 — Stationary physical simulator validation",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "R29",
+          "TC-30",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "",
+          "Planned scope / work item; see Trace Links",
+          "Planned — no acceptance"
         ]
       ]
     },
@@ -3170,6 +3660,33 @@
           "docs/PRIVACY_DEPENDENCY_REVIEW.md; docs/RELEASE_CANDIDATE.md",
           "R01 R09 R24",
           "Derived from recorded scope; review required"
+        ],
+        [
+          "N08",
+          "Interactive stationary simulation",
+          "Generic car/cockpit and endless three-lane road.",
+          "SCRUM-107 SCRUM-111 SCRUM-112 SCRUM-113",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "R25 R26 R29",
+          "Draft"
+        ],
+        [
+          "N09",
+          "Context-aware lane warning",
+          "Verified direction-specific check before simulated crossing.",
+          "SCRUM-108 SCRUM-114 SCRUM-115 SCRUM-116",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "R20 R26 R27 R29",
+          "Draft"
+        ],
+        [
+          "N10",
+          "Visual and audible warnings",
+          "Directional visual and optional audio alerts.",
+          "SCRUM-109 SCRUM-117 SCRUM-118 SCRUM-119",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "R22 R28 R29",
+          "Draft"
         ]
       ]
     },
@@ -9950,6 +10467,13 @@
         ],
         [
           "R20",
+          "related component",
+          "ARCH:SIM-03",
+          "Derived / review",
+          "Proposal, not approved implementation"
+        ],
+        [
+          "R20",
           "interface allocation",
           "IF-05",
           "Derived / review",
@@ -10101,6 +10625,13 @@
           "SCRUM-99",
           "Recorded",
           "Existing requirement/Jira catalogue"
+        ],
+        [
+          "R22",
+          "related component",
+          "ARCH:SIM-04",
+          "Derived / review",
+          "Proposal, not approved implementation"
         ],
         [
           "R22",
@@ -10304,6 +10835,811 @@
           "docs/SAFARI_CAMERA_CLOCK.md",
           "Recorded / limited",
           "Existing trace matrix; see scope and limitations"
+        ],
+        [
+          "N08",
+          "motivates",
+          "R25",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N08",
+          "motivates",
+          "R26",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N08",
+          "motivates",
+          "R29",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N08",
+          "source work item",
+          "SCRUM-107",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N08",
+          "source work item",
+          "SCRUM-111",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N08",
+          "source work item",
+          "SCRUM-112",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N08",
+          "source work item",
+          "SCRUM-113",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N09",
+          "motivates",
+          "R20",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N09",
+          "motivates",
+          "R26",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N09",
+          "motivates",
+          "R27",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N09",
+          "motivates",
+          "R29",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N09",
+          "source work item",
+          "SCRUM-108",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N09",
+          "source work item",
+          "SCRUM-114",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N09",
+          "source work item",
+          "SCRUM-115",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N09",
+          "source work item",
+          "SCRUM-116",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N10",
+          "motivates",
+          "R22",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N10",
+          "motivates",
+          "R28",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N10",
+          "motivates",
+          "R29",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N10",
+          "source work item",
+          "SCRUM-109",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N10",
+          "source work item",
+          "SCRUM-117",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N10",
+          "source work item",
+          "SCRUM-118",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "N10",
+          "source work item",
+          "SCRUM-119",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-24",
+          "tracked by",
+          "SCRUM-128",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-24",
+          "verification work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "planned verification",
+          "TC-24",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-25",
+          "tracked by",
+          "SCRUM-129",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-25",
+          "verification work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "planned verification",
+          "TC-25",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-26",
+          "tracked by",
+          "SCRUM-130",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-26",
+          "verification work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "planned verification",
+          "TC-26",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-27",
+          "tracked by",
+          "SCRUM-131",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-27",
+          "verification work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R20",
+          "planned verification",
+          "TC-27",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "planned verification",
+          "TC-27",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-28",
+          "tracked by",
+          "SCRUM-132",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-28",
+          "verification work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R22",
+          "planned verification",
+          "TC-28",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "planned verification",
+          "TC-28",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-29",
+          "tracked by",
+          "SCRUM-133",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-29",
+          "verification work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "planned verification",
+          "TC-29",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-30",
+          "tracked by",
+          "SCRUM-134",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "TC-30",
+          "verification work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "planned verification",
+          "TC-30",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "tracked by",
+          "SCRUM-123",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "allocated to",
+          "SWREQ-25",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "SWREQ-25",
+          "allocated to component",
+          "ARCH:SIM-01",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "interface allocation",
+          "IF-11",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "epic scope",
+          "SCRUM-107",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "epic scope",
+          "SCRUM-110",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "delivery item",
+          "SCRUM-111",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "delivery item",
+          "SCRUM-112",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "verification item",
+          "SCRUM-121",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "verification item",
+          "SCRUM-122",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R25",
+          "planned work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "tracked by",
+          "SCRUM-124",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "allocated to",
+          "SWREQ-26",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "SWREQ-26",
+          "allocated to component",
+          "ARCH:SIM-02",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "interface allocation",
+          "IF-11",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "interface allocation",
+          "IF-12",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "epic scope",
+          "SCRUM-107",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "epic scope",
+          "SCRUM-108",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "epic scope",
+          "SCRUM-110",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "delivery item",
+          "SCRUM-113",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "delivery item",
+          "SCRUM-114",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "verification item",
+          "SCRUM-121",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "verification item",
+          "SCRUM-122",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R26",
+          "planned work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "tracked by",
+          "SCRUM-125",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "allocated to",
+          "SWREQ-27",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "SWREQ-27",
+          "allocated to component",
+          "ARCH:SIM-02",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "SWREQ-27",
+          "allocated to component",
+          "ARCH:SIM-03",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "interface allocation",
+          "IF-12",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "interface allocation",
+          "IF-13",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "epic scope",
+          "SCRUM-108",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "epic scope",
+          "SCRUM-110",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "delivery item",
+          "SCRUM-115",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "delivery item",
+          "SCRUM-116",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "verification item",
+          "SCRUM-121",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "verification item",
+          "SCRUM-122",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R27",
+          "planned work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "tracked by",
+          "SCRUM-126",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "allocated to",
+          "SWREQ-28",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "SWREQ-28",
+          "allocated to component",
+          "ARCH:SIM-04",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "interface allocation",
+          "IF-13",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "interface allocation",
+          "IF-14",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "epic scope",
+          "SCRUM-109",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "epic scope",
+          "SCRUM-110",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "delivery item",
+          "SCRUM-117",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "delivery item",
+          "SCRUM-118",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "delivery item",
+          "SCRUM-119",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "verification item",
+          "SCRUM-121",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "verification item",
+          "SCRUM-122",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R28",
+          "planned work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "tracked by",
+          "SCRUM-127",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "allocated to",
+          "SWREQ-29",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "SWREQ-29",
+          "allocated to component",
+          "ARCH:SIM-05",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "interface allocation",
+          "IF-12",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "interface allocation",
+          "IF-13",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "interface allocation",
+          "IF-14",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "epic scope",
+          "SCRUM-110",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "delivery item",
+          "SCRUM-120",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "delivery item",
+          "SCRUM-121",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "delivery item",
+          "SCRUM-122",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "verification item",
+          "SCRUM-121",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "verification item",
+          "SCRUM-122",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R29",
+          "planned work product",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R20",
+          "epic scope",
+          "SCRUM-108",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R20",
+          "delivery item",
+          "SCRUM-115",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R20",
+          "delivery item",
+          "SCRUM-116",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R22",
+          "epic scope",
+          "SCRUM-109",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R22",
+          "delivery item",
+          "SCRUM-117",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R22",
+          "delivery item",
+          "SCRUM-118",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
+        ],
+        [
+          "R22",
+          "delivery item",
+          "SCRUM-119",
+          "Planned / draft",
+          "Simulator extension; no implementation, test execution or approval"
         ]
       ]
     },
@@ -10429,6 +11765,12 @@
           "Applicability and supplier/release scope to agree; no internal ML training or hardware design demonstrated",
           "47,48,101",
           "To do"
+        ],
+        [
+          "SYS.1–VAL.1 extension",
+          "Simulator planning / proposed design / planned verification",
+          "SCRUM-107–134",
+          "Draft; no code or test result"
         ]
       ]
     },
@@ -10458,15 +11800,15 @@
         [
           "Tickets total",
           {
-            "f": "COUNTA(Jira!A2:A107)",
-            "v": 106
+            "f": "COUNTA(Jira!A2:A135)",
+            "v": 134
           },
           "Inclut les quatre tickets génériques antérieurs au DMS."
         ],
         [
           "Terminés",
           {
-            "f": "COUNTIF(Jira!C2:C107,\"Terminé\")",
+            "f": "COUNTIF(Jira!C2:C135,\"Terminé\")",
             "v": 47
           },
           "Statut Jira, pas certification."
@@ -10474,7 +11816,7 @@
         [
           "En cours",
           {
-            "f": "COUNTIF(Jira!C2:C107,\"En cours\")",
+            "f": "COUNTIF(Jira!C2:C135,\"En cours\")",
             "v": 45
           },
           "Statut Jira."
@@ -10482,8 +11824,8 @@
         [
           "À faire",
           {
-            "f": "COUNTIF(Jira!C2:C107,\"À faire\")",
-            "v": 14
+            "f": "COUNTIF(Jira!C2:C135,\"À faire\")",
+            "v": 42
           },
           "Statut Jira."
         ],
@@ -10491,7 +11833,7 @@
           "Avancement Jira",
           {
             "f": "IFERROR(B5/B4,0)",
-            "v": 0.44339622641509435,
+            "v": 0.35074626865671643,
             "pct": true
           },
           "Proportion des tickets clôturés."
@@ -10663,6 +12005,11 @@
           "Lifecycle traceability",
           "24 requirements; 106 Jira items; 95 repository files",
           "Forward and reverse chain; four generic Jira items explicitly outside identified DMS scope. No acceptance inferred."
+        ],
+        [
+          "Simulator extension",
+          "28 new Jira items; 5 draft requirements; 7 planned tests",
+          "R25–R29; TC-24–TC-30; R20/R22 referenced, not duplicated."
         ]
       ]
     },
@@ -11640,6 +12987,258 @@
           "SCRUM-11",
           "",
           "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-107",
+          "EP-09 — DMS 3D driving simulator",
+          "À faire",
+          "DMS",
+          "",
+          "",
+          "Simulator epic"
+        ],
+        [
+          "SCRUM-108",
+          "EP-10 — Lane-change context and gaze supervision",
+          "À faire",
+          "DMS",
+          "",
+          "",
+          "Simulator epic"
+        ],
+        [
+          "SCRUM-109",
+          "EP-11 — Dashboard visual and audible alerts",
+          "À faire",
+          "DMS",
+          "",
+          "",
+          "Simulator epic"
+        ],
+        [
+          "SCRUM-110",
+          "EP-12 — Simulator integration, IVV and release",
+          "À faire",
+          "DMS",
+          "",
+          "",
+          "Simulator epic"
+        ],
+        [
+          "SCRUM-111",
+          "US-09.1 — Procedural infinite three-lane road",
+          "À faire",
+          "DMS",
+          "SCRUM-107",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-112",
+          "US-09.2 — 3D vehicle and cockpit",
+          "À faire",
+          "DMS",
+          "SCRUM-107",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-113",
+          "US-09.3 — Steering, speed and lane simulation",
+          "À faire",
+          "DMS",
+          "SCRUM-107",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-114",
+          "US-10.1 — Maneuver context and event clock",
+          "À faire",
+          "DMS",
+          "SCRUM-108",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-115",
+          "US-10.2 — Directional gaze and mirror checks",
+          "À faire",
+          "DMS",
+          "SCRUM-108",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-116",
+          "US-10.3 — Context-aware lane-change warning policy",
+          "À faire",
+          "DMS",
+          "SCRUM-108",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-117",
+          "US-11.1 — Integrated digital dashboard",
+          "À faire",
+          "DMS",
+          "SCRUM-109",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-118",
+          "US-11.2 — Audible alerts and sound controls",
+          "À faire",
+          "DMS",
+          "SCRUM-109",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-119",
+          "US-11.3 — HMI escalation, recovery and accessibility",
+          "À faire",
+          "DMS",
+          "SCRUM-109",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-120",
+          "US-12.1 — Simulator and DMS integration/provenance",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-121",
+          "US-12.2 — Automated scenario and regression campaign",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-122",
+          "US-12.3 — Stationary physical validation and release",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Simulator delivery task"
+        ],
+        [
+          "SCRUM-123",
+          "R25 — DRAFT — Three-lane infinite driving environment",
+          "À faire",
+          "DMS",
+          "SCRUM-107",
+          "",
+          "Draft extension requirement"
+        ],
+        [
+          "SCRUM-124",
+          "R26 — DRAFT — Time-synchronized lane maneuver context",
+          "À faire",
+          "DMS",
+          "SCRUM-108",
+          "",
+          "Draft extension requirement"
+        ],
+        [
+          "SCRUM-125",
+          "R27 — DRAFT — Directional check before lane crossing",
+          "À faire",
+          "DMS",
+          "SCRUM-108",
+          "",
+          "Draft extension requirement"
+        ],
+        [
+          "SCRUM-126",
+          "R28 — DRAFT — Visual and audible cockpit warnings",
+          "À faire",
+          "DMS",
+          "SCRUM-109",
+          "",
+          "Draft extension requirement"
+        ],
+        [
+          "SCRUM-127",
+          "R29 — DRAFT — Simulator integration and evidence provenance",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Draft extension requirement"
+        ],
+        [
+          "SCRUM-128",
+          "TC-24 — Three-lane scene continuity and resource endurance",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Planned verification"
+        ],
+        [
+          "SCRUM-129",
+          "TC-25 — Maneuver detection and synchronized context",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Planned verification"
+        ],
+        [
+          "SCRUM-130",
+          "TC-26 — Correct-side check versus missed check",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Planned verification"
+        ],
+        [
+          "SCRUM-131",
+          "TC-27 — Maneuver context and legitimate glance policy",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Planned verification"
+        ],
+        [
+          "SCRUM-132",
+          "TC-28 — Dashboard and sound priority/recovery",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Planned verification"
+        ],
+        [
+          "SCRUM-133",
+          "TC-29 — Simulator/DMS integration, timing and export",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Planned verification"
+        ],
+        [
+          "SCRUM-134",
+          "TC-30 — Stationary physical simulator validation",
+          "À faire",
+          "DMS",
+          "SCRUM-110",
+          "",
+          "Planned verification"
         ]
       ]
     },
@@ -11678,7 +13277,7 @@
           "Separate synthetic, local video and camera sources; identify source in logs",
           "UI simulation/export; physical camera/video integration",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B2,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B2,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "SCRUM-18 terminé pour le dossier de connexion RGB et le fallback documenté. Femto Bolt RGB 640×480 nominal 30fps observé; qualification physique complète TC-18 ouverte. PR #23 contrôle le nombre et l'état initial des pistes.",
@@ -11693,7 +13292,7 @@
           "Warn after speed-adaptive thresholds (3 s warning, 2 s potential, 5 s critical at 50 km/h)",
           "Exact boundary tests across sample rates",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B3,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B3,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Boundary and sample-rate tests pass; policy approval open.",
@@ -11708,7 +13307,7 @@
           "Warn on speed-adaptive cumulative off-center evidence within 10 s (5 s at 50 km/h)",
           "Repeated glances, window expiry",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B4,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B4,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Rolling expiry and partial clipping pass; policy approval open.",
@@ -11723,7 +13322,7 @@
           "Detect prolonged eye closure proxy after 1.5 s; ignore ordinary short blinks as distraction",
           "Synthetic scenarios; real perception evaluation pending",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B5,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B5,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Synthetic closure/blink pass; actual model accuracy open.",
@@ -11738,7 +13337,7 @@
           "Unknown on missing/ambiguous observation; reset continuous evidence only, retain verified rolling evidence and unresolved warning; fault on nonmonotonic timestamps",
           "Core and UI tests",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B6,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B6,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "PR #23 : ratios géométriques impossibles rejetés avant le contrôle de continuité, tests géométriques et navigateur verts. Fuzz 20 000 cas, 0 violation de domaine; pas de mesure d'exactitude réelle.",
@@ -11753,7 +13352,7 @@
           "Do not count frame gaps >350 ms; detect stream stalls; use video timestamps and frame callbacks",
           "Core gap test; hardware disconnect/stall scenarios",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B7,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B7,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "PR #23 : vérification d'une piste vidéo live non mutée à l'acquisition; quatre formes de flux invalides rejetées. Surveillance du flux et récupération testées en simulation; contenu figé et physique ouverts.",
@@ -11768,7 +13367,7 @@
           "Retain warning until 0.5 s consecutive forward evidence; tracking loss/fault supersedes observation state but does not erase unresolved warning within session",
           "Recovery tests",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B8,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B8,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "500 ms recovery and warning retention pass in session; policy approval open.",
@@ -11783,7 +13382,7 @@
           "Require stable 20+ samples over >=2 s of actual video time for calibration in UI; reject outliers",
           "Synthetic feature unit tests; real camera calibration",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B9,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B9,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "PR #23 : perte prolongée pendant la calibration redémarre la fenêtre sans annuler la demande; référence terminée invalidée en cas de géométrie invalide prolongée. Rejeu 21 observations / 2000 ms; CI verte. Retest physique requis.",
@@ -11798,7 +13397,7 @@
           "Do not intentionally upload/store images; require explicit external download consent",
           "UI network request test offline; review external code",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B10,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B10,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Offline network consent CI pass; third-party live code/traffic and consent governance open.",
@@ -11813,7 +13412,7 @@
           "Provide readable state, timers, event reasons and JSON export",
           "Chromium harness",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B11,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B11,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "PR #21 : 15/15 scénarios navigateur, export et reset, CI complète verte. PR #20 provenance session; pas de nouvelle acceptation physique.",
@@ -11828,7 +13427,7 @@
           "30 FPS and <=100 ms per-frame pipeline latency proposed",
           "Hardware benchmark",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B12,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B12,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué.",
@@ -11843,7 +13442,7 @@
           "Measure event recall, precision, false alerts/hour, unknown time, detection delay",
           "Independent annotated dataset + real stationary participants",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B13,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B13,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Évaluateur annoté intégré (#18), CI verte avant fusion; aucun jeu réel.",
@@ -11858,7 +13457,7 @@
           "Warning, potential, critical and cumulative time limits shall be non-increasing with speed, with specified profile anchors",
           "Speed profile and boundary tests",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B14,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B14,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "All four limits independently monotonic at 3501 samples and nine anchors.",
@@ -11873,7 +13472,7 @@
           "Speed changes shall not reset continuous evidence; retain strictest continuous-episode limit during deceleration",
           "Acceleration, deceleration and randomized tests",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B15,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B15,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Randomized independent oracle 100000 transitions; dynamic threshold pass.",
@@ -11888,7 +13487,7 @@
           "Missing, invalid or stale speed shall be flagged and use strictest profile",
           "Invalid and stale input tests",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B16,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B16,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Fallback vitesse indisponible, affichage des quatre seuils validé par PR #21; politique provisoire.",
@@ -11903,7 +13502,7 @@
           "Clearly label simulated speed, show effective limits and export speed evidence with state changes",
           "Speed UI and JSON export tests",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B17,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B17,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "SCRUM-39 terminé (HMI du prototype); PR #21 : 28/28 valeurs des quatre seuils, CI navigateur verte. Vitesse mesurée explicitement non connectée; R17 ouvert.",
@@ -11918,7 +13517,7 @@
           "Real speed input shall be sourced from authorized vehicle or simulator interface with validated units, freshness and synchronization before deployment",
           "Hardware integration, timestamp and fault tests",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B18,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B18,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Not implemented: real input interface and independent reference required.",
@@ -11933,7 +13532,7 @@
           "Defer calibrated yaw/pitch/roll accuracy claim; current 2D ratios only. Define pose range, angular error limits, confidence and reference equipment.",
           "Labelled pose fixture/independent ground truth, error distribution by pose.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B19,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B19,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "No angular reference or approved target.",
@@ -11948,7 +13547,7 @@
           "Define forward and off-center gaze zones and tolerated errors before claiming gaze accuracy.",
           "Independent gaze targets, held-out participants, eyewear and angle strata; recall/precision/availability.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B20,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B20,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "No approved dataset or target.",
@@ -11963,7 +13562,7 @@
           "Keep mirror/instrument context synthetic-only until authorized driving context exists; avoid calling off-center gaze unsafe automatically.",
           "Labelled glance context and false-warning rate by maneuver.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B21,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B21,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "No context interface or approved policy.",
@@ -11978,7 +13577,7 @@
           "Define operating envelope: illumination, eyewear, seating, camera location and occlusion.",
           "Condition-stratified tests with supported/excluded cases.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B22,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B22,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Representative authorized test setup required.",
@@ -11993,7 +13592,7 @@
           "Review opt-in audible warning design separately; visual alerts exist. Do not claim automotive audibility or human-factor validation.",
           "Distinct warning/fault signals, escalation, mute, nuisance and operator consent checks.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B23,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B23,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Supervisor needs to specify intended behavior.",
@@ -12008,7 +13607,7 @@
           "Independent watchdog separate from main-thread JS; include frozen content diagnostics with explicit uncertainty.",
           "Inject blocked model/UI, stale frames and device loss; independently measure fault latency.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B24,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B24,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Architecture and timing targets not agreed.",
@@ -12023,7 +13622,7 @@
           "Qualify exact host/OS/browser/firmware, RGB stream and clock; IR/depth only if actually available and required.",
           "Sustained acquisition, fault handling, performance, permissions, approved fallback.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B25,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B25,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Only one RGB commissioning session, no verified sensor clock.",
@@ -12081,7 +13680,7 @@
           "src/app.js; tests/browser_test.py; tests/recorded_video_test.py; tests/camera_preflight_test.py; tests/vision_adapter_test.py",
           "SCRUM-18 terminé pour le dossier de connexion RGB et le fallback documenté. Femto Bolt RGB 640×480 nominal 30fps observé; qualification physique complète TC-18 ouverte. PR #23 contrôle le nombre et l'état initial des pistes.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B2,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B2,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12104,7 +13703,7 @@
           "src/core.js Engine; tests/core.test.cjs; tests/speed.test.cjs",
           "Boundary and sample-rate tests pass; policy approval open.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B3,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B3,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12127,7 +13726,7 @@
           "src/core.js Engine.total/step; tests/core.test.cjs",
           "Rolling expiry and partial clipping pass; policy approval open.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B4,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B4,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12150,7 +13749,7 @@
           "src/core.js features/classify/Engine; tests/geometry_stress.test.cjs",
           "Synthetic closure/blink pass; actual model accuracy open.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B5,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B5,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12173,7 +13772,7 @@
           "src/core.js Engine/classify; src/app.js cameraFrameClock; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs; tests/vision_adapter_test.py; tests/geometry_stress.test.cjs",
           "PR #23 : ratios géométriques impossibles rejetés avant le contrôle de continuité, tests géométriques et navigateur verts. Fuzz 20 000 cas, 0 violation de domaine; pas de mesure d'exactitude réelle.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B6,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B6,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12196,7 +13795,7 @@
           "src/app.js watchdog/cameraFrameClock; tests/camera_preflight_test.py; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs; tests/vision_adapter_test.py",
           "PR #23 : vérification d'une piste vidéo live non mutée à l'acquisition; quatre formes de flux invalides rejetées. Surveillance du flux et récupération testées en simulation; contenu figé et physique ouverts.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B7,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B7,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12219,7 +13818,7 @@
           "src/core.js Engine.step; tests/core.test.cjs; tests/vision_adapter_test.py",
           "500 ms recovery and warning retention pass in session; policy approval open.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B8,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B8,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12242,7 +13841,7 @@
           "src/core.js CalibrationWindow; tests/calibration_window.test.cjs; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs; tests/vision_adapter_test.py; tests/geometry_stress.test.cjs",
           "PR #23 : perte prolongée pendant la calibration redémarre la fenêtre sans annuler la demande; référence terminée invalidée en cas de géométrie invalide prolongée. Rejeu 21 observations / 2000 ms; CI verte. Retest physique requis.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B9,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B9,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12265,7 +13864,7 @@
           "src/app.js start/export; tests/browser_test.py; tests/camera_preflight_test.py",
           "Offline network consent CI pass; third-party live code/traffic and consent governance open.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B10,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B10,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12288,7 +13887,7 @@
           "src/app.js show/export; src/template.html; tools/decision_log.test.cjs; tests/vision_adapter_test.py; tests/speed_browser_test.py; tests/demo_browser_test.py",
           "PR #21 : 15/15 scénarios navigateur, export et reset, CI complète verte. PR #20 provenance session; pas de nouvelle acceptation physique.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B11,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B11,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12311,7 +13910,7 @@
           "src/core.js PipelineMetrics; tests/pipeline_metrics.test.cjs; docs/PERFORMANCE_COMMISSIONING.md",
           "PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B12,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B12,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12334,7 +13933,7 @@
           "tools/labelled_review.cjs; tools/labelled_review.test.cjs; docs/LABELLED_EVALUATION.md",
           "Évaluateur annoté intégré (#18), CI verte avant fusion; aucun jeu réel.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B13,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B13,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12357,7 +13956,7 @@
           "src/core.js speedPolicy; tests/speed.test.cjs",
           "All four limits independently monotonic at 3501 samples and nine anchors.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B14,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B14,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12380,7 +13979,7 @@
           "src/core.js Engine.step; tests/speed.test.cjs",
           "Randomized independent oracle 100000 transitions; dynamic threshold pass.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B15,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B15,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12403,7 +14002,7 @@
           "src/core.js speedPolicy; tests/speed.test.cjs; tests/speed_browser_test.py; tests/demo_browser_test.py",
           "Fallback vitesse indisponible, affichage des quatre seuils validé par PR #21; politique provisoire.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B16,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B16,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12426,7 +14025,7 @@
           "src/app.js show; tests/speed_browser_test.py; tools/decision_log.test.cjs; tests/speed_browser_test.py; tests/demo_browser_test.py",
           "SCRUM-39 terminé (HMI du prototype); PR #21 : 28/28 valeurs des quatre seuils, CI navigateur verte. Vitesse mesurée explicitement non connectée; R17 ouvert.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B17,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B17,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Approbation non établie"
@@ -12449,7 +14048,7 @@
           "Non réalisé; source simulée uniquement dans l'application",
           "Not implemented: real input interface and independent reference required.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B18,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B18,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Approbation non établie"
@@ -12472,7 +14071,7 @@
           "src/core.js features (proxy seulement)",
           "No angular reference or approved target.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B19,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B19,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Proposition, non approuvée"
@@ -12495,7 +14094,7 @@
           "src/core.js classify (proxy seulement)",
           "No approved dataset or target.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B20,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B20,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Proposition, non approuvée"
@@ -12518,7 +14117,7 @@
           "src/core.js scenarios (contexte synthétique)",
           "No context interface or approved policy.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B21,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B21,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Proposition, non approuvée"
@@ -12541,7 +14140,7 @@
           "docs/CAMERA_BENCH_PROTOCOL.md (protocole)",
           "Representative authorized test setup required.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B22,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B22,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Proposition, non approuvée"
@@ -12564,7 +14163,7 @@
           "src/template.html (visuel uniquement)",
           "Supervisor needs to specify intended behavior.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B23,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B23,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Proposition, non approuvée"
@@ -12587,7 +14186,7 @@
           "src/app.js watchdog (thread principal)",
           "Architecture and timing targets not agreed.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B24,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B24,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Proposition, non approuvée"
@@ -12610,7 +14209,7 @@
           "src/app.js probeCamera; docs/SAFARI_CAMERA_CLOCK.md",
           "Only one RGB commissioning session, no verified sensor clock.",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B25,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B25,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "Proposition, non approuvée"
@@ -12646,7 +14245,7 @@
           "TC-01 — Synthetic input and export",
           "R01",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B2,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B2,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12659,7 +14258,7 @@
           "TC-02 — Speed-dependent warning boundaries",
           "R02",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B3,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B3,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12672,7 +14271,7 @@
           "TC-03 — Repeated glances and rolling expiry",
           "R03",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B4,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B4,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12685,7 +14284,7 @@
           "TC-04 — Blink versus prolonged eye closure",
           "R04",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B5,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B5,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12698,7 +14297,7 @@
           "TC-05 — Unknown observations and invalid timestamps",
           "R05",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B6,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B6,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12711,7 +14310,7 @@
           "TC-06 — Frame gap and stream stall handling",
           "R06",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B7,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B7,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12724,7 +14323,7 @@
           "TC-07 — Warning retention and verified recovery",
           "R07",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B8,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B8,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12737,7 +14336,7 @@
           "TC-08 — Calibration stability and timing",
           "R08",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B9,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B9,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12750,7 +14349,7 @@
           "TC-09 — Offline privacy and consent",
           "R09",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B10,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B10,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12763,7 +14362,7 @@
           "TC-10 — State, timer and event export checks",
           "R10",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B11,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B11,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12776,7 +14375,7 @@
           "TC-11 — Target-platform throughput and latency benchmark",
           "R11",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B12,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B12,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Mesure partielle : 18,99 FPS, p95 traitement 63 ms ; capture-résultat non mesurée",
@@ -12789,7 +14388,7 @@
           "TC-12 — Independent event-level accuracy evaluation",
           "R12",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B13,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B13,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "NON VALIDÉ",
@@ -12802,7 +14401,7 @@
           "TC-13 — Speed curve anchors and monotonicity",
           "R13",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B14,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B14,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12815,7 +14414,7 @@
           "TC-14 — Acceleration and deceleration within event",
           "R14",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B15,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B15,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12828,7 +14427,7 @@
           "TC-15 — Missing, invalid and stale speed",
           "R15",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B16,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B16,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12841,7 +14440,7 @@
           "TC-16 — Speed provenance, effective limits and export",
           "R16",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B17,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B17,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -12854,7 +14453,7 @@
           "TC-17 — Authorized measured-speed interface validation",
           "R17",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B18,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B18,Jira!$A$2:$A$135,0))",
             "v": "À faire"
           },
           "NON VALIDÉ",
@@ -12867,7 +14466,7 @@
           "TC-18 — Femto Bolt RGB acquisition on supported host",
           "R01",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B19,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B19,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "PASS fonctionnel partiel déclaré; validation complète ouverte",
@@ -12880,7 +14479,7 @@
           "TC-19 — Real blink and closure perception",
           "R04",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B20,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B20,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "PASS fonctionnel partiel déclaré; validation complète ouverte",
@@ -12893,7 +14492,7 @@
           "TC-20 — Physical stream fault injection",
           "R06",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B21,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B21,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "PASS fonctionnel partiel déclaré; validation complète ouverte",
@@ -12906,7 +14505,7 @@
           "TC-21 — Real forward-gaze calibration",
           "R08",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B22,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B22,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "PASS fonctionnel partiel déclaré; validation complète ouverte",
@@ -12919,7 +14518,7 @@
           "TC-22 — External runtime privacy and dependency review",
           "R09",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B23,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B23,Jira!$A$2:$A$135,0))",
             "v": "En cours"
           },
           "Revue statique engagée ; trafic réel et licences à revoir",
@@ -12932,7 +14531,7 @@
           "TC-23 — Local camera preflight and lifecycle (mocked)",
           "R01, R06",
           {
-            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B24,Jira!$A$2:$A$107,0))",
+            "f": "INDEX(Jira!$C$2:$C$135,MATCH(B24,Jira!$A$2:$A$135,0))",
             "v": "Terminé"
           },
           "PASS logiciel (selon Jira)",
@@ -13871,6 +15470,46 @@
           "Invalider le calibrage après 350 ms de perte continue de géométrie",
           "Référence requise après perte; conservation des alertes; ne reconnaît pas l'identité",
           "R05,R06,R08"
+        ],
+        [
+          "SIM-01",
+          "Planned scene renderer",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Road and cockpit",
+          "No runtime yet",
+          "R25"
+        ],
+        [
+          "SIM-02",
+          "Planned maneuver context",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Vehicle state and crossing clock",
+          "Simulated only",
+          "R26,R27"
+        ],
+        [
+          "SIM-03",
+          "Planned contextual gaze",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Directional checks and warning",
+          "R19/R20 review",
+          "R20,R27"
+        ],
+        [
+          "SIM-04",
+          "Planned dashboard/audio",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Visual and optional audio alerts",
+          "R22 review",
+          "R22,R28"
+        ],
+        [
+          "SIM-05",
+          "Planned integration/IVV",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Source separation, timing, export",
+          "Independent validation pending",
+          "R29"
         ]
       ]
     },
@@ -14192,6 +15831,38 @@
           "ms, catégories, couverture",
           "Indépendantes; partition complète",
           "Aucun dataset réel fourni"
+        ],
+        [
+          "IF-11",
+          "Controls → simulator (planned)",
+          "Steering/speed/indicator",
+          "normalized / km/h",
+          "Repeatable simulation/reset",
+          "No vehicle"
+        ],
+        [
+          "IF-12",
+          "Simulator → DMS (planned)",
+          "lane, intent, crossing, eventId, timestamp",
+          "lane / ms",
+          "Monotone, explicit stale context",
+          "Simulated"
+        ],
+        [
+          "IF-13",
+          "Perception/context → arbitration (planned)",
+          "gaze, quality, event",
+          "label / ms",
+          "Fresh correct side, preserve critical priority",
+          "No blind-spot qualification"
+        ],
+        [
+          "IF-14",
+          "Alert → dashboard/export (planned)",
+          "warning, direction, priority, source/time",
+          "label / ms",
+          "Accessible visual, opt-in sound",
+          "No certified audibility"
         ]
       ]
     },
@@ -14683,6 +16354,12 @@
           "End-to-end lifecycle traceability",
           "Requirement-to-artifact chain, reverse Jira/file registers, exact prior RC1 CI evidence",
           "Recorded / derived / draft links; no requirement approval inferred."
+        ],
+        [
+          "15/12/2026",
+          "Simulator extension backlog",
+          "EP-09–12, 12 delivery tasks, R25–R29 and TC-24–30 created in Jira",
+          "Planned only; original RC1 acceptance separate."
         ]
       ]
     },
@@ -14823,6 +16500,11 @@
           "Lifecycle traceability",
           "docs/LIFECYCLE_TRACEABILITY.md",
           "Generated master table and artifact inventory; stage CI checks consistency."
+        ],
+        [
+          "Simulator extension",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "Scope, dependencies, proposed policy and planned verification"
         ]
       ]
     },
@@ -15075,6 +16757,193 @@
           "Mesures réelles, vérité terrain, performance, preuve des exigences; pas de résultat inventé."
         ]
       ]
+    },
+    {
+      "name": "Simulator Requirements",
+      "headers": [
+        "ID",
+        "Jira",
+        "Needs",
+        "Draft requirement",
+        "Software allocation",
+        "Architecture",
+        "Interfaces",
+        "Epics",
+        "Development",
+        "Implementation plan",
+        "Tests",
+        "Acceptance gap",
+        "Jira status"
+      ],
+      "widths": [
+        12,
+        15,
+        20,
+        50,
+        45,
+        25,
+        20,
+        24,
+        32,
+        42,
+        24,
+        45,
+        14
+      ],
+      "rows": [
+        [
+          "R25",
+          "SCRUM-123",
+          "N08",
+          "Three-lane infinite road, original generic car/cockpit and bounded recycled scene resources.",
+          "SWREQ-25 (draft): deterministic three-lane scene and segment pool",
+          "ARCH:SIM-01",
+          "IF-11",
+          "SCRUM-107; SCRUM-110",
+          "SCRUM-111; SCRUM-112",
+          "Planned scene renderer/cockpit",
+          "TC-24",
+          "Review 30-minute endurance, visual continuity and resource targets.",
+          "À faire"
+        ],
+        [
+          "R26",
+          "SCRUM-124",
+          "N08 N09",
+          "Publish lane, direction, intent, lateral movement, crossing/cancellation, event ID and monotonic time; stale context invalid.",
+          "SWREQ-26 (draft): simulated vehicle, maneuver state and clock",
+          "ARCH:SIM-02",
+          "IF-11 IF-12",
+          "SCRUM-107; SCRUM-108; SCRUM-110",
+          "SCRUM-113; SCRUM-114",
+          "Planned vehicle simulation and maneuver adapter",
+          "TC-25",
+          "Correct event, direction and timing; no real speed input.",
+          "À faire"
+        ],
+        [
+          "R27",
+          "SCRUM-125",
+          "N09",
+          "Warn for simulated lane crossing without fresh calibrated correct-side gaze evidence; wrong-side, stale and UNKNOWN do not qualify; preserve closure/critical priority.",
+          "SWREQ-27 (draft): directional observation and maneuver warning",
+          "ARCH:SIM-02 ARCH:SIM-03",
+          "IF-12 IF-13",
+          "SCRUM-108; SCRUM-110",
+          "SCRUM-115; SCRUM-116",
+          "Planned contextual gaze and lane-check decision",
+          "TC-26; TC-27",
+          "R19/R20 review, approved timing and independent labels; no blind-spot clearance guarantee.",
+          "À faire"
+        ],
+        [
+          "R28",
+          "SCRUM-126",
+          "N10",
+          "Distinct directional visual and opt-in audible warnings, priority, mute, bounded volume, text/icon and no repeated tone flood.",
+          "SWREQ-28 (draft): dashboard and audio arbitration",
+          "ARCH:SIM-04",
+          "IF-13 IF-14",
+          "SCRUM-109; SCRUM-110",
+          "SCRUM-117; SCRUM-118; SCRUM-119",
+          "Planned HMI and sound controller",
+          "TC-28",
+          "R22 review, usability, nuisance and recovery.",
+          "À faire"
+        ],
+        [
+          "R29",
+          "SCRUM-127",
+          "N08 N09 N10",
+          "Separate simulated context from real/replay/synthetic perception, synchronize clocks and export versioned evidence without raw images/audio.",
+          "SWREQ-29 (draft): source-tagged context join, event export and verification",
+          "ARCH:SIM-05",
+          "IF-12 IF-13 IF-14",
+          "SCRUM-110",
+          "SCRUM-120; SCRUM-121; SCRUM-122",
+          "Planned integration and independent IVV harness",
+          "TC-29; TC-30",
+          "Independent stationary labels, physical correlation, RC1 regression.",
+          "À faire"
+        ]
+      ]
+    },
+    {
+      "name": "Simulator Tests",
+      "headers": [
+        "ID",
+        "Jira",
+        "Requirement IDs",
+        "Planned procedure / criteria",
+        "Jira status",
+        "Execution"
+      ],
+      "widths": [
+        12,
+        15,
+        24,
+        70,
+        14,
+        24
+      ],
+      "rows": [
+        [
+          "TC-24",
+          "SCRUM-128",
+          "R25",
+          "Draft verification case R25. Run 30 min simulated travel and resets; inspect three lanes and markings, segment recycling, object count/memory trend, visible cockpit and mirrors, frame cadence with DMS active. Expected bounded resources, no discontinuity, stable lane coordinates. Not executed; thresholds review pending.",
+          "À faire",
+          "Not executed"
+        ],
+        [
+          "TC-25",
+          "SCRUM-129",
+          "R26",
+          "Draft verification R26. Script left/right crossings, no movement with indicator, canceled maneuver, boundary attempts, pause/reset, stale/backward clock. Expected one event per actual crossing, correct direction/lane, no duplicate event, explicit invalid context. Not executed.",
+          "À faire",
+          "Not executed"
+        ],
+        [
+          "TC-26",
+          "SCRUM-130",
+          "R27",
+          "Draft verification R27. Independently define timed gaze-zone sequences, left/right, correct-side fresh check, missing, wrong-side, stale and unknown. Expected only fresh verified correct side qualifies; warning on missing check at prescribed decision point. Proposed window/dwell and latency to approve before qualification. Not executed.",
+          "À faire",
+          "Not executed"
+        ],
+        [
+          "TC-27",
+          "SCRUM-131",
+          "R20 R27",
+          "Draft verification R20/R27. Test bounded mirror check, sustained off-center, instrument glance, closure and tracking loss during lane change, canceled maneuver. Expected no suppression of critical/closure warning, context-based allowance limited to approved evidence and duration. No unlabelled physical accuracy claim. Not executed.",
+          "À faire",
+          "Not executed"
+        ],
+        [
+          "TC-28",
+          "SCRUM-132",
+          "R22 R28",
+          "Draft verification R22/R28. Trigger visual directional warning, closure, distraction and fault; verify readable text/icon, priority, sound opt-in, mute, volume bounds, no repeated audio flood, reset/recovery and accessibility. Human-factor/audibility review separate. Not executed.",
+          "À faire",
+          "Not executed"
+        ],
+        [
+          "TC-29",
+          "SCRUM-133",
+          "R29",
+          "Draft verification R29. Inject simulator context plus real/replay/synthetic observations independently, clock faults and reset; verify source tags, event IDs, timestamp mapping, retained alerts, no image/audio export and existing RC1 regressions. Not executed.",
+          "À faire",
+          "Not executed"
+        ],
+        [
+          "TC-30",
+          "SCRUM-134",
+          "R29",
+          "Draft verification R29, supports R27/R28. Approved Mac camera, independent timed labels, repeated scripted left/right valid/invalid checks, separate nominal and fault sessions. Measure warning recall/precision, false warnings/hour, UNKNOWN, FPS, callback p95 and separately sensor latency where available. Acceptance thresholds and participant scope require review. Not executed.",
+          "À faire",
+          "Not executed"
+        ]
+      ]
     }
   ],
   "lifecycle": {
@@ -15119,6 +16988,7 @@
       "docs/RELEASE_CANDIDATE.md",
       "docs/REQUIREMENTS.md",
       "docs/SAFARI_CAMERA_CLOCK.md",
+      "docs/SIMULATOR_EXTENSION_PLAN.md",
       "docs/TRACEABILITY.md",
       "docs/TRACKING_RELIABILITY_ITERATIONS.md",
       "docs/VERIFICATION_REVIEW_2026-12-14.md",
@@ -15857,6 +17727,16 @@
           "docs/LIFECYCLE_TRACEABILITY.md",
           "docs/stage/lifecycle.cjs"
         ]
+      },
+      {
+        "kind": "Simulator extension plan",
+        "phase": "SYS.1 / SYS.2 / SYS.3 / SWE.1 / SWE.2 / IVV",
+        "req": "R20 R22 R12",
+        "jira": "SCRUM-107 SCRUM-108 SCRUM-109 SCRUM-110 SCRUM-111 SCRUM-112 SCRUM-113 SCRUM-114 SCRUM-115 SCRUM-116 SCRUM-117 SCRUM-118 SCRUM-119 SCRUM-120 SCRUM-121 SCRUM-122 SCRUM-123 SCRUM-124 SCRUM-125 SCRUM-126 SCRUM-127 SCRUM-128 SCRUM-129 SCRUM-130 SCRUM-131 SCRUM-132 SCRUM-133 SCRUM-134",
+        "relation": "Shared planning only; not implementation or execution evidence",
+        "paths": [
+          "docs/SIMULATOR_EXTENSION_PLAN.md"
+        ]
       }
     ],
     "shared": [
@@ -16140,6 +18020,199 @@
         "47,48,101",
         "To do"
       ]
-    ]
+    ],
+    "simulator": {
+      "jiraCount": 134,
+      "plan": "docs/SIMULATOR_EXTENSION_PLAN.md",
+      "requirements": [
+        [
+          "R25",
+          "SCRUM-123",
+          "N08",
+          "Three-lane infinite road, original generic car/cockpit and bounded recycled scene resources.",
+          "SWREQ-25 (draft): deterministic three-lane scene and segment pool",
+          "ARCH:SIM-01",
+          "IF-11",
+          [
+            "SCRUM-107",
+            "SCRUM-110"
+          ],
+          [
+            "SCRUM-111",
+            "SCRUM-112"
+          ],
+          "Planned scene renderer/cockpit",
+          [
+            "TC-24"
+          ],
+          "Review 30-minute endurance, visual continuity and resource targets."
+        ],
+        [
+          "R26",
+          "SCRUM-124",
+          "N08 N09",
+          "Publish lane, direction, intent, lateral movement, crossing/cancellation, event ID and monotonic time; stale context invalid.",
+          "SWREQ-26 (draft): simulated vehicle, maneuver state and clock",
+          "ARCH:SIM-02",
+          "IF-11 IF-12",
+          [
+            "SCRUM-107",
+            "SCRUM-108",
+            "SCRUM-110"
+          ],
+          [
+            "SCRUM-113",
+            "SCRUM-114"
+          ],
+          "Planned vehicle simulation and maneuver adapter",
+          [
+            "TC-25"
+          ],
+          "Correct event, direction and timing; no real speed input."
+        ],
+        [
+          "R27",
+          "SCRUM-125",
+          "N09",
+          "Warn for simulated lane crossing without fresh calibrated correct-side gaze evidence; wrong-side, stale and UNKNOWN do not qualify; preserve closure/critical priority.",
+          "SWREQ-27 (draft): directional observation and maneuver warning",
+          "ARCH:SIM-02 ARCH:SIM-03",
+          "IF-12 IF-13",
+          [
+            "SCRUM-108",
+            "SCRUM-110"
+          ],
+          [
+            "SCRUM-115",
+            "SCRUM-116"
+          ],
+          "Planned contextual gaze and lane-check decision",
+          [
+            "TC-26",
+            "TC-27"
+          ],
+          "R19/R20 review, approved timing and independent labels; no blind-spot clearance guarantee."
+        ],
+        [
+          "R28",
+          "SCRUM-126",
+          "N10",
+          "Distinct directional visual and opt-in audible warnings, priority, mute, bounded volume, text/icon and no repeated tone flood.",
+          "SWREQ-28 (draft): dashboard and audio arbitration",
+          "ARCH:SIM-04",
+          "IF-13 IF-14",
+          [
+            "SCRUM-109",
+            "SCRUM-110"
+          ],
+          [
+            "SCRUM-117",
+            "SCRUM-118",
+            "SCRUM-119"
+          ],
+          "Planned HMI and sound controller",
+          [
+            "TC-28"
+          ],
+          "R22 review, usability, nuisance and recovery."
+        ],
+        [
+          "R29",
+          "SCRUM-127",
+          "N08 N09 N10",
+          "Separate simulated context from real/replay/synthetic perception, synchronize clocks and export versioned evidence without raw images/audio.",
+          "SWREQ-29 (draft): source-tagged context join, event export and verification",
+          "ARCH:SIM-05",
+          "IF-12 IF-13 IF-14",
+          [
+            "SCRUM-110"
+          ],
+          [
+            "SCRUM-120",
+            "SCRUM-121",
+            "SCRUM-122"
+          ],
+          "Planned integration and independent IVV harness",
+          [
+            "TC-29",
+            "TC-30"
+          ],
+          "Independent stationary labels, physical correlation, RC1 regression."
+        ]
+      ],
+      "tests": [
+        [
+          "TC-24",
+          "SCRUM-128",
+          "R25",
+          "Draft verification case R25. Run 30 min simulated travel and resets; inspect three lanes and markings, segment recycling, object count/memory trend, visible cockpit and mirrors, frame cadence with DMS active. Expected bounded resources, no discontinuity, stable lane coordinates. Not executed; thresholds review pending."
+        ],
+        [
+          "TC-25",
+          "SCRUM-129",
+          "R26",
+          "Draft verification R26. Script left/right crossings, no movement with indicator, canceled maneuver, boundary attempts, pause/reset, stale/backward clock. Expected one event per actual crossing, correct direction/lane, no duplicate event, explicit invalid context. Not executed."
+        ],
+        [
+          "TC-26",
+          "SCRUM-130",
+          "R27",
+          "Draft verification R27. Independently define timed gaze-zone sequences, left/right, correct-side fresh check, missing, wrong-side, stale and unknown. Expected only fresh verified correct side qualifies; warning on missing check at prescribed decision point. Proposed window/dwell and latency to approve before qualification. Not executed."
+        ],
+        [
+          "TC-27",
+          "SCRUM-131",
+          "R20 R27",
+          "Draft verification R20/R27. Test bounded mirror check, sustained off-center, instrument glance, closure and tracking loss during lane change, canceled maneuver. Expected no suppression of critical/closure warning, context-based allowance limited to approved evidence and duration. No unlabelled physical accuracy claim. Not executed."
+        ],
+        [
+          "TC-28",
+          "SCRUM-132",
+          "R22 R28",
+          "Draft verification R22/R28. Trigger visual directional warning, closure, distraction and fault; verify readable text/icon, priority, sound opt-in, mute, volume bounds, no repeated audio flood, reset/recovery and accessibility. Human-factor/audibility review separate. Not executed."
+        ],
+        [
+          "TC-29",
+          "SCRUM-133",
+          "R29",
+          "Draft verification R29. Inject simulator context plus real/replay/synthetic observations independently, clock faults and reset; verify source tags, event IDs, timestamp mapping, retained alerts, no image/audio export and existing RC1 regressions. Not executed."
+        ],
+        [
+          "TC-30",
+          "SCRUM-134",
+          "R29",
+          "Draft verification R29, supports R27/R28. Approved Mac camera, independent timed labels, repeated scripted left/right valid/invalid checks, separate nominal and fault sessions. Measure warning recall/precision, false warnings/hour, UNKNOWN, FPS, callback p95 and separately sensor latency where available. Acceptance thresholds and participant scope require review. Not executed."
+        ]
+      ],
+      "needs": [
+        [
+          "N08",
+          "Interactive stationary simulation",
+          "Generic car/cockpit and endless three-lane road.",
+          "SCRUM-107 SCRUM-111 SCRUM-112 SCRUM-113",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "R25 R26 R29",
+          "Draft"
+        ],
+        [
+          "N09",
+          "Context-aware lane warning",
+          "Verified direction-specific check before simulated crossing.",
+          "SCRUM-108 SCRUM-114 SCRUM-115 SCRUM-116",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "R20 R26 R27 R29",
+          "Draft"
+        ],
+        [
+          "N10",
+          "Visual and audible warnings",
+          "Directional visual and optional audio alerts.",
+          "SCRUM-109 SCRUM-117 SCRUM-118 SCRUM-119",
+          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "R22 R28 R29",
+          "Draft"
+        ]
+      ]
+    }
   }
 }

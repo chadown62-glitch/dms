@@ -9,12 +9,13 @@ function normalizeSnapshot(m){
  const sheet=n=>{const s=bySheet.get(n);if(!s||!Array.isArray(s.rows)||!s.rows.every(r=>r.length===s.headers.length))throw Error('Invalid sheet '+n);return s;};
  const j=sheet('Jira').rows,req=sheet('Exigences').rows,tc=sheet('Tests').rows,tr=sheet('Tracabilite').rows,matrix=sheet('Matrice TC'),pilot=sheet('Pilotage').rows;
  const allowed=new Set(['Terminé','En cours','À faire']),status=new Map(j.map(r=>[r[0],r[2]]));
- if(j.length!==106||status.size!==j.length||j.some(r=>!/^SCRUM-\d+$/.test(r[0])||!allowed.has(r[2])))throw Error('Invalid Jira snapshot');
+ if(j.length!==(m.lifecycle?.simulator?.jiraCount??106)||status.size!==j.length||j.some(r=>!/^SCRUM-\d+$/.test(r[0])||!allowed.has(r[2])))throw Error('Invalid Jira snapshot');
  if(req.length!==24||tc.length!==23||tr.length!==24||matrix.rows.length!==25||matrix.headers.length!==24)throw Error('Requirement/test catalogue dimensions changed; review schema');
  const requireStatus=k=>{if(!status.has(k))throw Error('Missing Jira reference '+k);return status.get(k);};
- const statusCell=(row,key)=>({f:'INDEX(Jira!$C$2:$C$107,MATCH(B'+row+',Jira!$A$2:$A$107,0))',v:requireStatus(key)});
+ const end=j.length+1;const statusCell=(row,key)=>({f:'INDEX(Jira!$C$2:$C$'+end+',MATCH(B'+row+',Jira!$A$2:$A$'+end+',0))',v:requireStatus(key)});
  const count=s=>j.filter(r=>r[2]===s).length;
  const indicator=(name,v)=>{const r=pilot.find(x=>x[0]===name);if(!r||!r[1]||typeof r[1].f!=='string')throw Error('Missing indicator '+name);r[1].v=v;};
+ for(const p of pilot)if(p[1]&&typeof p[1].f==='string')p[1].f=p[1].f.replace(/Jira!([AC])2:\1\d+/g,(_,c)=>'Jira!'+c+'2:'+c+end);
  indicator('Tickets total',j.length);indicator('Terminés',count('Terminé'));indicator('En cours',count('En cours'));indicator('À faire',count('À faire'));indicator('Avancement Jira',count('Terminé')/j.length);
  indicator('Tests clôturés',tc.filter(r=>requireStatus(r[1])==='Terminé').length);
  for(let i=0;i<tc.length;i++){
