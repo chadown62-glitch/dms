@@ -8,6 +8,7 @@ on:
       - 'tools/generate_multiface_control.py'
       - 'tools/check_multiface_control*.cjs'
       - 'tools/compare_backends.py'
+      - 'tools/compare_input_profiles*.py'
       - 'tools/real_video_bench.py'
       - 'tools/real_video_bench_test.py'
       - 'tools/generate_portrait_control.py'
@@ -79,3 +80,18 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: python tools/generate_portrait_control.py --output /tmp/backend-portrait.webm
       - run: python tools/compare_backends.py --video /tmp/backend-portrait.webm --authorized-input --allow-external-runtime --output /tmp/backend-comparison.json
+  input-resolution-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools -p compare_input_profiles_test.py
+      - run: pip install playwright==1.51.0 scikit-image==0.26.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python tools/generate_portrait_control.py --output /tmp/resolution-portrait.webm
+      - name: Matched CPU resolution comparison (three runs per profile)
+        run: python tools/compare_input_profiles.py --video /tmp/resolution-portrait.webm --authorized-input --allow-external-runtime --output /tmp/input-profile-comparison.json
