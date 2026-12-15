@@ -21,3 +21,6 @@ Use Jira work-item keys in branches and PRs. Record affected requirements, verif
 
 ### Camera preflight (SCRUM-18 / SCRUM-19)
 In an approved secure context, use **List cameras**, choose a device, then **Probe camera**. This explicitly requests video access without an external model, checks three distinct decoded frames and releases the stream. Device labels can be withheld before permission; selecting a device requests that exact browser-visible ID, without silently falling back. This is a local connectivity check, not Femto Bolt qualification, latency measurement or vision validation. Device identifiers are not exported. A human must still record the actual hardware/OS/browser configuration and execute TC-18 on the bench.
+
+### External runtime and consent
+See [privacy/dependency review](docs/PRIVACY_DEPENDENCY_REVIEW.md). Vendor documents local input processing and possible API metrics; live traffic and exact artifact licenses remain unverified. Withdraw consent by unchecking the checkbox to stop vision; in-flight downloads may finish.

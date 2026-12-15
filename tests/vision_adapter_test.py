@@ -11,7 +11,7 @@ export const FaceLandmarker={createFromOptions:async()=>({close(){window.closedM
 init='''window.inferenceTimes=[];window.closedModels=0;window.faceCount=1;window.away=false;window.badGeometry=false;window.trackMode='live';window.failInference=false;window.stoppedTracks=0;window.permissionMode='allow';window.pendingPermission=null;window.frameCb=null;let id=0;
 Object.defineProperty(window,'isSecureContext',{value:true});
 Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>{const tr=new EventTarget();tr.stop=()=>window.stoppedTracks++;window.track=tr;tr.readyState=window.trackMode==='ended'?'ended':'live';tr.muted=window.trackMode==='muted';let tracks=window.trackMode==='empty'?[]:window.trackMode==='multiple'?[tr,Object.assign(new EventTarget(),{stop:()=>window.stoppedTracks++,readyState:'live',muted:false})]:[tr];let stream={getTracks:()=>tracks,getVideoTracks:()=>tracks};if(window.permissionMode==='deny')return Promise.reject(Error('permission denied'));if(window.permissionMode==='pending')return new Promise(r=>window.pendingPermission=()=>r(stream));return Promise.resolve(stream);}}});
-const v=HTMLVideoElement.prototype;Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});window.frameWidth=640;window.frameHeight=480;Object.defineProperty(v,'videoWidth',{get(){return window.frameWidth}});Object.defineProperty(v,'videoHeight',{get(){return window.frameHeight}});v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=cb=>{window.frameCb=cb;return ++id};v.cancelVideoFrameCallback=()=>{window.frameCb=null};window.testClock=0;Object.defineProperty(v,'currentTime',{get(){return window.testClock;},set(x){window.testClock=x;}});window.frame=(t,p,c,pt)=>{let cb=window.frameCb;if(!cb)throw Error('no callback');window.frameCb=null;if(c!==undefined)testClock=c/1000;cb(performance.now(),{mediaTime:t/1000,presentedFrames:p,presentationTime:pt});};'''
+const v=HTMLVideoElement.prototype;Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});window.frameWidth=640;window.frameHeight=480;Object.defineProperty(v,'videoWidth',{get(){return window.frameWidth}});Object.defineProperty(v,'videoHeight',{get(){return window.frameHeight}});v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=cb=>{window.frameCb=cb;return ++id};v.cancelVideoFrameCallback=()=>{window.frameCb=null};window.testClock=0;window.testWall=1;Object.defineProperty(performance,'now',{value:()=>window.testWall});Object.defineProperty(v,'currentTime',{get(){return window.testClock;},set(x){window.testClock=x;}});window.frame=(t,p,c,pt)=>{window.testWall+=10;let cb=window.frameCb;if(!cb)throw Error('no callback');window.frameCb=null;if(c!==undefined)testClock=c/1000;cb(performance.now(),{mediaTime:t/1000,presentedFrames:p,presentationTime:pt});};'''
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').is_file() else None),args=['--no-sandbox'])
     page=browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -31,7 +31,7 @@ with sync_playwright() as p:
     page.evaluate('window.faceCount=2');frames(5400,5400);expect(state).to_have_text('UNKNOWN');expect(warn).to_contain_text('DISTRACTED');print('PASS: multiple faces do not clear active warning')
     page.evaluate('window.faceCount=1;window.away=false');frames(5500,5900);expect(state).to_have_text('DISTRACTED');frames(6000,6000);expect(state).to_have_text('FORWARD');print('PASS: verified recovery after tracking loss')
     n=page.evaluate('inferenceTimes.length');frames(6000,6000);assert page.evaluate('inferenceTimes.length')==n;print('PASS: duplicate timestamp does not invoke model')
-    expect(state).to_have_text('FAULT',timeout=2000);expect(msg).to_contain_text('stalled');frames(6100,6100);expect(state).to_have_text('UNKNOWN');print('PASS: stall invalidates calibration; fresh frame does not falsely restore forward')
+    page.evaluate('window.testWall+=600');expect(state).to_have_text('FAULT',timeout=2000);expect(msg).to_contain_text('stalled');frames(6100,6100);expect(state).to_have_text('UNKNOWN');print('PASS: stall invalidates calibration; fresh frame does not falsely restore forward')
     frames(6000,6000);expect(state).to_have_text('FAULT');expect(msg).to_contain_text('backwards');assert page.evaluate('stoppedTracks')==1;assert page.evaluate('closedModels')==1;print('PASS: backwards timestamp stops stream and closes model')
     start();page.evaluate('window.track.dispatchEvent(new Event("ended"))');expect(msg).to_contain_text('disconnected');assert page.evaluate('stoppedTracks')==2;print('PASS: camera disconnect cleans up')
     start();page.evaluate('window.failInference=true;frame(0)');expect(msg).to_contain_text('injected inference failure');assert page.evaluate('stoppedTracks')==3;page.evaluate('window.failInference=false');print('PASS: inference exception closes device')
@@ -47,7 +47,7 @@ with sync_playwright() as p:
     page.locator('#calibrate').click()
     page.evaluate('for(let i=2;i<=22;i++)frame(0,i+4,i*100)')
     expect(state).to_have_text('FORWARD')
-    expect(state).to_have_text('FAULT',timeout=2000)
+    page.evaluate('window.testWall+=600');expect(state).to_have_text('FAULT',timeout=2000)
     print('PASS: constant native timestamp fallback calibrates; repeated clock/counter skipped; stall watchdog retained')
     page.locator('#stop').click()
     start()
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     expect(state).to_have_text('FORWARD')
     page.evaluate('frame(0,65,2000,3176)')
     expect(state).to_have_text('FORWARD')
-    expect(state).to_have_text('FAULT',timeout=2000)
+    page.evaluate('window.testWall+=600');expect(state).to_have_text('FAULT',timeout=2000)
     page.locator('#stop').click()
     print('PASS: compositor clock supports calibration despite constant mediaTime and coarse currentTime')
     start();frames(0,100);page.locator('#calibrate').click();page.evaluate('window.faceCount=0');frames(200,200)
@@ -147,5 +147,27 @@ with sync_playwright() as p:
         assert page.evaluate('stoppedTracks')==before+released
         assert page.evaluate('closedModels')==models+1 and page.evaluate('frameCb===null')
     print('PASS: four invalid live stream shapes are rejected and released')
+    # Synthetic wall time is controlled independently of video time. Real watchdog
+    # scheduling remains active; runner load cannot turn a valid mock into a stall.
+    page.evaluate('window.trackMode="live";window.permissionMode="allow";window.faceCount=1;window.away=false')
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,2200)
+    expect(state).to_have_text('FORWARD')
+    page.evaluate('window.testWall+=501;frame(2300)')
+    expect(state).to_have_text('UNKNOWN');expect(msg).to_contain_text('interrupted')
+    page.locator('#stop').click()
+    print('PASS: wall-clock discontinuity with valid media time invalidates calibration')
+    # Withdrawal during acquisition and active vision must release resources, even
+    # when the permission response arrives after the user revoked consent.
+    page.evaluate('window.permissionMode="pending"');before=page.evaluate('stoppedTracks')
+    page.locator('#live').click();expect(msg).to_contain_text('Waiting for camera')
+    page.locator('#consent').uncheck();expect(msg).to_contain_text('consent withdrawn')
+    page.evaluate('pendingPermission()');page.wait_for_function('n=>stoppedTracks===n',arg=before+1)
+    assert page.evaluate('frameCb===null');expect(state).to_have_text('FAULT')
+    page.locator('#consent').check();page.evaluate('window.permissionMode="allow"');start()
+    before=page.evaluate('stoppedTracks');models=page.evaluate('closedModels')
+    page.locator('#consent').uncheck();expect(msg).to_contain_text('consent withdrawn')
+    expect(state).to_have_text('FAULT')
+    assert page.evaluate('stoppedTracks')==before+1 and page.evaluate('closedModels')==models+1 and page.evaluate('frameCb===null')
+    print('PASS: withdrawal cancels pending acquisition and stops active vision')
     assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
     browser.close()
