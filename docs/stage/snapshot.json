@@ -199,6 +199,11 @@
           "Stress LAB, MediaPipe réel",
           "25/25 s FORWARD",
           "Run 49549294850, 0% UNKNOWN/0% non observé sur photo transformée, pas de validation physique."
+        ],
+        [
+          "Comparatif LAB CPU / AUTO",
+          "CPU 3/3, GPU/AUTO 2/3",
+          "Run 49550723887 : médianes essais réussis CPU 20,49 FPS / 34,7 ms; GPU 4,18 FPS / 200,1 ms. Comparaison incomplète; aucun résultat Mac déduit."
         ]
       ]
     },
@@ -3987,6 +3992,13 @@
           "Ouverte; stress précédent vert; nouveaux essais en CI",
           "d23d54821dbc005f9821da09fcccb9734a4a7642",
           "https://github.com/chadown62-glitch/dms/pull/29"
+        ],
+        [
+          "PR #29 it. 9–11",
+          "Backend, couverture, reproductibilité multivisage",
+          "Ouverte; 105 tests V8; comparatif incomplet",
+          "f5cc5ad8e0bb9df164589e987ab93871392f0f3c",
+          "https://github.com/chadown62-glitch/dms/pull/29"
         ]
       ]
     },
@@ -4142,6 +4154,12 @@
           "PR #29 itérations 6–8",
           "Correction métriques UNKNOWN; compression historique; 96 tests cœur V8, 100000 transitions différentielles identiques",
           "Tests multivisage et CPU/AUTO (3 répétitions chacun) ajoutés; CI et mesures réelles ouvertes."
+        ],
+        [
+          "15/12/2026",
+          "PR #29 itérations 9–11",
+          "CPU par défaut; mesures images sautées et coût hors inférence; 105/105 tests cœur+pipeline V8",
+          "Multivisage 1 PASS, 1 échec échantillonnage; échecs de calibration conservés, stimulus retour prolongé sans relâcher les règles. CI et validation physique ouvertes."
         ]
       ]
     },
@@ -4424,6 +4442,22 @@
           "Fusion intervalles contigus de facteur vitesse identique",
           "100000 transitions différentielles identiques; 2 tests ajoutés",
           "Gain global non mesuré"
+        ],
+        [
+          "P2",
+          "GPU initialisé mais traitement trop lent",
+          "AUTO peut dégrader fortement la cadence",
+          "CPU par défaut, GPU/AUTO explicites; diagnostic images sautées et coût hors inférence",
+          "2 matrices LAB incomplètes, CPU 3/3 et GPU/AUTO 2/3 chacune",
+          "Mac non mesuré"
+        ],
+        [
+          "L6",
+          "Rapport comparatif perd les mesures d'un contrôle raté",
+          "Diagnostic incomplet",
+          "Conserver mesures et motif fonctionnel, verdict échec maintenu",
+          "Régression Python ajoutée; CI native ouverte",
+          "Candidat"
         ]
       ]
     },
