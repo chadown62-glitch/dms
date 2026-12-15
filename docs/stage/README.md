@@ -1,6 +1,6 @@
 # DMS — Dossier de suivi du stage
 
-**Version documentaire : 15 décembre 2026** · **Référence du code :** `433ca9ebab7c46b6ef7c0606c42f9b971aa122d4` · **Jira :** 47/106 terminés, 8 en cours, 51 à faire.
+**Version documentaire : 15 décembre 2026** · **Référence du code :** `790d4a52975ad3c96f7bf10067520befff37416d` · **Jira :** 47/106 terminés, 16 en cours, 43 à faire.
 
 ## Livrables
 
@@ -50,3 +50,6 @@ Le classeur ajoute deux contre-exemples synthétiques : iris individuel hors dom
 
 ## PR #24 et revue privacy en cours
 PR #24 fusionnée sur 433ca9ebab7c46b6ef7c0606c42f9b971aa122d4. CI PR 5/5 verte, relance push verte. SCRUM-46/47 sont en cours : inventaire et revue statique, retrait du consentement, stabilisation proposée du test navigateur. Voir [revue privacy](../PRIVACY_DEPENDENCY_REVIEW.md). TC-22 réel et approbations restent ouverts.
+
+## Essai physique Mac — 15 décembre
+12/12 scénarios déclarés PASS par l'opérateur. Voir [compte rendu](../MAC_PHYSICAL_SMOKE_2026-12-15.md). 8 tickets en cours de validation supplémentaires; pas de clôture sans preuve complète. PR #25 fusionnée après CI verte; SHA effectivement testé sur Mac non confirmé.
