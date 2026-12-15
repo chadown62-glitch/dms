@@ -1,0 +1,30 @@
+# DMS — Dossier de suivi du stage
+
+**Version documentaire : 15 décembre 2026** · **Référence du code :** `66a1a775416fc2861b4a9544aa5ce7d8d5a209cc` · **Jira :** 43/106 terminés, 8 en cours, 55 à faire.
+
+## Livrables
+
+| Fichier | Contenu |
+|---|---|
+| [DMS_Suivi_Stage.xlsx](DMS_Suivi_Stage.xlsx) | Classeur de pilotage, 106 tickets (4 génériques signalés hors DMS), 24 exigences, 23 tests, matrice de traçabilité, matrice TC, composants, UML, applications, interfaces, risques, GitHub, journal et sources |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture globale et déploiement, diagrammes Mermaid visibles dans GitHub |
+| [UML.md](UML.md) | Classes, objets, séquence et états |
+| [TRACEABILITE.md](TRACEABILITE.md) | Matrice lisible directement dans GitHub |
+| [snapshot.json](snapshot.json) | Données versionnées et paramètres du classeur |
+| [regenerate.cjs](regenerate.cjs) | Génération déterministe du XLSX depuis l'instantané, sans réseau ni dépendance npm |
+
+## Organisation du dépôt
+
+- `src/`, `DMS.html`, `Launch_DMS.command`, `build.py` : application et lancement. Ne pas déplacer ces fichiers sans revue du build.
+- `tests/`, `tools/`, `.github/workflows/` : vérification et outils techniques.
+- `docs/` : spécifications et protocoles techniques.
+- `docs/stage/` : dossier de stage séparé du runtime; documentation et suivi uniquement.
+
+## Maintenir le suivi
+
+1. Relever les statuts actuels Jira et la référence exacte GitHub, les tests et les CI.
+2. Mettre à jour `snapshot.json` (les feuilles et leurs cellules; maintenir les plages de formules si le nombre de tickets/tests change). Actualiser les preuves, dates, matrices et diagrammes concernés. Ne pas changer les statuts sans preuve.
+3. Depuis la racine du dépôt, exécuter `node docs/stage/regenerate.cjs` (Node 22 ou compatible). Le XLSX est régénéré dans ce dossier. Contrôler le fichier et committer les modifications documentaires ensemble.
+4. Jira reste la source de vérité; Excel est un instantané versionné, pas une connexion Jira automatique. Les statuts ne constituent pas une approbation formelle. Les rôles IVV sont des propositions.
+
+Le dépôt est public : ne jamais committer de photos, vidéos, identifiants, logs privés ni documents confidentiels du stage. Les preuves sont limitées aux résumés techniques déjà autorisés. Démonstration stationnaire seulement. Pas de qualification automobile.

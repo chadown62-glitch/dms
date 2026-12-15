@@ -1,0 +1,3594 @@
+{
+  "schema": "dms-stage-tracker-1",
+  "asOf": "2026-12-15",
+  "sourceCommit": "66a1a775416fc2861b4a9544aa5ce7d8d5a209cc",
+  "sheets": [
+    {
+      "name": "Pilotage",
+      "headers": [
+        "Indicateur",
+        "Valeur",
+        "Interprétation / source"
+      ],
+      "widths": [
+        34,
+        47,
+        85
+      ],
+      "rows": [
+        [
+          "Date de l'instantané",
+          "2026-12-15",
+          "État Jira et GitHub relevé pour le stage."
+        ],
+        [
+          "Référence logicielle",
+          "66a1a775416fc2861b4a9544aa5ce7d8d5a209cc",
+          "Commit avant publication documentaire; PR #17/#18/#19 intégrées."
+        ],
+        [
+          "Tickets total",
+          {
+            "f": "COUNTA(Jira!A2:A107)",
+            "v": 106
+          },
+          "Inclut les quatre tickets génériques antérieurs au DMS."
+        ],
+        [
+          "Terminés",
+          {
+            "f": "COUNTIF(Jira!C2:C107,\"Terminé\")",
+            "v": 43
+          },
+          "Statut Jira, pas certification."
+        ],
+        [
+          "En cours",
+          {
+            "f": "COUNTIF(Jira!C2:C107,\"En cours\")",
+            "v": 8
+          },
+          "Statut Jira."
+        ],
+        [
+          "À faire",
+          {
+            "f": "COUNTIF(Jira!C2:C107,\"À faire\")",
+            "v": 55
+          },
+          "Statut Jira."
+        ],
+        [
+          "Avancement Jira",
+          {
+            "f": "IFERROR(B5/B4,0)",
+            "v": 0.4056603773584906,
+            "pct": true
+          },
+          "Proportion des tickets clôturés."
+        ],
+        [
+          "Exigences baseline",
+          17,
+          "Provisoires R01–R17."
+        ],
+        [
+          "Propositions",
+          7,
+          "R18–R24; pas approuvées."
+        ],
+        [
+          "Tests inventoriés",
+          23,
+          "TC-01 à TC-23."
+        ],
+        [
+          "Tests clôturés",
+          {
+            "f": "COUNTIF(Tests!E2:E24,\"Terminé\")",
+            "v": 15
+          },
+          "Tests logiciels; les tests physiques restent ouverts."
+        ],
+        [
+          "Démo synthétique",
+          "15/15",
+          "Rejeu du moteur le 14/12, voir INTERNSHIP_DEMO.md."
+        ],
+        [
+          "Essai physique",
+          "Calibration réussie",
+          "Femto Bolt RGB / Safari, 51 observations, 2021 ms, 14 décembre. Pas de mesure indépendante de précision."
+        ],
+        [
+          "Priorité stage",
+          "Démonstration stationnaire",
+          "Benchmark, tests annotés, dossier et présentation."
+        ],
+        [
+          "Mise à jour",
+          "Manuelle",
+          "Mettre à jour snapshot.json puis exécuter node docs/stage/regenerate.cjs; Jira reste la référence."
+        ]
+      ]
+    },
+    {
+      "name": "Jira",
+      "headers": [
+        "Ticket",
+        "Résumé",
+        "Statut",
+        "Périmètre",
+        "Parent",
+        "Priorité",
+        "Type / remarque"
+      ],
+      "widths": [
+        16,
+        62,
+        18,
+        18,
+        16,
+        13,
+        28
+      ],
+      "rows": [
+        [
+          "SCRUM-1",
+          "Ticket générique (hors DMS)",
+          "À faire",
+          "Hors DMS",
+          "",
+          "",
+          "Non identifié comme DMS"
+        ],
+        [
+          "SCRUM-2",
+          "Ticket générique (hors DMS)",
+          "En cours",
+          "Hors DMS",
+          "",
+          "",
+          "Non identifié comme DMS"
+        ],
+        [
+          "SCRUM-3",
+          "Ticket générique (hors DMS)",
+          "En cours",
+          "Hors DMS",
+          "",
+          "",
+          "Non identifié comme DMS"
+        ],
+        [
+          "SCRUM-4",
+          "Ticket générique (hors DMS)",
+          "À faire",
+          "Hors DMS",
+          "",
+          "",
+          "Non identifié comme DMS"
+        ],
+        [
+          "SCRUM-5",
+          "EP-01 — DMS System requirements and architecture",
+          "En cours",
+          "DMS",
+          "",
+          "p0",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-6",
+          "EP-02 — DMS Camera and hardware integration",
+          "À faire",
+          "DMS",
+          "",
+          "p0",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-7",
+          "EP-03 — DMS Driver perception",
+          "À faire",
+          "DMS",
+          "",
+          "p0",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-8",
+          "EP-04 — DMS Distraction decision engine",
+          "En cours",
+          "DMS",
+          "",
+          "p0",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-9",
+          "EP-05 — DMS Speed-adaptive monitoring",
+          "En cours",
+          "DMS",
+          "",
+          "p1",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-10",
+          "EP-06 — DMS Human-machine interface",
+          "À faire",
+          "DMS",
+          "",
+          "p1",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-11",
+          "EP-07 — DMS Verification and validation",
+          "En cours",
+          "DMS",
+          "",
+          "p0",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-12",
+          "EP-08 — DMS Privacy, deployment and documentation",
+          "À faire",
+          "DMS",
+          "",
+          "p1",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-13",
+          "US-01.1 — Define DMS system scope",
+          "Terminé",
+          "DMS",
+          "SCRUM-5",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-14",
+          "US-01.2 — Review and approve requirements baseline",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-15",
+          "US-01.3 — Define system architecture",
+          "Terminé",
+          "DMS",
+          "SCRUM-5",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-16",
+          "US-01.4 — Approve fault and degraded-mode policies",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-17",
+          "US-01.5 — Establish requirements traceability",
+          "En cours",
+          "DMS",
+          "SCRUM-5",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-18",
+          "US-02.1 — Camera connectivity",
+          "En cours",
+          "DMS",
+          "SCRUM-6",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-19",
+          "US-02.2 — Video acquisition",
+          "Terminé",
+          "DMS",
+          "SCRUM-6",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-20",
+          "US-02.3 — Frame synchronization",
+          "Terminé",
+          "DMS",
+          "SCRUM-6",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-21",
+          "US-02.4 — Camera diagnostics",
+          "À faire",
+          "DMS",
+          "SCRUM-6",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-22",
+          "US-03.1 — Facial tracking",
+          "À faire",
+          "DMS",
+          "SCRUM-7",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-23",
+          "US-03.2 — Head orientation",
+          "À faire",
+          "DMS",
+          "SCRUM-7",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-24",
+          "US-03.3 — Eye gaze estimation",
+          "À faire",
+          "DMS",
+          "SCRUM-7",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-25",
+          "US-03.4 — Eye closure",
+          "Terminé",
+          "DMS",
+          "SCRUM-7",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-26",
+          "US-03.5 — Calibration",
+          "Terminé",
+          "DMS",
+          "SCRUM-7",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-27",
+          "US-03.6 — Environmental robustness",
+          "À faire",
+          "DMS",
+          "SCRUM-7",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-28",
+          "US-04.1 — Continuous distraction",
+          "Terminé",
+          "DMS",
+          "SCRUM-8",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-29",
+          "US-04.2 — Cumulative distraction",
+          "Terminé",
+          "DMS",
+          "SCRUM-8",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-30",
+          "US-04.3 — Unknown state",
+          "Terminé",
+          "DMS",
+          "SCRUM-8",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-31",
+          "US-04.4 — Warning recovery",
+          "Terminé",
+          "DMS",
+          "SCRUM-8",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-32",
+          "US-04.5 — Decision consistency",
+          "Terminé",
+          "DMS",
+          "SCRUM-8",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-33",
+          "US-05.1 — Adaptive thresholds",
+          "Terminé",
+          "DMS",
+          "SCRUM-9",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-34",
+          "US-05.2 — Dynamic speed changes",
+          "Terminé",
+          "DMS",
+          "SCRUM-9",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-35",
+          "US-05.3 — Invalid speed handling",
+          "Terminé",
+          "DMS",
+          "SCRUM-9",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-36",
+          "US-05.4 — Real speed acquisition",
+          "À faire",
+          "DMS",
+          "SCRUM-9",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-37",
+          "US-06.1 — Driver status display",
+          "Terminé",
+          "DMS",
+          "SCRUM-10",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-38",
+          "US-06.2 — Engineering diagnostics",
+          "Terminé",
+          "DMS",
+          "SCRUM-10",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-39",
+          "US-06.3 — Speed visualization",
+          "À faire",
+          "DMS",
+          "SCRUM-10",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-40",
+          "US-06.4 — Event logging",
+          "Terminé",
+          "DMS",
+          "SCRUM-10",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-41",
+          "US-07.1 — Automated verification",
+          "Terminé",
+          "DMS",
+          "SCRUM-11",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-42",
+          "US-07.2 — Adversarial testing",
+          "Terminé",
+          "DMS",
+          "SCRUM-11",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-43",
+          "US-07.3 — Performance testing",
+          "À faire",
+          "DMS",
+          "SCRUM-11",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-44",
+          "US-07.4 — Detection accuracy",
+          "À faire",
+          "DMS",
+          "SCRUM-11",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-45",
+          "US-07.5 — Physical validation",
+          "À faire",
+          "DMS",
+          "SCRUM-11",
+          "p0",
+          "user-story"
+        ],
+        [
+          "SCRUM-46",
+          "US-08.1 — Data privacy",
+          "À faire",
+          "DMS",
+          "SCRUM-12",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-47",
+          "US-08.2 — External dependencies",
+          "À faire",
+          "DMS",
+          "SCRUM-12",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-48",
+          "US-08.3 — Deployment",
+          "Terminé",
+          "DMS",
+          "SCRUM-12",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-49",
+          "US-08.4 — Technical documentation",
+          "Terminé",
+          "DMS",
+          "SCRUM-12",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-50",
+          "US-08.5 — Final demonstration",
+          "À faire",
+          "DMS",
+          "SCRUM-12",
+          "p1",
+          "user-story"
+        ],
+        [
+          "SCRUM-51",
+          "Verify USB device enumeration",
+          "Terminé",
+          "DMS",
+          "SCRUM-18",
+          "p0",
+          "engineering-subtask"
+        ],
+        [
+          "SCRUM-52",
+          "Verify RGB stream or supported fallback",
+          "Terminé",
+          "DMS",
+          "SCRUM-18",
+          "p0",
+          "engineering-subtask"
+        ],
+        [
+          "SCRUM-53",
+          "Prepare independent labelled video test set",
+          "À faire",
+          "DMS",
+          "SCRUM-44",
+          "p0",
+          "engineering-subtask"
+        ],
+        [
+          "SCRUM-54",
+          "Measure event-level detection metrics",
+          "À faire",
+          "DMS",
+          "SCRUM-44",
+          "p0",
+          "engineering-subtask"
+        ],
+        [
+          "SCRUM-55",
+          "Review proposed R18–R24 gaps",
+          "Terminé",
+          "DMS",
+          "SCRUM-14",
+          "p0",
+          "engineering-subtask"
+        ],
+        [
+          "SCRUM-56",
+          "R01 — Interchangeable input sources",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-57",
+          "R02 — Sustained distraction warning",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-58",
+          "R03 — Cumulative distraction warning",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-59",
+          "R04 — Prolonged eye closure",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-60",
+          "R05 — Unknown observation and timestamp faults",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-61",
+          "R06 — Frame timing and stream stalls",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-62",
+          "R07 — Warning retention and recovery",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-63",
+          "R08 — Stable calibration",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-64",
+          "R09 — Local privacy and download consent",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-65",
+          "R10 — Readable state and export",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-66",
+          "R11 — Pipeline performance",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-67",
+          "R12 — Detection quality metrics",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-68",
+          "R13 — Non-increasing speed-dependent thresholds",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-69",
+          "R14 — Preserve distraction evidence during speed changes",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-70",
+          "R15 — Invalid or stale vehicle speed",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-71",
+          "R16 — Speed provenance and effective limits",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-72",
+          "R17 — Authorized real speed acquisition",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "requirement"
+        ],
+        [
+          "SCRUM-73",
+          "TC-01 — Synthetic input and export",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-74",
+          "TC-02 — Speed-dependent warning boundaries",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-75",
+          "TC-03 — Repeated glances and rolling expiry",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-76",
+          "TC-04 — Blink versus prolonged eye closure",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-77",
+          "TC-05 — Unknown observations and invalid timestamps",
+          "Terminé",
+          "DMS",
+          "SCRUM-42",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-78",
+          "TC-06 — Frame gap and stream stall handling",
+          "Terminé",
+          "DMS",
+          "SCRUM-42",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-79",
+          "TC-07 — Warning retention and verified recovery",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-80",
+          "TC-08 — Calibration stability and timing",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-81",
+          "TC-09 — Offline privacy and consent",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-82",
+          "TC-10 — State, timer and event export checks",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-83",
+          "TC-11 — Target-platform throughput and latency benchmark",
+          "À faire",
+          "DMS",
+          "SCRUM-43",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-84",
+          "TC-12 — Independent event-level accuracy evaluation",
+          "À faire",
+          "DMS",
+          "SCRUM-44",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-85",
+          "TC-13 — Speed curve anchors and monotonicity",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-86",
+          "TC-14 — Acceleration and deceleration within event",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-87",
+          "TC-15 — Missing, invalid and stale speed",
+          "Terminé",
+          "DMS",
+          "SCRUM-42",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-88",
+          "TC-16 — Speed provenance, effective limits and export",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-89",
+          "TC-17 — Authorized measured-speed interface validation",
+          "À faire",
+          "DMS",
+          "SCRUM-45",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-90",
+          "TC-18 — Femto Bolt RGB acquisition on supported host",
+          "À faire",
+          "DMS",
+          "SCRUM-45",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-91",
+          "TC-19 — Real blink and closure perception",
+          "À faire",
+          "DMS",
+          "SCRUM-44",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-92",
+          "TC-20 — Physical stream fault injection",
+          "À faire",
+          "DMS",
+          "SCRUM-45",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-93",
+          "TC-21 — Real forward-gaze calibration",
+          "À faire",
+          "DMS",
+          "SCRUM-45",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-94",
+          "TC-22 — External runtime privacy and dependency review",
+          "À faire",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-95",
+          "R18 — PROPOSED — Head-pose estimation accuracy",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "proposed-requirement"
+        ],
+        [
+          "SCRUM-96",
+          "R19 — PROPOSED — Eye-gaze estimation accuracy",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "proposed-requirement"
+        ],
+        [
+          "SCRUM-97",
+          "R20 — PROPOSED — Normal driving glance classification",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "proposed-requirement"
+        ],
+        [
+          "SCRUM-98",
+          "R21 — PROPOSED — Environmental operating conditions",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "proposed-requirement"
+        ],
+        [
+          "SCRUM-99",
+          "R22 — PROPOSED — Audible warning behavior",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "proposed-requirement"
+        ],
+        [
+          "SCRUM-100",
+          "R23 — PROPOSED — Independent system watchdog",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "proposed-requirement"
+        ],
+        [
+          "SCRUM-101",
+          "R24 — PROPOSED — Target hardware and OS compatibility",
+          "À faire",
+          "DMS",
+          "SCRUM-5",
+          "",
+          "proposed-requirement"
+        ],
+        [
+          "SCRUM-102",
+          "TC-23 — Local camera preflight and lifecycle (mocked)",
+          "Terminé",
+          "DMS",
+          "SCRUM-41",
+          "",
+          "test-case"
+        ],
+        [
+          "SCRUM-103",
+          "DMS Gate A — First stationary prototype test before 15:30 (14 Dec)",
+          "Terminé",
+          "DMS",
+          "SCRUM-11",
+          "p0",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-104",
+          "Sprint A.1 — Integrate observation quality and clearer source selection",
+          "Terminé",
+          "DMS",
+          "SCRUM-10",
+          "",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-105",
+          "Sprint A.1 — Integrate and independently verify offline evidence review",
+          "Terminé",
+          "DMS",
+          "SCRUM-11",
+          "",
+          "Epic / jalon / tâche"
+        ],
+        [
+          "SCRUM-106",
+          "Sprint A.1 — Audit release evidence and handoff remaining bench tests",
+          "Terminé",
+          "DMS",
+          "SCRUM-11",
+          "",
+          "Epic / jalon / tâche"
+        ]
+      ]
+    },
+    {
+      "name": "Exigences",
+      "headers": [
+        "ID",
+        "Jira",
+        "Nature",
+        "Titre",
+        "Requirement / proposition (source)",
+        "Vérification",
+        "Statut Jira",
+        "Évidence / limitation",
+        "Rôle proposé",
+        "Implémentation / test"
+      ],
+      "widths": [
+        10,
+        15,
+        24,
+        43,
+        66,
+        55,
+        18,
+        65,
+        33,
+        66
+      ],
+      "rows": [
+        [
+          "R01",
+          "SCRUM-56",
+          "Baseline provisoire",
+          "R01 — Interchangeable input sources",
+          "Separate synthetic, local video and camera sources; identify source in logs",
+          "UI simulation/export; physical camera/video integration",
+          "À faire",
+          "Synthetic/recorded/mocked sources CI green; actual RGB smoke; sustained qualification open.",
+          "Integration / bench operator",
+          "src/app.js; tests/browser_test.py; tests/recorded_video_test.py; tests/camera_preflight_test.py"
+        ],
+        [
+          "R02",
+          "SCRUM-57",
+          "Baseline provisoire",
+          "R02 — Sustained distraction warning",
+          "Warn after speed-adaptive thresholds (3 s warning, 2 s potential, 5 s critical at 50 km/h)",
+          "Exact boundary tests across sample rates",
+          "À faire",
+          "Boundary and sample-rate tests pass; policy approval open.",
+          "Decision IVV",
+          "src/core.js Engine; tests/core.test.cjs; tests/speed.test.cjs"
+        ],
+        [
+          "R03",
+          "SCRUM-58",
+          "Baseline provisoire",
+          "R03 — Cumulative distraction warning",
+          "Warn on speed-adaptive cumulative off-center evidence within 10 s (5 s at 50 km/h)",
+          "Repeated glances, window expiry",
+          "À faire",
+          "Rolling expiry and partial clipping pass; policy approval open.",
+          "Decision IVV",
+          "src/core.js Engine.total/step; tests/core.test.cjs"
+        ],
+        [
+          "R04",
+          "SCRUM-59",
+          "Baseline provisoire",
+          "R04 — Prolonged eye closure",
+          "Detect prolonged eye closure proxy after 1.5 s; ignore ordinary short blinks as distraction",
+          "Synthetic scenarios; real perception evaluation pending",
+          "À faire",
+          "Synthetic closure/blink pass; actual model accuracy open.",
+          "Perception IVV",
+          "src/core.js features/classify/Engine; tests/geometry_stress.test.cjs"
+        ],
+        [
+          "R05",
+          "SCRUM-60",
+          "Baseline provisoire",
+          "R05 — Unknown observation and timestamp faults",
+          "Unknown on missing/ambiguous observation; reset continuous evidence only, retain verified rolling evidence and unresolved warning; fault on nonmonotonic timestamps",
+          "Core and UI tests",
+          "À faire",
+          "Core and mocked invalid/unknown/clock faults pass; policy approval open.",
+          "Fault IVV",
+          "src/core.js Engine/classify; src/app.js cameraFrameClock; tests/vision_adapter_test.py"
+        ],
+        [
+          "R06",
+          "SCRUM-61",
+          "Baseline provisoire",
+          "R06 — Frame timing and stream stalls",
+          "Do not count frame gaps >350 ms; detect stream stalls; use video timestamps and frame callbacks",
+          "Core gap test; hardware disconnect/stall scenarios",
+          "À faire",
+          "Gap and callback watchdog mocks pass; physical stall/frozen-content open.",
+          "Integration / bench operator",
+          "src/app.js watchdog/cameraFrameClock; tests/camera_preflight_test.py; tests/vision_adapter_test.py"
+        ],
+        [
+          "R07",
+          "SCRUM-62",
+          "Baseline provisoire",
+          "R07 — Warning retention and recovery",
+          "Retain warning until 0.5 s consecutive forward evidence; tracking loss/fault supersedes observation state but does not erase unresolved warning within session",
+          "Recovery tests",
+          "À faire",
+          "500 ms recovery and warning retention pass in session; policy approval open.",
+          "Decision IVV",
+          "src/core.js Engine.step; tests/core.test.cjs; tests/vision_adapter_test.py"
+        ],
+        [
+          "R08",
+          "SCRUM-63",
+          "Baseline provisoire",
+          "R08 — Stable calibration",
+          "Require stable 20+ samples over >=2 s of actual video time for calibration in UI; reject outliers",
+          "Synthetic feature unit tests; real camera calibration",
+          "À faire",
+          "Calibration window tests pass; single physical success; wrong-reference and repeats open.",
+          "Perception IVV / bench operator",
+          "src/core.js CalibrationWindow; tests/calibration_window.test.cjs; tests/vision_adapter_test.py"
+        ],
+        [
+          "R09",
+          "SCRUM-64",
+          "Baseline provisoire",
+          "R09 — Local privacy and download consent",
+          "Do not intentionally upload/store images; require explicit external download consent",
+          "UI network request test offline; review external code",
+          "À faire",
+          "Offline network consent CI pass; third-party live code/traffic and consent governance open.",
+          "Privacy reviewer",
+          "src/app.js start/export; tests/browser_test.py; tests/camera_preflight_test.py"
+        ],
+        [
+          "R10",
+          "SCRUM-65",
+          "Baseline provisoire",
+          "R10 — Readable state and export",
+          "Provide readable state, timers, event reasons and JSON export",
+          "Chromium harness",
+          "À faire",
+          "Affichage, raisons et export avec timers vérifiés logiciel; PR #14 intégrée. Approbation non établie.",
+          "HMI IVV",
+          "src/app.js show/export; src/template.html; tools/decision_log.test.cjs"
+        ],
+        [
+          "R11",
+          "SCRUM-66",
+          "Baseline provisoire",
+          "R11 — Pipeline performance",
+          "30 FPS and <=100 ms per-frame pipeline latency proposed",
+          "Hardware benchmark",
+          "À faire",
+          "PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué.",
+          "Bench performance IVV",
+          "src/core.js PipelineMetrics; tests/pipeline_metrics.test.cjs; docs/PERFORMANCE_COMMISSIONING.md"
+        ],
+        [
+          "R12",
+          "SCRUM-67",
+          "Baseline provisoire",
+          "R12 — Detection quality metrics",
+          "Measure event recall, precision, false alerts/hour, unknown time, detection delay",
+          "Independent annotated dataset + real stationary participants",
+          "À faire",
+          "Évaluateur annoté intégré (#18), CI verte avant fusion; aucun jeu réel.",
+          "Independent perception IVV",
+          "tools/labelled_review.cjs; tools/labelled_review.test.cjs; docs/LABELLED_EVALUATION.md"
+        ],
+        [
+          "R13",
+          "SCRUM-68",
+          "Baseline provisoire",
+          "R13 — Non-increasing speed-dependent thresholds",
+          "Warning, potential, critical and cumulative time limits shall be non-increasing with speed, with specified profile anchors",
+          "Speed profile and boundary tests",
+          "À faire",
+          "All four limits independently monotonic at 3501 samples and nine anchors.",
+          "Decision IVV",
+          "src/core.js speedPolicy; tests/speed.test.cjs"
+        ],
+        [
+          "R14",
+          "SCRUM-69",
+          "Baseline provisoire",
+          "R14 — Preserve distraction evidence during speed changes",
+          "Speed changes shall not reset continuous evidence; retain strictest continuous-episode limit during deceleration",
+          "Acceleration, deceleration and randomized tests",
+          "À faire",
+          "Randomized independent oracle 100000 transitions; dynamic threshold pass.",
+          "Decision IVV",
+          "src/core.js Engine.step; tests/speed.test.cjs"
+        ],
+        [
+          "R15",
+          "SCRUM-70",
+          "Baseline provisoire",
+          "R15 — Invalid or stale vehicle speed",
+          "Missing, invalid or stale speed shall be flagged and use strictest profile",
+          "Invalid and stale input tests",
+          "À faire",
+          "Invalid and freshness boundary tests pass; UI fallback.",
+          "Fault IVV",
+          "src/core.js speedPolicy; tests/speed.test.cjs"
+        ],
+        [
+          "R16",
+          "SCRUM-71",
+          "Baseline provisoire",
+          "R16 — Speed provenance and effective limits",
+          "Clearly label simulated speed, show effective limits and export speed evidence with state changes",
+          "Speed UI and JSON export tests",
+          "À faire",
+          "Simulated provenance and speed-change export correction passed.",
+          "HMI IVV",
+          "src/app.js show; tests/speed_browser_test.py; tools/decision_log.test.cjs"
+        ],
+        [
+          "R17",
+          "SCRUM-72",
+          "Baseline provisoire",
+          "R17 — Authorized real speed acquisition",
+          "Real speed input shall be sourced from authorized vehicle or simulator interface with validated units, freshness and synchronization before deployment",
+          "Hardware integration, timestamp and fault tests",
+          "À faire",
+          "Not implemented: real input interface and independent reference required.",
+          "Authorized interface owner / bench IVV",
+          "Non réalisé; source simulée uniquement dans l'application"
+        ],
+        [
+          "R18",
+          "SCRUM-95",
+          "Proposition à approuver",
+          "R18 — PROPOSED — Head-pose estimation accuracy",
+          "Defer calibrated yaw/pitch/roll accuracy claim; current 2D ratios only. Define pose range, angular error limits, confidence and reference equipment.",
+          "Labelled pose fixture/independent ground truth, error distribution by pose.",
+          "À faire",
+          "No angular reference or approved target.",
+          "Superviseur (revue proposée)",
+          "src/core.js features (proxy seulement)"
+        ],
+        [
+          "R19",
+          "SCRUM-96",
+          "Proposition à approuver",
+          "R19 — PROPOSED — Eye-gaze estimation accuracy",
+          "Define forward and off-center gaze zones and tolerated errors before claiming gaze accuracy.",
+          "Independent gaze targets, held-out participants, eyewear and angle strata; recall/precision/availability.",
+          "À faire",
+          "No approved dataset or target.",
+          "Superviseur (revue proposée)",
+          "src/core.js classify (proxy seulement)"
+        ],
+        [
+          "R20",
+          "SCRUM-97",
+          "Proposition à approuver",
+          "R20 — PROPOSED — Normal driving glance classification",
+          "Keep mirror/instrument context synthetic-only until authorized driving context exists; avoid calling off-center gaze unsafe automatically.",
+          "Labelled glance context and false-warning rate by maneuver.",
+          "À faire",
+          "No context interface or approved policy.",
+          "Superviseur (revue proposée)",
+          "src/core.js scenarios (contexte synthétique)"
+        ],
+        [
+          "R21",
+          "SCRUM-98",
+          "Proposition à approuver",
+          "R21 — PROPOSED — Environmental operating conditions",
+          "Define operating envelope: illumination, eyewear, seating, camera location and occlusion.",
+          "Condition-stratified tests with supported/excluded cases.",
+          "À faire",
+          "Representative authorized test setup required.",
+          "Superviseur (revue proposée)",
+          "docs/CAMERA_BENCH_PROTOCOL.md (protocole)"
+        ],
+        [
+          "R22",
+          "SCRUM-99",
+          "Proposition à approuver",
+          "R22 — PROPOSED — Audible warning behavior",
+          "Review opt-in audible warning design separately; visual alerts exist. Do not claim automotive audibility or human-factor validation.",
+          "Distinct warning/fault signals, escalation, mute, nuisance and operator consent checks.",
+          "À faire",
+          "Supervisor needs to specify intended behavior.",
+          "Superviseur (revue proposée)",
+          "src/template.html (visuel uniquement)"
+        ],
+        [
+          "R23",
+          "SCRUM-100",
+          "Proposition à approuver",
+          "R23 — PROPOSED — Independent system watchdog",
+          "Independent watchdog separate from main-thread JS; include frozen content diagnostics with explicit uncertainty.",
+          "Inject blocked model/UI, stale frames and device loss; independently measure fault latency.",
+          "À faire",
+          "Architecture and timing targets not agreed.",
+          "Superviseur (revue proposée)",
+          "src/app.js watchdog (thread principal)"
+        ],
+        [
+          "R24",
+          "SCRUM-101",
+          "Proposition à approuver",
+          "R24 — PROPOSED — Target hardware and OS compatibility",
+          "Qualify exact host/OS/browser/firmware, RGB stream and clock; IR/depth only if actually available and required.",
+          "Sustained acquisition, fault handling, performance, permissions, approved fallback.",
+          "À faire",
+          "Only one RGB commissioning session, no verified sensor clock.",
+          "Superviseur (revue proposée)",
+          "src/app.js probeCamera; docs/SAFARI_CAMERA_CLOCK.md"
+        ]
+      ]
+    },
+    {
+      "name": "Tracabilite",
+      "headers": [
+        "ID",
+        "Jira",
+        "Livraison + statuts",
+        "Stories IVV",
+        "Cas de test",
+        "TC liés",
+        "TC terminés",
+        "Rôle proposé",
+        "Code / tests",
+        "Preuve / limite",
+        "Statut Jira",
+        "Approbation"
+      ],
+      "widths": [
+        10,
+        15,
+        62,
+        28,
+        40,
+        13,
+        15,
+        33,
+        67,
+        65,
+        18,
+        30
+      ],
+      "rows": [
+        [
+          "R01",
+          "SCRUM-56",
+          "SCRUM-18 (En cours); SCRUM-19 (Terminé); SCRUM-40 (Terminé)",
+          "SCRUM-41; SCRUM-45",
+          "TC-01 / SCRUM-73; TC-18 / SCRUM-90; TC-23 / SCRUM-102",
+          {
+            "f": "SUM('Matrice TC'!B2:X2)",
+            "v": 3
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B2:X2)",
+            "v": 2
+          },
+          "Integration / bench operator",
+          "src/app.js; tests/browser_test.py; tests/recorded_video_test.py; tests/camera_preflight_test.py",
+          "Synthetic/recorded/mocked sources CI green; actual RGB smoke; sustained qualification open.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R02",
+          "SCRUM-57",
+          "SCRUM-28 (Terminé); SCRUM-33 (Terminé); SCRUM-37 (Terminé)",
+          "SCRUM-41",
+          "TC-02 / SCRUM-74",
+          {
+            "f": "SUM('Matrice TC'!B3:X3)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B3:X3)",
+            "v": 1
+          },
+          "Decision IVV",
+          "src/core.js Engine; tests/core.test.cjs; tests/speed.test.cjs",
+          "Boundary and sample-rate tests pass; policy approval open.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R03",
+          "SCRUM-58",
+          "SCRUM-29 (Terminé); SCRUM-33 (Terminé)",
+          "SCRUM-41",
+          "TC-03 / SCRUM-75",
+          {
+            "f": "SUM('Matrice TC'!B4:X4)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B4:X4)",
+            "v": 1
+          },
+          "Decision IVV",
+          "src/core.js Engine.total/step; tests/core.test.cjs",
+          "Rolling expiry and partial clipping pass; policy approval open.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R04",
+          "SCRUM-59",
+          "SCRUM-22 (À faire); SCRUM-25 (Terminé)",
+          "SCRUM-41; SCRUM-44",
+          "TC-04 / SCRUM-76; TC-19 / SCRUM-91",
+          {
+            "f": "SUM('Matrice TC'!B5:X5)",
+            "v": 2
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B5:X5)",
+            "v": 1
+          },
+          "Perception IVV",
+          "src/core.js features/classify/Engine; tests/geometry_stress.test.cjs",
+          "Synthetic closure/blink pass; actual model accuracy open.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R05",
+          "SCRUM-60",
+          "SCRUM-30 (Terminé); SCRUM-32 (Terminé); SCRUM-37 (Terminé)",
+          "SCRUM-41; SCRUM-42",
+          "TC-05 / SCRUM-77",
+          {
+            "f": "SUM('Matrice TC'!B6:X6)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B6:X6)",
+            "v": 1
+          },
+          "Fault IVV",
+          "src/core.js Engine/classify; src/app.js cameraFrameClock; tests/vision_adapter_test.py",
+          "Core and mocked invalid/unknown/clock faults pass; policy approval open.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R06",
+          "SCRUM-61",
+          "SCRUM-20 (Terminé); SCRUM-21 (À faire)",
+          "SCRUM-42; SCRUM-45",
+          "TC-06 / SCRUM-78; TC-20 / SCRUM-92; TC-23 / SCRUM-102",
+          {
+            "f": "SUM('Matrice TC'!B7:X7)",
+            "v": 3
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B7:X7)",
+            "v": 2
+          },
+          "Integration / bench operator",
+          "src/app.js watchdog/cameraFrameClock; tests/camera_preflight_test.py; tests/vision_adapter_test.py",
+          "Gap and callback watchdog mocks pass; physical stall/frozen-content open.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R07",
+          "SCRUM-62",
+          "SCRUM-31 (Terminé); SCRUM-32 (Terminé)",
+          "SCRUM-41; SCRUM-42",
+          "TC-07 / SCRUM-79",
+          {
+            "f": "SUM('Matrice TC'!B8:X8)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B8:X8)",
+            "v": 1
+          },
+          "Decision IVV",
+          "src/core.js Engine.step; tests/core.test.cjs; tests/vision_adapter_test.py",
+          "500 ms recovery and warning retention pass in session; policy approval open.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R08",
+          "SCRUM-63",
+          "SCRUM-22 (À faire); SCRUM-23 (À faire); SCRUM-24 (À faire); SCRUM-26 (Terminé)",
+          "SCRUM-41; SCRUM-45",
+          "TC-08 / SCRUM-80; TC-21 / SCRUM-93",
+          {
+            "f": "SUM('Matrice TC'!B9:X9)",
+            "v": 2
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B9:X9)",
+            "v": 1
+          },
+          "Perception IVV / bench operator",
+          "src/core.js CalibrationWindow; tests/calibration_window.test.cjs; tests/vision_adapter_test.py",
+          "Calibration window tests pass; single physical success; wrong-reference and repeats open.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R09",
+          "SCRUM-64",
+          "SCRUM-46 (À faire); SCRUM-47 (À faire)",
+          "SCRUM-41",
+          "TC-09 / SCRUM-81; TC-22 / SCRUM-94",
+          {
+            "f": "SUM('Matrice TC'!B10:X10)",
+            "v": 2
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B10:X10)",
+            "v": 1
+          },
+          "Privacy reviewer",
+          "src/app.js start/export; tests/browser_test.py; tests/camera_preflight_test.py",
+          "Offline network consent CI pass; third-party live code/traffic and consent governance open.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R10",
+          "SCRUM-65",
+          "SCRUM-37 (Terminé); SCRUM-38 (Terminé); SCRUM-40 (Terminé)",
+          "SCRUM-41",
+          "TC-10 / SCRUM-82",
+          {
+            "f": "SUM('Matrice TC'!B11:X11)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B11:X11)",
+            "v": 1
+          },
+          "HMI IVV",
+          "src/app.js show/export; src/template.html; tools/decision_log.test.cjs",
+          "Affichage, raisons et export avec timers vérifiés logiciel; PR #14 intégrée. Approbation non établie.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R11",
+          "SCRUM-66",
+          "SCRUM-43 (À faire)",
+          "SCRUM-43; SCRUM-45",
+          "TC-11 / SCRUM-83",
+          {
+            "f": "SUM('Matrice TC'!B12:X12)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B12:X12)",
+            "v": 0
+          },
+          "Bench performance IVV",
+          "src/core.js PipelineMetrics; tests/pipeline_metrics.test.cjs; docs/PERFORMANCE_COMMISSIONING.md",
+          "PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R12",
+          "SCRUM-67",
+          "SCRUM-27 (À faire); SCRUM-44 (À faire)",
+          "SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54",
+          "TC-12 / SCRUM-84",
+          {
+            "f": "SUM('Matrice TC'!B13:X13)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B13:X13)",
+            "v": 0
+          },
+          "Independent perception IVV",
+          "tools/labelled_review.cjs; tools/labelled_review.test.cjs; docs/LABELLED_EVALUATION.md",
+          "Évaluateur annoté intégré (#18), CI verte avant fusion; aucun jeu réel.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R13",
+          "SCRUM-68",
+          "SCRUM-33 (Terminé)",
+          "SCRUM-41",
+          "TC-13 / SCRUM-85",
+          {
+            "f": "SUM('Matrice TC'!B14:X14)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B14:X14)",
+            "v": 1
+          },
+          "Decision IVV",
+          "src/core.js speedPolicy; tests/speed.test.cjs",
+          "All four limits independently monotonic at 3501 samples and nine anchors.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R14",
+          "SCRUM-69",
+          "SCRUM-34 (Terminé)",
+          "SCRUM-41",
+          "TC-14 / SCRUM-86",
+          {
+            "f": "SUM('Matrice TC'!B15:X15)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B15:X15)",
+            "v": 1
+          },
+          "Decision IVV",
+          "src/core.js Engine.step; tests/speed.test.cjs",
+          "Randomized independent oracle 100000 transitions; dynamic threshold pass.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R15",
+          "SCRUM-70",
+          "SCRUM-35 (Terminé); SCRUM-39 (À faire)",
+          "SCRUM-42",
+          "TC-15 / SCRUM-87",
+          {
+            "f": "SUM('Matrice TC'!B16:X16)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B16:X16)",
+            "v": 1
+          },
+          "Fault IVV",
+          "src/core.js speedPolicy; tests/speed.test.cjs",
+          "Invalid and freshness boundary tests pass; UI fallback.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R16",
+          "SCRUM-71",
+          "SCRUM-39 (À faire); SCRUM-40 (Terminé)",
+          "SCRUM-41",
+          "TC-16 / SCRUM-88",
+          {
+            "f": "SUM('Matrice TC'!B17:X17)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B17:X17)",
+            "v": 1
+          },
+          "HMI IVV",
+          "src/app.js show; tests/speed_browser_test.py; tools/decision_log.test.cjs",
+          "Simulated provenance and speed-change export correction passed.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R17",
+          "SCRUM-72",
+          "SCRUM-36 (À faire)",
+          "SCRUM-42; SCRUM-45",
+          "TC-17 / SCRUM-89",
+          {
+            "f": "SUM('Matrice TC'!B18:X18)",
+            "v": 1
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B18:X18)",
+            "v": 0
+          },
+          "Authorized interface owner / bench IVV",
+          "Non réalisé; source simulée uniquement dans l'application",
+          "Not implemented: real input interface and independent reference required.",
+          "À faire",
+          "Approbation non établie"
+        ],
+        [
+          "R18",
+          "SCRUM-95",
+          "SCRUM-23 (À faire)",
+          "SCRUM-55",
+          "",
+          {
+            "f": "SUM('Matrice TC'!B19:X19)",
+            "v": 0
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B19:X19)",
+            "v": 0
+          },
+          "Superviseur (revue proposée)",
+          "src/core.js features (proxy seulement)",
+          "No angular reference or approved target.",
+          "À faire",
+          "Proposition, non approuvée"
+        ],
+        [
+          "R19",
+          "SCRUM-96",
+          "SCRUM-24 (À faire)",
+          "SCRUM-55",
+          "",
+          {
+            "f": "SUM('Matrice TC'!B20:X20)",
+            "v": 0
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B20:X20)",
+            "v": 0
+          },
+          "Superviseur (revue proposée)",
+          "src/core.js classify (proxy seulement)",
+          "No approved dataset or target.",
+          "À faire",
+          "Proposition, non approuvée"
+        ],
+        [
+          "R20",
+          "SCRUM-97",
+          "SCRUM-29 (Terminé)",
+          "SCRUM-55",
+          "",
+          {
+            "f": "SUM('Matrice TC'!B21:X21)",
+            "v": 0
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B21:X21)",
+            "v": 0
+          },
+          "Superviseur (revue proposée)",
+          "src/core.js scenarios (contexte synthétique)",
+          "No context interface or approved policy.",
+          "À faire",
+          "Proposition, non approuvée"
+        ],
+        [
+          "R21",
+          "SCRUM-98",
+          "SCRUM-27 (À faire)",
+          "SCRUM-55",
+          "",
+          {
+            "f": "SUM('Matrice TC'!B22:X22)",
+            "v": 0
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B22:X22)",
+            "v": 0
+          },
+          "Superviseur (revue proposée)",
+          "docs/CAMERA_BENCH_PROTOCOL.md (protocole)",
+          "Representative authorized test setup required.",
+          "À faire",
+          "Proposition, non approuvée"
+        ],
+        [
+          "R22",
+          "SCRUM-99",
+          "SCRUM-37 (Terminé)",
+          "SCRUM-55",
+          "",
+          {
+            "f": "SUM('Matrice TC'!B23:X23)",
+            "v": 0
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B23:X23)",
+            "v": 0
+          },
+          "Superviseur (revue proposée)",
+          "src/template.html (visuel uniquement)",
+          "Supervisor needs to specify intended behavior.",
+          "À faire",
+          "Proposition, non approuvée"
+        ],
+        [
+          "R23",
+          "SCRUM-100",
+          "SCRUM-21 (À faire)",
+          "SCRUM-55",
+          "",
+          {
+            "f": "SUM('Matrice TC'!B24:X24)",
+            "v": 0
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B24:X24)",
+            "v": 0
+          },
+          "Superviseur (revue proposée)",
+          "src/app.js watchdog (thread principal)",
+          "Architecture and timing targets not agreed.",
+          "À faire",
+          "Proposition, non approuvée"
+        ],
+        [
+          "R24",
+          "SCRUM-101",
+          "SCRUM-18 (En cours)",
+          "SCRUM-55",
+          "",
+          {
+            "f": "SUM('Matrice TC'!B25:X25)",
+            "v": 0
+          },
+          {
+            "f": "SUMIF('Matrice TC'!$B$26:$X$26,\"Terminé\",'Matrice TC'!B25:X25)",
+            "v": 0
+          },
+          "Superviseur (revue proposée)",
+          "src/app.js probeCamera; docs/SAFARI_CAMERA_CLOCK.md",
+          "Only one RGB commissioning session, no verified sensor clock.",
+          "À faire",
+          "Proposition, non approuvée"
+        ]
+      ]
+    },
+    {
+      "name": "Tests",
+      "headers": [
+        "TC",
+        "Jira",
+        "Titre",
+        "Exigences",
+        "Statut Jira",
+        "Résultat",
+        "Procédure",
+        "Attendu"
+      ],
+      "widths": [
+        12,
+        15,
+        53,
+        18,
+        18,
+        31,
+        65,
+        65
+      ],
+      "rows": [
+        [
+          "TC-01",
+          "SCRUM-73",
+          "TC-01 — Synthetic input and export",
+          "R01",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Run sustained off-center scenario and export JSON; check input source and warning. Review generated video playback.",
+          "Correct scenario state; distinct source in export; decoded video follows media timestamps."
+        ],
+        [
+          "TC-02",
+          "SCRUM-74",
+          "TC-02 — Speed-dependent warning boundaries",
+          "R02",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Run core tests 16, 26, 27 and 40 at multiple sample periods and speed anchors.",
+          "No premature warning; warning by next valid sample at threshold; verify escalation at 50 km/h."
+        ],
+        [
+          "TC-03",
+          "SCRUM-75",
+          "TC-03 — Repeated glances and rolling expiry",
+          "R03",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Run repeated short glances; advance clock through 10 s window; vary speed across glances.",
+          "Cumulative warning at configured limit, precise partial interval clipping and expiry."
+        ],
+        [
+          "TC-04",
+          "SCRUM-76",
+          "TC-04 — Blink versus prolonged eye closure",
+          "R04",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Feed short blink and prolonged closure observations at different simulated speeds.",
+          "Brief blink does not independently warn; closure warning at 1.5 s, speed independent."
+        ],
+        [
+          "TC-05",
+          "SCRUM-77",
+          "TC-05 — Unknown observations and invalid timestamps",
+          "R05",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Inject missing/ambiguous gaze, multiple faces, and duplicate or backwards clocks during active warning.",
+          "UNKNOWN/FAULT rather than forward; verified rolling evidence and unresolved warning retained; no missing interval counted."
+        ],
+        [
+          "TC-06",
+          "SCRUM-78",
+          "TC-06 — Frame gap and stream stall handling",
+          "R06",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Exercise 350/351 ms gap, duplicate timestamp and simulated device disconnect/stall.",
+          "Gap beyond limit not counted; warning retained; stall/fault indicated and cleanup performed."
+        ],
+        [
+          "TC-07",
+          "SCRUM-79",
+          "TC-07 — Warning retention and verified recovery",
+          "R07",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Trigger warning, insert blink and missing observation, then supply consecutive forward observations.",
+          "Warning persists until at least 500 ms consecutive forward evidence; unknown separately reported."
+        ],
+        [
+          "TC-08",
+          "SCRUM-80",
+          "TC-08 — Calibration stability and timing",
+          "R08",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Provide synthetic stable and outlier samples and mocked frame clock; attempt completion before two seconds.",
+          "At least 20 stable samples spanning 2 s video time; outliers rejected; no early completion."
+        ],
+        [
+          "TC-09",
+          "SCRUM-81",
+          "TC-09 — Offline privacy and consent",
+          "R09",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Start simulation while monitoring HTTP requests; attempt live mode without external download consent.",
+          "No HTTP requests in simulation; unapproved download refused; review image handling separately."
+        ],
+        [
+          "TC-10",
+          "SCRUM-82",
+          "TC-10 — State, timer and event export checks",
+          "R10",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Run offline browser scenario; inspect state and timers, then export and inspect event reasons and JSON.",
+          "State and timers agree with core; reasons and timestamps included in valid JSON."
+        ],
+        [
+          "TC-11",
+          "SCRUM-83",
+          "TC-11 — Target-platform throughput and latency benchmark",
+          "R11",
+          "À faire",
+          "NON VALIDÉ",
+          "On approved target with real camera and real inference model, measure FPS and per-frame capture-to-result latency under representative conditions; record hardware, resolution, sample counts and percentiles.",
+          "Compare measured throughput and latency with provisional 30 FPS and <=100 ms targets; document failures and benchmark conditions."
+        ],
+        [
+          "TC-12",
+          "SCRUM-84",
+          "TC-12 — Independent event-level accuracy evaluation",
+          "R12",
+          "À faire",
+          "NON VALIDÉ",
+          "Use consented, independently annotated recordings with held-out participants; compute event recall, precision, false alerts/hour, unknown time and detection delay, stratified by conditions.",
+          "Report all five metrics with sample counts, labelling protocol, matching rules and limitations; compare against approved targets when set."
+        ],
+        [
+          "TC-13",
+          "SCRUM-85",
+          "TC-13 — Speed curve anchors and monotonicity",
+          "R13",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Test all profile anchors, interpolation and clamp over 0–350 km/h; verify ordering and non-increasing behavior of warning, potential, critical and cumulative limits.",
+          "All four thresholds non-increasing and ordered as specified, anchors match the provisional policy.\n\nHistorical evidence: Archived partial pass: core-test-output-0.3.txt tests 38,39,40,45. Test 39 explicitly checks warning monotonicity and potential/warning/critical ordering, not independent monotonicity of all four limits."
+        ],
+        [
+          "TC-14",
+          "SCRUM-86",
+          "TC-14 — Acceleration and deceleration within event",
+          "R14",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Run speed transitions during away gaze, including restored speed after unavailable input; compare to independent threshold oracle.",
+          "No timer reset; stricter ongoing limit retained during deceleration; warning triggered by next observation when applicable."
+        ],
+        [
+          "TC-15",
+          "SCRUM-87",
+          "TC-15 — Missing, invalid and stale speed",
+          "R15",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Inject null, nonnumeric, out-of-range, future and stale observations; check fallback at freshness boundary.",
+          "Unavailable flagged, strictest policy used, no relaxation during event; boundary behavior correct."
+        ],
+        [
+          "TC-16",
+          "SCRUM-88",
+          "TC-16 — Speed provenance, effective limits and export",
+          "R16",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "Change simulated speed; toggle availability; inspect UI labels, thresholds and JSON warning evidence.",
+          "Simulated source clearly labelled; limits match engine; export includes speed and threshold evidence."
+        ],
+        [
+          "TC-17",
+          "SCRUM-89",
+          "TC-17 — Authorized measured-speed interface validation",
+          "R17",
+          "À faire",
+          "NON VALIDÉ",
+          "On approved simulator or supported vehicle bench, inject known speed values and compare units, timestamps and freshness to independent reference; inject loss and invalid samples.",
+          "Measured source distinguished from simulated; correct km/h conversion, timing and fallback; no reliance on public-road testing."
+        ],
+        [
+          "TC-18",
+          "SCRUM-90",
+          "TC-18 — Femto Bolt RGB acquisition on supported host",
+          "R01",
+          "À faire",
+          "NON VALIDÉ",
+          "Connect powered camera over USB 3; record OS/SDK/firmware and capture sustained RGB stream through supported interface, then test source identification.",
+          "Camera recognized; stable timestamped acquisition and correct source in logs; unsupported platforms explicitly reported."
+        ],
+        [
+          "TC-19",
+          "SCRUM-91",
+          "TC-19 — Real blink and closure perception",
+          "R04",
+          "À faire",
+          "NON VALIDÉ",
+          "Use consented stationary participants and independently annotated blinks/closures under varied lighting and eyewear; run actual vision model.",
+          "Report detection error and warning timing versus ground truth; distinguish normal blink and prolonged closure; agree acceptance limits."
+        ],
+        [
+          "TC-20",
+          "SCRUM-92",
+          "TC-20 — Physical stream fault injection",
+          "R06",
+          "À faire",
+          "NON VALIDÉ",
+          "On bench, unplug/reconnect camera, obstruct lens and stop or freeze acquisition; observe timestamps and warning state; test recovery.",
+          "No fabricated distraction evidence; UNKNOWN/FAULT clearly indicated; stalled streams detected; safe explicit recovery. Frozen-content detection remains a known gap."
+        ],
+        [
+          "TC-21",
+          "SCRUM-93",
+          "TC-21 — Real forward-gaze calibration",
+          "R08",
+          "À faire",
+          "NON VALIDÉ",
+          "With consented seated participants, capture stable forward reference and incorrect/off-center calibration attempts; repeat for eyewear and seating positions.",
+          "Stable reference established using >=20 samples over >=2 s; outliers rejected; false forward reference risk measured and resolved or documented."
+        ],
+        [
+          "TC-22",
+          "SCRUM-94",
+          "TC-22 — External runtime privacy and dependency review",
+          "R09",
+          "À faire",
+          "NON VALIDÉ",
+          "Inspect dependency loading, approved external requests, network traffic and storage in actual live mode; review data retention and licenses.",
+          "No intentional image upload/storage by default; downloads explicitly consented; limitations documented and reviewed."
+        ],
+        [
+          "TC-23",
+          "SCRUM-102",
+          "TC-23 — Local camera preflight and lifecycle (mocked)",
+          "R01, R06",
+          "Terminé",
+          "PASS logiciel (selon Jira)",
+          "run tests/camera_preflight_test.py against the current PR #3 head. Verify permission-neutral listing, selected device constraint, no audio/network or attention inference, three distinct decoded frames, consecutive-frame reset after discontinuity, backwards timestamp failure, disconnect cleanup, denied permission and late stream cleanup after cancellation.  \nExpected: all six scenarios pass. This uses mocked camera APIs; physical Femto Bolt validation remains TC-18 (SCRUM-90). Review CI evidence before closure.",
+          "all six scenarios pass. This uses mocked camera APIs; physical Femto Bolt validation remains TC-18 (SCRUM-90). Review CI evidence before closure."
+        ]
+      ]
+    },
+    {
+      "name": "Matrice TC",
+      "headers": [
+        "Requirement",
+        "TC-01",
+        "TC-02",
+        "TC-03",
+        "TC-04",
+        "TC-05",
+        "TC-06",
+        "TC-07",
+        "TC-08",
+        "TC-09",
+        "TC-10",
+        "TC-11",
+        "TC-12",
+        "TC-13",
+        "TC-14",
+        "TC-15",
+        "TC-16",
+        "TC-17",
+        "TC-18",
+        "TC-19",
+        "TC-20",
+        "TC-21",
+        "TC-22",
+        "TC-23"
+      ],
+      "widths": [
+        24,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "rows": [
+        [
+          "R01",
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          "R02",
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R03",
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R04",
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R05",
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R06",
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          "R07",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R08",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          "R09",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          "R10",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R11",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R12",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R13",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R14",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R15",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R16",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R17",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R18",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R19",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R20",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R21",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R22",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R23",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "R24",
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          "Statut des TC",
+          "Terminé",
+          "Terminé",
+          "Terminé",
+          "Terminé",
+          "Terminé",
+          "Terminé",
+          "Terminé",
+          "Terminé",
+          "Terminé",
+          "Terminé",
+          "À faire",
+          "À faire",
+          "Terminé",
+          "Terminé",
+          "Terminé",
+          "Terminé",
+          "À faire",
+          "À faire",
+          "À faire",
+          "À faire",
+          "À faire",
+          "À faire",
+          "Terminé"
+        ]
+      ]
+    },
+    {
+      "name": "Architecture",
+      "headers": [
+        "ID",
+        "Bloc",
+        "Source / composant",
+        "Responsabilité",
+        "Contrat / limite",
+        "Exigences"
+      ],
+      "widths": [
+        14,
+        28,
+        53,
+        57,
+        65,
+        26
+      ],
+      "rows": [
+        [
+          "SYS-01",
+          "Banc / opérateur",
+          "Mac, Safari, Femto Bolt RGB",
+          "Source réelle et référence de calibration; essai stationnaire",
+          "640×480 nominal 30 FPS observé; exposition non mesurée",
+          "R01,R08,R11,R24"
+        ],
+        [
+          "SW-01",
+          "Interface web",
+          "DMS.html / src/template.html",
+          "Commandes, états, avertissement retenu, seuils et export",
+          "HTML généré; aucun accès véhicule",
+          "R01,R10,R16"
+        ],
+        [
+          "SW-02",
+          "Adaptateur de sources",
+          "src/app.js: start, stop, probeCamera, runSimulation, manual",
+          "Sources exclusives; cycle de vie, permission, nettoyage",
+          "RGB ou vidéo locale; observation synthétique hors modèle",
+          "R01,R05,R06,R09"
+        ],
+        [
+          "SW-03",
+          "Horloge média",
+          "src/app.js: cameraFrameClock",
+          "Rejette doublons et retours; horodatage effectif monotone",
+          "ms; fallback presentationTime/currentTime + compteur, pas exposition",
+          "R05,R06,R08"
+        ],
+        [
+          "SW-04",
+          "Modèle de perception",
+          "MediaPipe Face Landmarker 0.10.21",
+          "Landmarks de visage; CPU, VIDEO",
+          "Exactement 1 visage exploitable; modèle externe avec consentement",
+          "R04,R08,R09,R18,R19"
+        ],
+        [
+          "SW-05",
+          "Géométrie",
+          "src/core.js: features",
+          "Ratios tête, iris, ouverture oculaire",
+          "Ratios sans unité; pas d'angles physiques",
+          "R04,R05,R08,R18,R19"
+        ],
+        [
+          "SW-06",
+          "Calibration",
+          "src/core.js: CalibrationWindow, calibrate",
+          "Échantillons valides, référence médiane et contrôle de stabilité",
+          "≥20 observations, ≥2000 ms de preuve valide adjacente",
+          "R08"
+        ],
+        [
+          "SW-07",
+          "Classification",
+          "src/core.js: classify",
+          "forward, away, closed, unknown",
+          "Zones ambiguës → unknown; pas de contexte de conduite réel",
+          "R04,R05,R08,R19,R20"
+        ],
+        [
+          "SW-08",
+          "Vitesse",
+          "src/core.js: speedPolicy",
+          "Profil de seuils et validation fraîcheur",
+          "km/h simulés; âge ≤500 ms",
+          "R13–R17"
+        ],
+        [
+          "SW-09",
+          "Moteur de décision",
+          "src/core.js: Engine",
+          "Durées, cumul, escalade, rétention et récupération",
+          "Observations + t ms + vitesse → état, raison, avertissement, seuils",
+          "R02–R07,R13–R16"
+        ],
+        [
+          "SW-10",
+          "Diagnostic et mesure",
+          "ObservationMetrics, PipelineMetrics",
+          "Comptages, intervalles, p50/p95/max, cadence",
+          "1000 mesures de latence récentes; capture-to-result = null",
+          "R10,R11,R12"
+        ],
+        [
+          "SW-11",
+          "Journal",
+          "src/app.js: show, export",
+          "100 transitions avec provenance, raison, compteurs, UTC",
+          "JSON; aucune image ni landmark enregistré par application",
+          "R09,R10,R16"
+        ],
+        [
+          "SW-12",
+          "Analyse hors ligne",
+          "tools/evidence_review.cjs",
+          "Durées et transitions représentées",
+          "Pas de vérité terrain; verdict REVIEW_REQUIRED",
+          "R10,R12"
+        ],
+        [
+          "SW-13",
+          "Évaluation annotée",
+          "tools/labelled_review.cjs",
+          "Rappel, précision, fausses alertes/h, délai, couverture",
+          "Entrée annotée indépendamment; aucun jeu réel disponible",
+          "R12"
+        ],
+        [
+          "ENG-01",
+          "Fabrication et tests",
+          "build.py, tests/, .github/workflows/",
+          "Construction HTML, CI multi-OS, navigateur et mutation",
+          "Tests logiciels, pas validation physique",
+          "R01–R17"
+        ],
+        [
+          "ENG-02",
+          "Suivi et documentation",
+          "docs/stage/, Jira, GitHub",
+          "Exigences, preuves, révisions et suivi",
+          "Instantané daté; aucune donnée personnelle de participant",
+          "R01–R24"
+        ]
+      ]
+    },
+    {
+      "name": "Objets UML",
+      "headers": [
+        "Objet",
+        "Type",
+        "Attributs",
+        "Méthodes",
+        "Relations / note"
+      ],
+      "widths": [
+        26,
+        28,
+        65,
+        58,
+        62
+      ],
+      "rows": [
+        [
+          "Engine",
+          "Classe réelle",
+          "cfg, speed, episodeFactor, last, prev, run, intervals, recovery, latched, output",
+          "reset(), step(obs,t,speedSample), speedInfo(), total(t), fail()",
+          "speedPolicy; entrée Observation et SpeedSample; retourne Decision"
+        ],
+        [
+          "CalibrationWindow",
+          "Classe réelle",
+          "items, validMs, lastGood, previousGood, counts, low, high",
+          "update(f,t,faceCount), reset(), restart(), snapshot()",
+          "calibrate(samples); retourne base ou raison"
+        ],
+        [
+          "ObservationMetrics",
+          "Classe réelle",
+          "frames, reasons, observations, durationMs, unobservedGapMs, last, previous",
+          "record(t,obs,reason), interrupt(), snapshot()",
+          "Agrégat session; indépendant du moteur"
+        ],
+        [
+          "PipelineMetrics",
+          "Classe réelle",
+          "source, capacity, frames, rejected, first, last, samples",
+          "record(t,inferenceMs,callbackToDecisionMs), snapshot()",
+          "Agrégat latence; pas de temps d'exposition"
+        ],
+        [
+          "FaceLandmarker",
+          "Classe externe",
+          "instance MediaPipe",
+          "createFromOptions(), detectForVideo(), close()",
+          "SDK externe, CPU VIDEO"
+        ],
+        [
+          "cameraFrameClock",
+          "Fonction / fermeture",
+          "last, nativeLast, acceptedFrames, fallback, offset",
+          "readClock(metadata,videoSeconds)",
+          "Produit stamp, source, detail, switched ou null"
+        ],
+        [
+          "Features",
+          "Objet conceptuel",
+          "headX,headY,eyeX,eyeY,openA,openB,eyeDiff",
+          "features(), valid(), classify()",
+          "Pas une classe déclarée; ratios"
+        ],
+        [
+          "SpeedSample",
+          "Objet conceptuel",
+          "kmh, atMs",
+          "speedPolicy(sample,t)",
+          "Vitesse simulée ou null"
+        ],
+        [
+          "Decision",
+          "Objet conceptuel",
+          "state, reason, activeWarning, awayMs, closureMs, cumulativeMs, speedKmh, speedStatus, seuils",
+          "Engine.step(), show()",
+          "Sortie déterministe"
+        ],
+        [
+          "Event",
+          "Objet conceptuel",
+          "time, mode, state, reason, timers, warning, speedSource, limits",
+          "show(), export()",
+          "Transition UTC; limite 100"
+        ],
+        [
+          "Session",
+          "Concept, pas une classe",
+          "epoch, mode, stream, model, base, samples, timers",
+          "start(), stop(), probeCamera()",
+          "Orchestration dans app.js"
+        ]
+      ]
+    },
+    {
+      "name": "Applications",
+      "headers": [
+        "Outil",
+        "Type",
+        "Utilisation",
+        "État / version",
+        "Limite"
+      ],
+      "widths": [
+        31,
+        26,
+        48,
+        57,
+        62
+      ],
+      "rows": [
+        [
+          "Orbbec Femto Bolt RGB",
+          "Matériel",
+          "Caméra physique",
+          "Connectée sur le Mac; RGB observé",
+          "Firmware, IR/depth et timing capteur non vérifiés"
+        ],
+        [
+          "macOS",
+          "Système hôte",
+          "Poste de stage",
+          "Safari + Python autorisé",
+          "Version exacte et configuration à relever"
+        ],
+        [
+          "Safari",
+          "Navigateur",
+          "Exécution live et UI",
+          "Suivi et calibration observés",
+          "Horloge de présentation expérimentale"
+        ],
+        [
+          "Python 3",
+          "Outil",
+          "Serveur loopback et build",
+          "python3 -m http.server 8000 --bind 127.0.0.1",
+          "Ne pas contourner Gatekeeper"
+        ],
+        [
+          "MediaPipe Tasks Vision",
+          "Bibliothèque 0.10.21",
+          "Landmarks en mode VIDEO/CPU",
+          "jsDelivr + modèle float16/1",
+          "Audit licence/modèle/traffic à finir"
+        ],
+        [
+          "JavaScript + HTML + CSS",
+          "Technologies",
+          "Application principale",
+          "src/ et DMS.html",
+          "Pas de serveur métier ni de connexion véhicule"
+        ],
+        [
+          "Node.js 22",
+          "Runtime de vérification",
+          "Tests unitaires et analyse JSON",
+          "CI et outils offline",
+          "Pas nécessaire pour lancer DMS.html"
+        ],
+        [
+          "Playwright / Chromium / ffmpeg",
+          "Test",
+          "Automatisation navigateur, vidéo de test",
+          "CI; landmarks et caméra simulés",
+          "Pas un test de précision réelle"
+        ],
+        [
+          "GitHub / Actions",
+          "Gestion versions / CI",
+          "Code, docs, PR et preuves",
+          "Même dépôt, main",
+          "CI ne certifie pas la sécurité"
+        ],
+        [
+          "Jira",
+          "Suivi",
+          "106 tickets; exigences, tests, epics",
+          "Source de vérité des statuts",
+          "Pas de synchronisation automatique dans Excel"
+        ],
+        [
+          "Excel",
+          "Suivi documentaire",
+          "Classeur et matrices",
+          "docs/stage/DMS_Suivi_Stage.xlsx",
+          "Actualiser depuis Jira; pas d'identifiants stockés"
+        ],
+        [
+          "QuickTime Player",
+          "Diagnostic ponctuel",
+          "Vérification aperçu caméra",
+          "Aperçu observé le 14/12",
+          "Non utilisé par le moteur"
+        ],
+        [
+          "VS Code / Terminal",
+          "Outils de développement",
+          "Édition et lancement local",
+          "Terminal Python sur Mac",
+          "Pas de privilèges administrateur nécessaires au chemin autorisé"
+        ]
+      ]
+    },
+    {
+      "name": "Interfaces",
+      "headers": [
+        "ID",
+        "Flux",
+        "Données",
+        "Unités",
+        "Contrat",
+        "Limite"
+      ],
+      "widths": [
+        13,
+        38,
+        48,
+        25,
+        57,
+        53
+      ],
+      "rows": [
+        [
+          "IF-01",
+          "Caméra → navigateur",
+          "MediaStream RGB / video",
+          "pixels, fps nominal",
+          "Permission; track live; pas audio",
+          "Données capteur non certifiées"
+        ],
+        [
+          "IF-02",
+          "Navigateur → horloge",
+          "metadata.mediaTime, presentedFrames, presentationTime, currentTime",
+          "s / ms / compteur",
+          "Monotone, doublons ignorés, fallback sticky",
+          "Pas horloge d'exposition"
+        ],
+        [
+          "IF-03",
+          "Horloge + vidéo → modèle",
+          "detectForVideo(video,stamp)",
+          "ms + pixels",
+          "Timestamp croissant",
+          "CPU, SDK externe"
+        ],
+        [
+          "IF-04",
+          "Modèle → géométrie",
+          "faceLandmarks, largeur, hauteur",
+          "x/y normalisés, px",
+          "1 visage, indices valides",
+          "Référence relative"
+        ],
+        [
+          "IF-05",
+          "Calibration → classification",
+          "features, base",
+          "ratios",
+          "Base stable; ambiguïté UNKNOWN",
+          "Pas de direction absolue"
+        ],
+        [
+          "IF-06",
+          "Classification → Engine",
+          "obs,t",
+          "label + ms",
+          "Intervalle ≤350 ms pour preuve continue",
+          "Source identifiée"
+        ],
+        [
+          "IF-07",
+          "Vitesse → Engine",
+          "{kmh,atMs} ou null",
+          "km/h, ms",
+          "0–350; fraîcheur ≤500 ms",
+          "Pas de vitesse réelle"
+        ],
+        [
+          "IF-08",
+          "Engine → IHM",
+          "Decision",
+          "état, ms, seuils",
+          "Avertissement distinct de l'état",
+          "Règles provisoires"
+        ],
+        [
+          "IF-09",
+          "IHM → export",
+          "Event[], calibration, observationMetrics,pipelineMetrics",
+          "UTC / ms / JSON",
+          "100 transitions; aucun pixel",
+          "Pas de vérité terrain"
+        ],
+        [
+          "IF-10",
+          "Annotations → évaluateur",
+          "dms-labelled-bench-1",
+          "ms, catégories, couverture",
+          "Indépendantes; partition complète",
+          "Aucun dataset réel fourni"
+        ]
+      ]
+    },
+    {
+      "name": "Risques",
+      "headers": [
+        "ID",
+        "Risque",
+        "Cause",
+        "Impact",
+        "Action",
+        "Statut"
+      ],
+      "widths": [
+        12,
+        39,
+        50,
+        16,
+        64,
+        19
+      ],
+      "rows": [
+        [
+          "K01",
+          "Mauvaise référence avant",
+          "Calibration stable mais hors axe acceptée",
+          "Élevé",
+          "Consigne + référence indépendante; TC-21",
+          "Ouvert"
+        ],
+        [
+          "K02",
+          "Latence capteur inconnue",
+          "Fallback de présentation Safari",
+          "Élevé",
+          "Benchmark indépendant; TC-11",
+          "Ouvert"
+        ],
+        [
+          "K03",
+          "UNKNOWN / fausses alertes",
+          "Géométrie, éclairage, occlusion",
+          "Élevé",
+          "Mesurer avec annotations indépendantes",
+          "Ouvert"
+        ],
+        [
+          "K04",
+          "Vitesse non mesurée",
+          "Seulement simulée ou indisponible",
+          "Moyen",
+          "Étiqueter provenance; R17 non réalisé",
+          "Ouvert"
+        ],
+        [
+          "K05",
+          "Blocage du thread principal",
+          "Watchdog JS non indépendant",
+          "Élevé",
+          "R23 à revoir; aucune conduite réelle",
+          "Ouvert"
+        ],
+        [
+          "K06",
+          "Dépendances externes",
+          "Licence, réseau, stockage non audités",
+          "Moyen",
+          "Consentement + revue TC-22",
+          "Ouvert"
+        ],
+        [
+          "K07",
+          "Coupure/variation flux",
+          "Calibrage perdu / timestamps anormaux",
+          "Moyen",
+          "Invalidation résolution et watchdog; TC-20",
+          "Partiel"
+        ],
+        [
+          "K08",
+          "Fausses conclusions de tests",
+          "Tests synthétiques ≠ précision réelle",
+          "Élevé",
+          "Distinguer preuve logicielle, physique et approbation",
+          "Ouvert"
+        ],
+        [
+          "K09",
+          "Données de stage publiques",
+          "Dépôt GitHub public",
+          "Élevé",
+          "Aucune image, identité, URL Jira privée ni document confidentiel",
+          "Surveiller"
+        ]
+      ]
+    },
+    {
+      "name": "GitHub",
+      "headers": [
+        "Référence",
+        "Objet",
+        "État",
+        "SHA fusion / référence",
+        "Source publique"
+      ],
+      "widths": [
+        20,
+        55,
+        23,
+        48,
+        80
+      ],
+      "rows": [
+        [
+          "PR #17",
+          "Mesure de performance",
+          "Fusionnée, CI PR verte",
+          "2c1743fcefab68f4c9cdc97d327e2038ca92f104",
+          "https://github.com/chadown62-glitch/dms/pull/17"
+        ],
+        [
+          "PR #18",
+          "Évaluation annotée",
+          "Fusionnée, CI PR verte",
+          "66a1a775416fc2861b4a9544aa5ce7d8d5a209cc",
+          "https://github.com/chadown62-glitch/dms/pull/18"
+        ],
+        [
+          "PR #19",
+          "Démonstration de stage",
+          "Fusionnée, CI PR verte",
+          "9e7ea6a0bd45fc49a38271fa32dc2fa01dc0855e",
+          "https://github.com/chadown62-glitch/dms/pull/19"
+        ],
+        [
+          "main",
+          "Référence logicielle",
+          "CI intégrée en cours au relevé",
+          "66a1a775416fc2861b4a9544aa5ce7d8d5a209cc",
+          "https://github.com/chadown62-glitch/dms/actions/runs/49501415058"
+        ]
+      ]
+    },
+    {
+      "name": "Journal",
+      "headers": [
+        "Date",
+        "Jalon",
+        "Résultat",
+        "Limite / prochaine action"
+      ],
+      "widths": [
+        18,
+        38,
+        63,
+        64
+      ],
+      "rows": [
+        [
+          "14/12/2026",
+          "Premier essai physique",
+          "13:49 échec initial; 14:26 suivi facial live réussi",
+          "Horloge de présentation, pas exposition"
+        ],
+        [
+          "14/12/2026",
+          "Calibration",
+          "51 échantillons, 2021 ms; opérateur confirme",
+          "Répétabilité et vérité terrain ouvertes"
+        ],
+        [
+          "14/12/2026",
+          "Sprint A.1",
+          "3/3 tickets, 2 PR intégrées",
+          "Consolidation logicielle"
+        ],
+        [
+          "14/12/2026",
+          "Robustesse",
+          "69 tests JS sur baseline 9063397d; PR #14–16 intégrées",
+          "Mesures physiques ouvertes"
+        ],
+        [
+          "15/12/2026",
+          "Intégration",
+          "PR #17, #18, #19 fusionnées",
+          "CI de main selon onglet GitHub"
+        ],
+        [
+          "15/12/2026",
+          "Documentation stage",
+          "43/106 tickets; classeur, UML, matrice et inventaire",
+          "Snapshot, non synchronisation automatique"
+        ]
+      ]
+    },
+    {
+      "name": "Sources",
+      "headers": [
+        "Source",
+        "Référence",
+        "Usage"
+      ],
+      "widths": [
+        35,
+        95,
+        67
+      ],
+      "rows": [
+        [
+          "Dépôt GitHub",
+          "https://github.com/chadown62-glitch/dms/tree/66a1a775416fc2861b4a9544aa5ce7d8d5a209cc",
+          "Baseline logicielle"
+        ],
+        [
+          "REQUIREMENTS.md",
+          "https://github.com/chadown62-glitch/dms/blob/66a1a775416fc2861b4a9544aa5ce7d8d5a209cc/docs/REQUIREMENTS.md",
+          "Source technique"
+        ],
+        [
+          "PROPOSED_GAPS_REVIEW.md",
+          "https://github.com/chadown62-glitch/dms/blob/66a1a775416fc2861b4a9544aa5ce7d8d5a209cc/docs/PROPOSED_GAPS_REVIEW.md",
+          "Source technique"
+        ],
+        [
+          "TRACEABILITY.md",
+          "https://github.com/chadown62-glitch/dms/blob/66a1a775416fc2861b4a9544aa5ce7d8d5a209cc/docs/TRACEABILITY.md",
+          "Source technique"
+        ],
+        [
+          "VERIFICATION_REVIEW_2026-12-14.md",
+          "https://github.com/chadown62-glitch/dms/blob/66a1a775416fc2861b4a9544aa5ce7d8d5a209cc/docs/VERIFICATION_REVIEW_2026-12-14.md",
+          "Source technique"
+        ],
+        [
+          "INTERNSHIP_DEMO.md",
+          "https://github.com/chadown62-glitch/dms/blob/66a1a775416fc2861b4a9544aa5ce7d8d5a209cc/docs/INTERNSHIP_DEMO.md",
+          "Source technique"
+        ],
+        [
+          "PERFORMANCE_COMMISSIONING.md",
+          "https://github.com/chadown62-glitch/dms/blob/66a1a775416fc2861b4a9544aa5ce7d8d5a209cc/docs/PERFORMANCE_COMMISSIONING.md",
+          "Source technique"
+        ],
+        [
+          "LABELLED_EVALUATION.md",
+          "https://github.com/chadown62-glitch/dms/blob/66a1a775416fc2861b4a9544aa5ce7d8d5a209cc/docs/LABELLED_EVALUATION.md",
+          "Source technique"
+        ],
+        [
+          "Jira",
+          "Projet SCRUM, relevé du 15/12/2026",
+          "106 tickets; URL privée et identité non publiées"
+        ]
+      ]
+    }
+  ]
+}
