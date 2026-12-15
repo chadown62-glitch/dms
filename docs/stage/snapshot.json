@@ -214,6 +214,11 @@
           "Résolution LAB — deux matrices",
           "18/18 contrôles portrait PASS; 480 candidat",
           "Natif 20,37 / 14,03 FPS; 480 29,66 / 25,36 FPS; 360 29,70 / 23,52 FPS. 480 p95 21,4 / 28,6 ms; 0% UNKNOWN calibré sur portrait uniquement."
+        ],
+        [
+          "480 px — troisième matrice et robustesse",
+          "9/9 contrôles portrait; stress, occultation, multivisage PASS",
+          "Run 49554057751: natif 27,19 FPS/29,6 ms; 480 29,11/19,0; 360 28,92/18,5. GPU/AUTO 0/3; CI globale en échec. Pas de validation physique."
         ]
       ]
     },
@@ -4023,6 +4028,13 @@
           "Ouverte; 18 contrôles portrait réels, nouveau stress 480 en attente",
           "c0368b8ee45e635314da9d2d063db510517d2046",
           "https://github.com/chadown62-glitch/dms/pull/29"
+        ],
+        [
+          "PR #29 it. 16",
+          "Garde-fou inférence périmée et preuves 480 px",
+          "Ouverte; CI précédente labo partiellement réussie; nouvelle révision en attente",
+          "4c0dd6bc2ebe3c5e3c69b41c24540d027c0287f9",
+          "https://github.com/chadown62-glitch/dms/pull/29"
         ]
       ]
     },
@@ -4196,6 +4208,12 @@
           "PR #29 itérations 14–15",
           "111/111 tests cœur+pipeline V8; retour spatial incohérent corrigé; 18/18 contrôles résolution réels réussis",
           "480 prioritaire, natif par défaut. Stress, occultation et multivisage 480 ajoutés; CI et validation physique ouvertes."
+        ],
+        [
+          "15/12/2026",
+          "PR #29 itération 16",
+          "112/112 tests cœur+pipeline V8; rejet inférence périmée; trois matrices résolution 27/27 contrôles portrait",
+          "Contrôles 480 réels sur photo transformée réussis. CI nouvelle révision et corrélation cible ouvertes."
         ]
       ]
     },
@@ -4510,6 +4528,14 @@
           "Comparer signature éphémère au dernier visage suivi après perte; invalider si incohérent",
           "4 tests ciblés, 3 échecs baseline; 111 tests V8 réussis",
           "Candidat, pas de reconnaissance d'identité"
+        ],
+        [
+          "D12",
+          "Inférence synchrone bloquante retourne un résultat périmé",
+          "Décision/calibration à partir d'une image ancienne malgré watchdog bloqué",
+          "Rejeter au-delà de 350 ms, FAULT et UNKNOWN explicites, préserver alertes, réinitialiser calibration",
+          "Test limite + deux scénarios navigateur ajoutés; 112 tests V8 passent",
+          "Candidat, pas de mesure d'âge capteur ni qualification matérielle"
         ]
       ]
     },
