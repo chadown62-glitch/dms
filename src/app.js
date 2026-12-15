@@ -173,7 +173,7 @@ async function start(kind,file){stop();const id=epoch;calibrationSummary=null;ob
   overlayWasDrawn=drawOverlay;
   if(drawOverlay){ctx.fillStyle='#51e4c4';ctx.beginPath();for(const p of face){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const x=p.x*canvas.width,y=p.y*canvas.height;ctx.moveTo(x+1.3,y);ctx.arc(x,y,1.3,0,Math.PI*2);}ctx.fill();}
   if(samples){
-   const observation=samples.update(f,media,selectedCount);
+   const observation=samples.update(f,media,selectedCount,DMS.spatialSignature(face));
    calibrationSummary=samples.snapshot();
    $('calibrationReport').textContent=JSON.stringify(calibrationSummary);
    if(observation.base){base=observation.base;samples=null;status('Calibration completed. Off-center visual proxy active.');}

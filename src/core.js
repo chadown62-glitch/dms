@@ -81,6 +81,19 @@ function hasSpatialFace(lm){
  const a=lm?.[234],b=lm?.[454];
  return !!a&&!!b&&[a,b].every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1)&&Math.hypot(a.x-b.x,a.y-b.y)>=.08;
 }
+// Ephemeral spatial evidence, not identity recognition. Only used to
+// decide whether rejected calibration samples require discarding a window.
+function spatialSignature(lm){
+ const p=[lm?.[234],lm?.[454],lm?.[10],lm?.[152]];
+ if(p.some(v=>!v||!Number.isFinite(v.x)||!Number.isFinite(v.y)||v.x<0||v.x>1||v.y<0||v.y>1))return null;
+ const x=Math.min(...p.map(v=>v.x)),X=Math.max(...p.map(v=>v.x)),y=Math.min(...p.map(v=>v.y)),Y=Math.max(...p.map(v=>v.y));
+ const w=X-x,h=Y-y;
+ return w>=.10&&h>=.10?{x:(x+X)/2,y:(y+Y)/2,w,h}:null;
+}
+function spatiallyConsistent(a,b){
+ if(!a||!b||[a,b].some(s=>!['x','y','w','h'].every(k=>Number.isFinite(s[k]))||s.w<.10||s.h<.10||s.w>1||s.h>1||s.x<s.w/2||s.x>1-s.w/2||s.y<s.h/2||s.y>1-s.h/2))return false;
+ return Math.abs(a.x-b.x)<=.20*Math.min(a.w,b.w)&&Math.abs(a.y-b.y)<=.20*Math.min(a.h,b.h)&&Math.min(a.w,b.w)/Math.max(a.w,b.w)>=.8&&Math.min(a.h,b.h)/Math.max(a.h,b.h)>=.8;
+}
 // All geometry in pixel-equivalent coordinates; ratios are calibrated proxies, not physical gaze angles.
 function features(lm,w,h){
  if(!Array.isArray(lm)||lm.length<478||!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return null;
@@ -121,15 +134,18 @@ function calibrate(samples){
 // Short rejected observations add neither samples nor valid duration. A long interruption
 // or insufficient quality starts a new window. Never calibrate across a stream fault.
 class CalibrationWindow {
- constructor(){this.counts={accepted:0,blinkOrOcclusion:0,invalidGeometry:0,eyeAlignment:0,unstable:0,noFace:0,multipleFaces:0,resets:0};this.reset();}
- reset(){this.items=[];this.validMs=0;this.last=null;this.lastGood=null;this.previousGood=false;this.rejected=0;this.started=null;this.low={};this.high={};}
+ constructor(){this.counts={accepted:0,blinkOrOcclusion:0,invalidGeometry:0,eyeAlignment:0,unstable:0,noFace:0,multipleFaces:0,spatialBreaks:0,briefGeometryRejects:0,resets:0};this.reset();}
+ reset(){this.items=[];this.validMs=0;this.last=null;this.lastGood=null;this.previousGood=false;this.rejected=0;this.started=null;this.low={};this.high={};this.spatialAnchor=null;}
  restart(){this.counts.resets++;this.reset();}
  snapshot(){return {validSamples:this.items.length,validMs:Math.round(this.validMs),windowRejected:this.rejected,...this.counts};}
- update(f,t,faceCount=1){
+ update(f,t,faceCount=1,spatial=null){
   if(!Number.isFinite(t)||t<0||(this.last!==null&&(t<=this.last||t-this.last>DEFAULTS.maxGapMs)))this.restart();
   if(!Number.isFinite(t)||t<0)return {reason:'Invalid calibration timestamp',base:null};
   if(this.started!==null&&t-this.started>10000)this.restart();
   this.last=t;
+  // Compare to last accepted geometry, never chain a series of invalid frames.
+  const consistent=spatiallyConsistent(this.spatialAnchor,spatial);
+  if(faceCount===1&&this.spatialAnchor&&!consistent){this.counts.spatialBreaks++;this.restart();this.last=t;}
   let kind=null,reason='';
   if(faceCount!==1){kind=faceCount>1?'multipleFaces':'noFace';reason=faceCount>1?'Multiple faces in monitoring area; select an unambiguous driver zone':'Exactly one visible face required';}
   else if(lidOnlyValid(f)){kind='blinkOrOcclusion';reason='Bilateral eyelid closure; iris unavailable';}
@@ -140,14 +156,17 @@ class CalibrationWindow {
   if(!kind&&this.items.length&&keys.some(k=>Math.max(this.high[k],f[k])-Math.min(this.low[k],f[k])>.07)){kind='unstable';reason='Unstable head or eye geometry';}
   if(kind){
    this.counts[kind]++;this.rejected++;this.previousGood=false;
-   // No-face/invalid geometry cannot be assumed to be the same person.
-   if(kind==='noFace'||kind==='multipleFaces'||kind==='invalidGeometry'||(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs)){if(this.items.length||this.started!==null)this.restart();else{this.rejected=0;this.previousGood=false;}this.last=t;}
+   // A short geometry-only rejection can preserve accepted samples only
+   // while spatial evidence stays consistent. No invalid frame or time is credited.
+   const briefGeometry=kind==='invalidGeometry'&&consistent&&this.lastGood!==null&&t-this.lastGood<=DEFAULTS.maxGapMs;
+   if(briefGeometry)this.counts.briefGeometryRejects++;
+   if(kind==='noFace'||kind==='multipleFaces'||(kind==='invalidGeometry'&&!briefGeometry)||(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs)){if(this.items.length||this.started!==null)this.restart();else{this.rejected=0;this.previousGood=false;}this.last=t;}
    return {reason,base:null};
   }
   if(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs){this.restart();this.last=t;}
   if(this.started===null)this.started=t;
   if(this.previousGood&&this.lastGood!==null)this.validMs+=t-this.lastGood;
-  this.previousGood=true;this.lastGood=t;
+  this.previousGood=true;this.lastGood=t;this.spatialAnchor=spatial?{...spatial}:null;
   for(const k of keys){this.low[k]=this.items.length?Math.min(this.low[k],f[k]):f[k];this.high[k]=this.items.length?Math.max(this.high[k],f[k]):f[k];}
   this.items.push({...f});this.counts.accepted++;
   // Do not cherry-pick a small fraction of a bad observation window.
@@ -253,5 +272,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);
