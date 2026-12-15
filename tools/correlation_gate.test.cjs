@@ -10,3 +10,7 @@ test('missing data and duplicate runs fail closed',()=>{let f=fixture();delete f
 test('false forward cannot be hidden',()=>{let f=fixture();f.pairs[1].live.falseForwardWhenUnobservable=1;a.equal(screen(f).verdict,'FAIL')});
 test('event denominator and missing onset cannot pass',()=>{let f=fixture();f.pairs.forEach(p=>p.kind='events');a.equal(screen(f).verdict,'BLOCKED')});
 test('one trial does not establish correlation',()=>{let f=fixture();f.pairs.pop();a.equal(screen(f).verdict,'BLOCKED')});
+
+test('zero avoidable UNKNOWN cannot contradict nominal total UNKNOWN',()=>{let f=fixture();f.pairs[0].live.unknownFraction=f.pairs[0].replay.unknownFraction=.01;a.equal(screen(f).verdict,'FAIL')});
+test('equally bad event performance is not acceptable',()=>{let f=fixture();f.eventAcceptance={reviewed:true,minRecall:.9,minPrecision:.9,minExpectedEvents:10};for(let p of f.pairs){p.kind='events';p.matchedOnsetErrorP95Ms=10;for(let s of [p.live,p.replay])Object.assign(s,{recall:.5,precision:.5,expectedEvents:20,warningOnsets:20})}a.equal(screen(f).verdict,'FAIL');delete f.eventAcceptance;a.equal(screen(f).verdict,'BLOCKED')});
+test('nominal and event repeats are not pooled',()=>{let f=fixture();f.pairs[0].kind='events';let r=screen(f);a.equal(r.verdict,'BLOCKED')});

@@ -18,7 +18,7 @@ function screen(report){
   if(fields.some(k=>typeof live[k]!=='string'||!live[k]||live[k]!==replay[k])){block('Unmatched commit/runtime/model/capture/window/config/platform/backend');continue;}
   if(!/^[a-f0-9]{40}$/.test(live.commit)||['runtimeDigest','modelDigest','captureDigest','configDigest','platformDigest'].some(k=>!/^[a-f0-9]{64}$/.test(live[k]))||!['CPU','GPU'].includes(live.backend)){block('Invalid version or digest');continue;}
   if(!finite(live.durationMs,60000,Infinity)||live.durationMs!==replay.durationMs){block('Matched evaluation window >=60 seconds required');continue;}
-  groups.set(condition,(groups.get(condition)||0)+1);
+  const group=condition+' / '+p.kind;groups.set(group,(groups.get(group)||0)+1);
   const compare=(k,margin,max=1)=>{if(!finite(live[k],0,max)||!finite(replay[k],0,max))block('Missing/invalid '+k);else if(Math.abs(live[k]-replay[k])>margin+1e-10)fail(k+' exceeds paired margin');};
   compare('unknownFraction',.02);compare('unobservedFraction',.01);
   compare('callbackP95Ms',10,Infinity);
@@ -26,9 +26,13 @@ function screen(report){
   if(finite(live.callbackP95Ms,0,Infinity)&&live.callbackP95Ms>=33)fail('Physical processing p95 >=33 ms');
   for(const s of [live,replay])for(const k of ['missedCritical','falseForwardWhenUnobservable']){if(!Number.isSafeInteger(s[k])||s[k]<0)block('Missing/invalid '+k);else if(s[k]>0)fail(s.source+' '+k);}
   if(p.kind==='nominal'){
-   for(const s of [live,replay]){if(!finite(s.avoidableUnknownFraction,0,1)||!finite(s.unobservedFraction,0,1))block('Nominal coverage missing');else if(s.avoidableUnknownFraction>0||s.unobservedFraction>0)fail(s.source+' nominal UNKNOWN or gap');}
+   for(const s of [live,replay]){if(!finite(s.avoidableUnknownFraction,0,1)||!finite(s.unobservedFraction,0,1))block('Nominal coverage missing');else if(s.avoidableUnknownFraction>0||s.unknownFraction>0||s.unobservedFraction>0)fail(s.source+' nominal UNKNOWN or gap');}
   }else{
    compare('recall',.05);compare('precision',.05);
+   // Absolute accuracy thresholds are an explicit independently approved input, never invented.
+   const policy=report.eventAcceptance;
+   if(policy?.reviewed!==true||!finite(policy.minRecall,0,1)||!finite(policy.minPrecision,0,1)||!Number.isSafeInteger(policy.minExpectedEvents)||policy.minExpectedEvents<1)block('Approved absolute event acceptance policy required');
+   else for(const s of [live,replay]){if(!finite(s.recall,0,1)||!finite(s.precision,0,1)||s.expectedEvents<policy.minExpectedEvents)block('Insufficient event evidence for reviewed policy');else if(s.recall<policy.minRecall||s.precision<policy.minPrecision)fail(s.source+' below reviewed absolute accuracy target');}
    for(const s of [live,replay])if(!Number.isSafeInteger(s.expectedEvents)||s.expectedEvents<1||!Number.isSafeInteger(s.warningOnsets)||s.warningOnsets<1)block('Undefined event denominator');
    if(!finite(p.matchedOnsetErrorP95Ms,0,Infinity))block('Missing matched onset error');else if(p.matchedOnsetErrorP95Ms>100)fail('Paired onset error p95 >100 ms');
   }
