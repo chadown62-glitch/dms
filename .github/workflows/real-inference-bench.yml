@@ -8,6 +8,8 @@ on:
       - 'tools/real_video_bench.py'
       - 'tools/real_video_bench_test.py'
       - 'tools/generate_portrait_control.py'
+      - 'tools/generate_portrait_stress.py'
+      - 'tools/summarize_portrait_stress*.cjs'
       - 'tools/correlation_gate*.cjs'
       - 'tools/score_video_trace*.cjs'
       - 'docs/PHYSICAL_CORRELATION_GATE.md'
@@ -27,7 +29,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tools/correlation_gate.test.cjs tools/score_video_trace.test.cjs
+      - run: node --test tools/correlation_gate.test.cjs tools/score_video_trace.test.cjs tools/summarize_portrait_stress.test.cjs
       - run: python -m unittest discover -s tools -p real_video_bench_test.py
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
@@ -47,6 +49,11 @@ jobs:
           python tools/generate_portrait_control.py --occlusion --output /tmp/occlusion.webm
           python tools/real_video_bench.py --video /tmp/occlusion.webm --mode replay --backend CPU --seconds 11 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-occlusion.json --trace-output /tmp/dms-occlusion-trace.json
           node tools/check_occlusion_control.cjs /tmp/dms-occlusion-trace.json
+      - name: Actual MediaPipe deterministic translation, roll, light and scale stress
+        run: |
+          python tools/generate_portrait_stress.py --output /tmp/stress.webm
+          python tools/real_video_bench.py --video /tmp/stress.webm --mode replay --backend CPU --seconds 29 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-stress.json --trace-output /tmp/dms-stress-trace.json
+          node tools/summarize_portrait_stress.cjs /tmp/dms-stress-trace.json
       - name: Actual MediaPipe virtual camera, CPU, face-free control
         if: always()
         run: python tools/real_video_bench.py --video /tmp/negative.webm --mode virtual-camera --backend CPU --seconds 7 --calibrate-at 0 --negative-control --authorized-input --allow-external-runtime --output /tmp/dms-virtual.json
