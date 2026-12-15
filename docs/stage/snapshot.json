@@ -1,7 +1,7 @@
 {
   "schema": "dms-stage-tracker-1",
   "asOf": "2026-12-15",
-  "sourceCommit": "790d4a52975ad3c96f7bf10067520befff37416d",
+  "sourceCommit": "8fd603362ce98ebe4e7d9a679a0b1c4417076f79",
   "sheets": [
     {
       "name": "Pilotage",
@@ -23,8 +23,8 @@
         ],
         [
           "Référence logicielle",
-          "790d4a52975ad3c96f7bf10067520befff37416d",
-          "PR #25 fusionnée, 5/5 CI PR et push verts; SHA de l'essai Mac non confirmé."
+          "8fd603362ce98ebe4e7d9a679a0b1c4417076f79",
+          "Main intégré PR #26; PR #27 candidat c1c9e88, 5/5 CI PR + push verts avant mise à jour documentaire; non fusionné."
         ],
         [
           "Tickets total",
@@ -46,7 +46,7 @@
           "En cours",
           {
             "f": "COUNTIF(Jira!C2:C107,\"En cours\")",
-            "v": 16
+            "v": 40
           },
           "Statut Jira."
         ],
@@ -54,7 +54,7 @@
           "À faire",
           {
             "f": "COUNTIF(Jira!C2:C107,\"À faire\")",
-            "v": 43
+            "v": 19
           },
           "Statut Jira."
         ],
@@ -169,6 +169,16 @@
           "Mac export — UNKNOWN",
           "93,44 % du temps observé",
           "47,667 s / 51,016 s; 837 observations calibration requise; 25,28 FPS; p95 traitement 39 ms. Pas de vérité terrain."
+        ],
+        [
+          "ASPICE 4.1",
+          "Alignement documentaire",
+          "16 R baseline en cours, R17 à faire, 7 propositions à faire. Aucune approbation formelle."
+        ],
+        [
+          "Mac export #4",
+          "31,22 % UNKNOWN global; 6,29 % calibré",
+          "18,99 FPS; p95 traitement 63 ms; pas de vérité terrain, GPU non mesuré."
         ]
       ]
     },
@@ -241,7 +251,7 @@
         [
           "SCRUM-6",
           "EP-02 — DMS Camera and hardware integration",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "p0",
@@ -250,7 +260,7 @@
         [
           "SCRUM-7",
           "EP-03 — DMS Driver perception",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "p0",
@@ -277,7 +287,7 @@
         [
           "SCRUM-10",
           "EP-06 — DMS Human-machine interface",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "p1",
@@ -295,7 +305,7 @@
         [
           "SCRUM-12",
           "EP-08 — DMS Privacy, deployment and documentation",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "p1",
@@ -313,7 +323,7 @@
         [
           "SCRUM-14",
           "US-01.2 — Review and approve requirements baseline",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "p0",
@@ -574,7 +584,7 @@
         [
           "SCRUM-43",
           "US-07.3 — Performance testing",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-11",
           "p0",
@@ -691,7 +701,7 @@
         [
           "SCRUM-56",
           "R01 — Interchangeable input sources",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -700,7 +710,7 @@
         [
           "SCRUM-57",
           "R02 — Sustained distraction warning",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -709,7 +719,7 @@
         [
           "SCRUM-58",
           "R03 — Cumulative distraction warning",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -718,7 +728,7 @@
         [
           "SCRUM-59",
           "R04 — Prolonged eye closure",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -727,7 +737,7 @@
         [
           "SCRUM-60",
           "R05 — Unknown observation and timestamp faults",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -736,7 +746,7 @@
         [
           "SCRUM-61",
           "R06 — Frame timing and stream stalls",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -745,7 +755,7 @@
         [
           "SCRUM-62",
           "R07 — Warning retention and recovery",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -754,7 +764,7 @@
         [
           "SCRUM-63",
           "R08 — Stable calibration",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -763,7 +773,7 @@
         [
           "SCRUM-64",
           "R09 — Local privacy and download consent",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -772,7 +782,7 @@
         [
           "SCRUM-65",
           "R10 — Readable state and export",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -781,7 +791,7 @@
         [
           "SCRUM-66",
           "R11 — Pipeline performance",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -790,7 +800,7 @@
         [
           "SCRUM-67",
           "R12 — Detection quality metrics",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -799,7 +809,7 @@
         [
           "SCRUM-68",
           "R13 — Non-increasing speed-dependent thresholds",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -808,7 +818,7 @@
         [
           "SCRUM-69",
           "R14 — Preserve distraction evidence during speed changes",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -817,7 +827,7 @@
         [
           "SCRUM-70",
           "R15 — Invalid or stale vehicle speed",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -826,7 +836,7 @@
         [
           "SCRUM-71",
           "R16 — Speed provenance and effective limits",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-5",
           "",
@@ -934,7 +944,7 @@
         [
           "SCRUM-83",
           "TC-11 — Target-platform throughput and latency benchmark",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-43",
           "",
@@ -1033,7 +1043,7 @@
         [
           "SCRUM-94",
           "TC-22 — External runtime privacy and dependency review",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-41",
           "",
@@ -1185,7 +1195,7 @@
           "UI simulation/export; physical camera/video integration",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B2,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "SCRUM-18 terminé pour le dossier de connexion RGB et le fallback documenté. Femto Bolt RGB 640×480 nominal 30fps observé; qualification physique complète TC-18 ouverte. PR #23 contrôle le nombre et l'état initial des pistes.",
           "Integration / bench operator",
@@ -1200,7 +1210,7 @@
           "Exact boundary tests across sample rates",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B3,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Boundary and sample-rate tests pass; policy approval open.",
           "Decision IVV",
@@ -1215,7 +1225,7 @@
           "Repeated glances, window expiry",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B4,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Rolling expiry and partial clipping pass; policy approval open.",
           "Decision IVV",
@@ -1230,7 +1240,7 @@
           "Synthetic scenarios; real perception evaluation pending",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B5,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Synthetic closure/blink pass; actual model accuracy open.",
           "Perception IVV",
@@ -1245,7 +1255,7 @@
           "Core and UI tests",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B6,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "PR #23 : ratios géométriques impossibles rejetés avant le contrôle de continuité, tests géométriques et navigateur verts. Fuzz 20 000 cas, 0 violation de domaine; pas de mesure d'exactitude réelle.",
           "Fault IVV",
@@ -1260,7 +1270,7 @@
           "Core gap test; hardware disconnect/stall scenarios",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B7,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "PR #23 : vérification d'une piste vidéo live non mutée à l'acquisition; quatre formes de flux invalides rejetées. Surveillance du flux et récupération testées en simulation; contenu figé et physique ouverts.",
           "Integration / bench operator",
@@ -1275,7 +1285,7 @@
           "Recovery tests",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B8,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "500 ms recovery and warning retention pass in session; policy approval open.",
           "Decision IVV",
@@ -1290,7 +1300,7 @@
           "Synthetic feature unit tests; real camera calibration",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B9,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "PR #23 : perte prolongée pendant la calibration redémarre la fenêtre sans annuler la demande; référence terminée invalidée en cas de géométrie invalide prolongée. Rejeu 21 observations / 2000 ms; CI verte. Retest physique requis.",
           "Perception IVV / bench operator",
@@ -1305,7 +1315,7 @@
           "UI network request test offline; review external code",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B10,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Offline network consent CI pass; third-party live code/traffic and consent governance open.",
           "Privacy reviewer",
@@ -1320,7 +1330,7 @@
           "Chromium harness",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B11,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "PR #21 : 15/15 scénarios navigateur, export et reset, CI complète verte. PR #20 provenance session; pas de nouvelle acceptation physique.",
           "HMI IVV",
@@ -1335,7 +1345,7 @@
           "Hardware benchmark",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B12,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué.",
           "Bench performance IVV",
@@ -1350,7 +1360,7 @@
           "Independent annotated dataset + real stationary participants",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B13,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Évaluateur annoté intégré (#18), CI verte avant fusion; aucun jeu réel.",
           "Independent perception IVV",
@@ -1365,7 +1375,7 @@
           "Speed profile and boundary tests",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B14,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "All four limits independently monotonic at 3501 samples and nine anchors.",
           "Decision IVV",
@@ -1380,7 +1390,7 @@
           "Acceleration, deceleration and randomized tests",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B15,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Randomized independent oracle 100000 transitions; dynamic threshold pass.",
           "Decision IVV",
@@ -1395,7 +1405,7 @@
           "Invalid and stale input tests",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B16,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Fallback vitesse indisponible, affichage des quatre seuils validé par PR #21; politique provisoire.",
           "Fault IVV",
@@ -1410,7 +1420,7 @@
           "Speed UI and JSON export tests",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B17,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "SCRUM-39 terminé (HMI du prototype); PR #21 : 28/28 valeurs des quatre seuils, CI navigateur verte. Vitesse mesurée explicitement non connectée; R17 ouvert.",
           "HMI IVV",
@@ -1588,7 +1598,7 @@
           "SCRUM-18 terminé pour le dossier de connexion RGB et le fallback documenté. Femto Bolt RGB 640×480 nominal 30fps observé; qualification physique complète TC-18 ouverte. PR #23 contrôle le nombre et l'état initial des pistes.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B2,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1611,7 +1621,7 @@
           "Boundary and sample-rate tests pass; policy approval open.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B3,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1634,7 +1644,7 @@
           "Rolling expiry and partial clipping pass; policy approval open.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B4,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1657,7 +1667,7 @@
           "Synthetic closure/blink pass; actual model accuracy open.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B5,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1680,7 +1690,7 @@
           "PR #23 : ratios géométriques impossibles rejetés avant le contrôle de continuité, tests géométriques et navigateur verts. Fuzz 20 000 cas, 0 violation de domaine; pas de mesure d'exactitude réelle.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B6,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1703,7 +1713,7 @@
           "PR #23 : vérification d'une piste vidéo live non mutée à l'acquisition; quatre formes de flux invalides rejetées. Surveillance du flux et récupération testées en simulation; contenu figé et physique ouverts.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B7,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1726,7 +1736,7 @@
           "500 ms recovery and warning retention pass in session; policy approval open.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B8,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1749,7 +1759,7 @@
           "PR #23 : perte prolongée pendant la calibration redémarre la fenêtre sans annuler la demande; référence terminée invalidée en cas de géométrie invalide prolongée. Rejeu 21 observations / 2000 ms; CI verte. Retest physique requis.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B9,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1772,7 +1782,7 @@
           "Offline network consent CI pass; third-party live code/traffic and consent governance open.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B10,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1795,14 +1805,14 @@
           "PR #21 : 15/15 scénarios navigateur, export et reset, CI complète verte. PR #20 provenance session; pas de nouvelle acceptation physique.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B11,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
         [
           "R11",
           "SCRUM-66",
-          "SCRUM-43 (À faire)",
+          "SCRUM-43 (En cours)",
           "SCRUM-43; SCRUM-45",
           "TC-11 / SCRUM-83",
           {
@@ -1818,7 +1828,7 @@
           "PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B12,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1841,7 +1851,7 @@
           "Évaluateur annoté intégré (#18), CI verte avant fusion; aucun jeu réel.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B13,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1864,7 +1874,7 @@
           "All four limits independently monotonic at 3501 samples and nine anchors.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B14,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1887,7 +1897,7 @@
           "Randomized independent oracle 100000 transitions; dynamic threshold pass.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B15,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1910,7 +1920,7 @@
           "Fallback vitesse indisponible, affichage des quatre seuils validé par PR #21; politique provisoire.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B16,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -1933,7 +1943,7 @@
           "SCRUM-39 terminé (HMI du prototype); PR #21 : 28/28 valeurs des quatre seuils, CI navigateur verte. Vitesse mesurée explicitement non connectée; R17 ouvert.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B17,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
           "Approbation non établie"
         ],
@@ -2283,9 +2293,9 @@
           "R11",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B12,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
-          "NON VALIDÉ",
+          "Mesure partielle : 18,99 FPS, p95 traitement 63 ms ; capture-résultat non mesurée",
           "On approved target with real camera and real inference model, measure FPS and per-frame capture-to-result latency under representative conditions; record hardware, resolution, sample counts and percentiles.",
           "Compare measured throughput and latency with provisional 30 FPS and <=100 ms targets; document failures and benchmark conditions."
         ],
@@ -2426,9 +2436,9 @@
           "R09",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B23,Jira!$A$2:$A$107,0))",
-            "v": "À faire"
+            "v": "En cours"
           },
-          "NON VALIDÉ",
+          "Revue statique engagée ; trafic réel et licences à revoir",
           "Inspect dependency loading, approved external requests, network traffic and storage in actual live mode; review data retention and licenses.",
           "No intentional image upload/storage by default; downloads explicitly consented; limitations documented and reviewed."
         ],
@@ -3170,7 +3180,7 @@
           },
           {
             "f": "Tests!E12",
-            "v": "À faire"
+            "v": "En cours"
           },
           {
             "f": "Tests!E13",
@@ -3214,7 +3224,7 @@
           },
           {
             "f": "Tests!E23",
-            "v": "À faire"
+            "v": "En cours"
           },
           {
             "f": "Tests!E24",
@@ -4048,6 +4058,18 @@
           "Analyse export Mac et fiabilité",
           "307 resets déclarés; 1210/1295 UNKNOWN; candidat zone et continuité bornée",
           "Validation physique indépendante requise; pas de modification des seuils d'alerte."
+        ],
+        [
+          "15/12/2026",
+          "Revue exigences / ASPICE 4.1",
+          "24 transitions Jira vers En cours; 47 terminés / 40 en cours / 19 à faire",
+          "Exigences et politiques à approuver; critères utilisateur candidats."
+        ],
+        [
+          "15/12/2026",
+          "PR #27",
+          "CI exacte c1c9e88 5/5 PR et push verts",
+          "Candidat non fusionné; validation physique et nouvelle CI documentaire requises."
         ]
       ]
     },
@@ -4158,6 +4180,11 @@
           "Essai physique Mac",
           "docs/MAC_PHYSICAL_SMOKE_2026-12-15.md",
           "Compte rendu opérateur non indépendant, 12/12 déclarés PASS"
+        ],
+        [
+          "Dossier ASPICE 4.1",
+          "docs/ASPICE_REQUIREMENTS_PLAN.md",
+          "Exigences système, allocations SWE proposées, cycle V, statuts et preuves."
         ]
       ]
     },
