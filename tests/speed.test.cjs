@@ -49,3 +49,18 @@ test('R13: independently specified anchors, interpolation and upper clamp for al
  assert.equal(missing.speedStatus,'UNAVAILABLE');
  assert.deepEqual([missing.potentialMs,missing.warningMs,missing.criticalMs,missing.cumulativeLimitMs],[1000,1500,2500,2500]);
 });
+
+test('continuous identical-speed evidence compacts without losing rolling duration',()=>{
+ const e=new Engine();let r;for(let t=0;t<=20000;t+=10)r=step(e,'away',t,50);
+ assert.equal(e.intervals.length,1);assert.equal(r.cumulativeMs,10000);assert.equal(r.awayMs,20000);
+ for(let t=20010;t<=25000;t+=10)r=step(e,'forward',t,50);
+ assert.equal(r.cumulativeMs,5000);
+});
+test('compaction retains speed history and observation gaps',()=>{
+ const e=new Engine();let r;
+ for(let t=0;t<=1000;t+=100)r=step(e,'away',t,50);
+ r=step(e,'away',1100,130);r=step(e,'away',1200,50);
+ assert.equal(e.intervals.length,2);assert.equal(e.intervals[0][2],1);assert.equal(e.intervals[1][2],.5);
+ r=step(e,'unknown',1300,50);r=step(e,'away',1400,50);r=step(e,'away',1500,50);
+ assert.equal(e.intervals.length,3);assert.equal(r.cumulativeMs,1300);assert.equal(r.cumulativeLimitMs,2500);
+});

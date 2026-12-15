@@ -37,7 +37,13 @@ class Engine {
   }
   // Only count consecutive verified observations, merging equivalent off-center labels.
   if(g==='away')this.episodeFactor=prev==='away'?Math.min(this.episodeFactor??this.speed.factor,this.speed.factor):this.speed.factor;else this.episodeFactor=null;
-  if(g===prev){this.run+=dt;if(g==='away')this.intervals.push([t-dt,t,this.episodeFactor]);}else this.run=0;
+  if(g===prev){this.run+=dt;if(g==='away'){
+   // Compact only contiguous evidence with identical historical speed limits.
+   // Keep the boundary of every change in severity and every unobserved gap.
+   const lastInterval=this.intervals[this.intervals.length-1];
+   if(lastInterval&&lastInterval[1]===this.last&&lastInterval[2]===this.episodeFactor)lastInterval[1]=t;
+   else this.intervals.push([this.last,t,this.episodeFactor]);
+  }}else this.run=0;
   this.intervals=this.intervals.filter(([,b])=>b>t-c.windowMs);
   const cumulative=this.total(t);
   this.recovery=g==='forward'?(prev==='forward'?this.recovery+dt:0):0;
