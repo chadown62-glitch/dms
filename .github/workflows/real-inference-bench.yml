@@ -5,6 +5,9 @@ on:
       - 'src/**'
       - 'DMS.html'
       - 'tools/check_occlusion_control.cjs'
+      - 'tools/generate_multiface_control.py'
+      - 'tools/check_multiface_control*.cjs'
+      - 'tools/compare_backends.py'
       - 'tools/real_video_bench.py'
       - 'tools/real_video_bench_test.py'
       - 'tools/generate_portrait_control.py'
@@ -29,7 +32,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tools/correlation_gate.test.cjs tools/score_video_trace.test.cjs tools/summarize_portrait_stress.test.cjs
+      - run: node --test tools/correlation_gate.test.cjs tools/score_video_trace.test.cjs tools/summarize_portrait_stress.test.cjs tools/check_multiface_control.test.cjs
       - run: python -m unittest discover -s tools -p real_video_bench_test.py
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
@@ -54,6 +57,25 @@ jobs:
           python tools/generate_portrait_stress.py --output /tmp/stress.webm
           python tools/real_video_bench.py --video /tmp/stress.webm --mode replay --backend CPU --seconds 29 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-stress.json --trace-output /tmp/dms-stress-trace.json
           node tools/summarize_portrait_stress.cjs /tmp/dms-stress-trace.json
+      - name: Real-model multiple-face and spatial-zone control
+        run: |
+          python tools/generate_multiface_control.py --output /tmp/multiface.webm
+          python tools/real_video_bench.py --video /tmp/multiface.webm --mode replay --backend CPU --zone all --seconds 14.8 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-multi-all.json --trace-output /tmp/dms-multi-all-trace.json
+          python tools/real_video_bench.py --video /tmp/multiface.webm --mode replay --backend CPU --zone left --seconds 14.8 --calibrate-at 0 --authorized-input --allow-external-runtime --output /tmp/dms-multi-left.json --trace-output /tmp/dms-multi-left-trace.json
+          node tools/check_multiface_control.cjs /tmp/dms-multi-all-trace.json /tmp/dms-multi-left-trace.json
       - name: Actual MediaPipe virtual camera, CPU, face-free control
         if: always()
         run: python tools/real_video_bench.py --video /tmp/negative.webm --mode virtual-camera --backend CPU --seconds 7 --calibrate-at 0 --negative-control --authorized-input --allow-external-runtime --output /tmp/dms-virtual.json
+  backend-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0 scikit-image==0.26.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python tools/generate_portrait_control.py --output /tmp/backend-portrait.webm
+      - run: python tools/compare_backends.py --video /tmp/backend-portrait.webm --authorized-input --allow-external-runtime --output /tmp/backend-comparison.json
