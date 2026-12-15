@@ -14,3 +14,14 @@ jobs:
           node-version: '22'
       - run: node --check src/simulator_ui.js
       - run: node --test tests/simulator_core.test.cjs
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/simulator_browser_test.py
