@@ -116,7 +116,7 @@ def negative_control(report):
         raise ValueError("Insufficient negative-control observations")
     if any(obs.get("observations", {}).get(k, 0) for k in ("forward", "away", "closed")):
         raise ValueError("Face-free control produced a classified face observation")
-    if report["calibrationValidAtEnd"] or report.get("calibration", {}).get("validSamples", 0):
+    if report["calibrationValidAtEnd"] or (report.get("calibration") or {}).get("validSamples", 0):
         raise ValueError("Face-free control accepted calibration")
     report["verdict"] = "PASS_NO_FACE_CONTROL_ONLY"
 
@@ -132,6 +132,8 @@ def run(args):
     if not args.negative_control and args.calibrate_at + 3 >= min(duration, args.seconds):
         raise ValueError("Provide at least 3 seconds after the independently selected calibration offset")
     sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    if subprocess.check_output(["git", "status", "--porcelain", "--", "DMS.html"], cwd=ROOT, text=True).strip():
+        raise ValueError("DMS.html differs from the checked-out revision")
     with tempfile.TemporaryDirectory() as d, serve() as origin, sync_playwright() as pw:
         launch_args = []
         if args.mode == "virtual-camera":
