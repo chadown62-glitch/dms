@@ -209,6 +209,11 @@
           "Résolution d'inférence expérimentale",
           "Native / 480 / 360 px",
           "Image entière, aucun crop, 3 répétitions CPU par profil; résolution native par défaut. Gains non mesurés."
+        ],
+        [
+          "Résolution LAB — deux matrices",
+          "18/18 contrôles portrait PASS; 480 candidat",
+          "Natif 20,37 / 14,03 FPS; 480 29,66 / 25,36 FPS; 360 29,70 / 23,52 FPS. 480 p95 21,4 / 28,6 ms; 0% UNKNOWN calibré sur portrait uniquement."
         ]
       ]
     },
@@ -4011,6 +4016,13 @@
           "Ouverte; 107 tests V8, mesures réelles en attente",
           "f877434913c4e76b01bcc2740c85ecffc9aa2a62",
           "https://github.com/chadown62-glitch/dms/pull/29"
+        ],
+        [
+          "PR #29 it. 14–15",
+          "Continuité retour et non-régression résolution",
+          "Ouverte; 18 contrôles portrait réels, nouveau stress 480 en attente",
+          "c0368b8ee45e635314da9d2d063db510517d2046",
+          "https://github.com/chadown62-glitch/dms/pull/29"
         ]
       ]
     },
@@ -4178,6 +4190,12 @@
           "PR #29 itérations 12–13",
           "107/107 tests cœur+pipeline V8; options de résolution et banc comparatif",
           "Multivisage répété PASS (49552129071); CPU 3/3, AUTO 0/3 (observations FORWARD insuffisantes); CI navigateur bloquée installation HTTP 403. Validation physique ouverte."
+        ],
+        [
+          "15/12/2026",
+          "PR #29 itérations 14–15",
+          "111/111 tests cœur+pipeline V8; retour spatial incohérent corrigé; 18/18 contrôles résolution réels réussis",
+          "480 prioritaire, natif par défaut. Stress, occultation et multivisage 480 ajoutés; CI et validation physique ouvertes."
         ]
       ]
     },
@@ -4484,6 +4502,14 @@
           "Profils expérimentaux image entière et mesure dimensions effectives",
           "107 tests V8; matrice 9 essais ajoutée, résultats en attente",
           "Natif référence; vérifier précision et corrélation cible"
+        ],
+        [
+          "D11",
+          "Retour spatial incohérent après disparition brève",
+          "Réutilisation injustifiée de référence",
+          "Comparer signature éphémère au dernier visage suivi après perte; invalider si incohérent",
+          "4 tests ciblés, 3 échecs baseline; 111 tests V8 réussis",
+          "Candidat, pas de reconnaissance d'identité"
         ]
       ]
     },
