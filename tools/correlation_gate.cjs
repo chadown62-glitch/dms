@@ -3,7 +3,7 @@
 // reviewed local evidence; no claim of statistical equivalence or approval.
 function screen(report){
  const failures=[],blocked=[],groups=new Map();
- const pairIds=new Set(),liveIds=new Set(),replayIds=new Set();
+ const pairIds=new Set(),runIds=new Set(),capturesByGroup=new Map();
  const finite=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
  if(report?.schema!=='dms-correlation-1'||!Array.isArray(report.pairs)||!report.pairs.length)return {verdict:'BLOCKED',failures,blocked:['No paired evidence']};
  for(const p of report.pairs){
@@ -12,13 +12,18 @@ function screen(report){
   if(typeof id!=='string'||!id||pairIds.has(id)||typeof condition!=='string'||!condition||!['nominal','events'].includes(p?.kind)){block('Invalid/duplicate pair or condition');continue;}
   pairIds.add(id);
   if(!live||!replay||live.source!=='physical_camera'||replay.source!=='recorded_replay'||live.realInference!==true||replay.realInference!==true||p.independentLabelsReviewed!==true||p.sameFramesReviewed!==true||p.fullCoverageReviewed!==true){block('Unverified physical/replay provenance, labels, frames or coverage');continue;}
-  if(typeof live.runId!=='string'||!live.runId||typeof replay.runId!=='string'||!replay.runId||liveIds.has(live.runId)||replayIds.has(replay.runId)){block('Unique physical and replay run IDs required');continue;}
-  liveIds.add(live.runId);replayIds.add(replay.runId);
+  if(typeof live.runId!=='string'||!live.runId||typeof replay.runId!=='string'||!replay.runId||live.runId===replay.runId||runIds.has(live.runId)||runIds.has(replay.runId)){block('Unique physical and replay run IDs required');continue;}
+  runIds.add(live.runId);runIds.add(replay.runId);
   const fields=['commit','runtimeDigest','modelDigest','captureDigest','evaluationWindow','configDigest','platformDigest','backend'];
   if(fields.some(k=>typeof live[k]!=='string'||!live[k]||live[k]!==replay[k])){block('Unmatched commit/runtime/model/capture/window/config/platform/backend');continue;}
   if(!/^[a-f0-9]{40}$/.test(live.commit)||['runtimeDigest','modelDigest','captureDigest','configDigest','platformDigest'].some(k=>!/^[a-f0-9]{64}$/.test(live[k]))||!['CPU','GPU'].includes(live.backend)){block('Invalid version or digest');continue;}
   if(!finite(live.durationMs,60000,Infinity)||live.durationMs!==replay.durationMs){block('Matched evaluation window >=60 seconds required');continue;}
-  const group=condition+' / '+p.kind;groups.set(group,(groups.get(group)||0)+1);
+  const group=condition+' / '+p.kind;
+  // Replaying the same capture is repeatability, not an independent trial.
+  if(!capturesByGroup.has(group))capturesByGroup.set(group,new Set());
+  const captures=capturesByGroup.get(group);
+  if(captures.has(live.captureDigest)){block('Duplicate capture in condition/kind; independent physical repeats required');continue;}
+  captures.add(live.captureDigest);groups.set(group,(groups.get(group)||0)+1);
   const compare=(k,margin,max=1)=>{if(!finite(live[k],0,max)||!finite(replay[k],0,max))block('Missing/invalid '+k);else if(Math.abs(live[k]-replay[k])>margin+1e-10)fail(k+' exceeds paired margin');};
   compare('unknownFraction',.02);compare('unobservedFraction',.01);
   compare('callbackP95Ms',10,Infinity);
