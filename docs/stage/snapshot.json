@@ -144,6 +144,11 @@
           "Tickets en cours bloqués",
           6,
           "Voir onglet Blocages et VERIFICATION_RESPONSIBILITIES.md."
+        ],
+        [
+          "Audit complémentaire D4/D5",
+          "2 défauts reproduits",
+          "Candidat : 76 tests via harnais JS; CI non encore acquise."
         ]
       ]
     },
@@ -3953,6 +3958,12 @@
           "Audit profond / PR #23",
           "3 défauts corrigés; 79/79 tests; 20 000 cas de fuzz; 47/106 tickets terminés.",
           "SCRUM-17 et SCRUM-18 clôturés dans leur périmètre. Autres gates et retest physique ouverts."
+        ],
+        [
+          "15/12/2026",
+          "Audit complémentaire D4/D5",
+          "2 contre-exemples reproduits; 76 tests du moteur passés dans harnais JS",
+          "Candidat non fusionné; CI Node/navigateur et revue physique à faire."
         ]
       ]
     },
@@ -4104,6 +4115,22 @@
           "Protocole avec référence indépendante",
           "Limite déjà reproduite synthétiquement; TC-21 ouvert",
           "Ouvert"
+        ],
+        [
+          "D4",
+          "Ratios iris individuels hors domaine masqués par la moyenne",
+          "Géométrie non fiable acceptée",
+          "Vérifier x/y pour chaque iris avant agrégation",
+          "Régression synthétique : échec baseline / succès candidat",
+          "Correction candidate; CI et retest réel requis"
+        ],
+        [
+          "D5",
+          "Divergence verticale des iris compensée par la moyenne",
+          "Faux FORWARD ou calibration invalide",
+          "Appliquer le seuil existant de divergence aux deux axes (max)",
+          "Régression trois rotations : échec baseline / succès candidat",
+          "Choix conservateur prototype; revue et retest physique requis"
         ]
       ]
     },
