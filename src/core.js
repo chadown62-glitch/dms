@@ -158,6 +158,24 @@ class ObservationMetrics {
  snapshot(){return {frames:this.frames,reasons:{...this.reasons},observations:{...this.observations},durationMs:{...this.durationMs},unobservedGapMs:this.unobservedGapMs,clock:'effective video presentation time',groundTruth:false};}
 }
 
+
+class PipelineMetrics {
+ constructor(source,capacity=1000){
+  if(!['camera','video'].includes(source)||!Number.isSafeInteger(capacity)||capacity<1||capacity>10000)throw Error('Invalid pipeline metrics configuration');
+  this.source=source;this.capacity=capacity;this.frames=0;this.rejected=0;this.first=null;this.last=null;this.samples=[];
+ }
+ record(t,inferenceMs,callbackToDecisionMs){
+  if(![t,inferenceMs,callbackToDecisionMs].every(Number.isFinite)||t<0||inferenceMs<0||callbackToDecisionMs<inferenceMs||(this.last!==null&&t<this.last)){this.rejected++;return false;}
+  if(this.first===null)this.first=t;
+  this.last=t;this.samples[this.frames%this.capacity]=[inferenceMs,callbackToDecisionMs];this.frames++;return true;
+ }
+ snapshot(){
+  const stats=i=>{const x=this.samples.map(v=>v[i]).sort((a,b)=>a-b);if(!x.length)return null;const p=q=>x[Math.max(0,Math.ceil(q*x.length)-1)];return {p50Ms:p(.5),p95Ms:p(.95),maxMs:x[x.length-1]};};
+  const elapsedMs=this.first===null?0:this.last-this.first;
+  return {source:this.source,processedFrames:this.frames,rejectedMeasurements:this.rejected,elapsedMs,averageProcessedFps:elapsedMs>0?(this.frames-1)*1000/elapsedMs:null,latencySampleCount:this.samples.length,latencyWindowCapacity:this.capacity,inference:stats(0),callbackToDecision:stats(1),captureToResultMs:null,clock:'performance.now() monotonic browser clock',limitations:'Callback-to-decision excludes camera exposure, transfer before callback, and display paint. Not capture-to-result latency.'};
+ }
+}
+
 const scenarios=[
  {name:'Forward',steps:[['forward',6000]],expect:'FORWARD'},
  {name:'Brief mirror glance (simulated context)',steps:[['forward',1000],['glance',1000],['forward',1000]],expect:'FORWARD'},
@@ -175,5 +193,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);
