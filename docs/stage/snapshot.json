@@ -189,6 +189,11 @@
           "Fiabilité perception — PR #29",
           "88 tests cœur / 88 (harnais V8)",
           "4 régressions nouvelles échouent sur ancienne version; correctifs fermeture bilatérale, reprise calibration et rendu. CI native, test modèle réel et validation physique ouverts."
+        ],
+        [
+          "Fiabilité itérations 4–5",
+          "93/93 cœur; 3/3 rapport stress (V8)",
+          "CI révision 27c5bde verte sur 6 workflows PR; modèle réel occultation PASS. Nouvelle révision à valider; pas de mesure physique."
         ]
       ]
     },
@@ -3963,6 +3968,13 @@
           "Ouverte; 88 tests cœur V8",
           "e3e064f2bc52108e381919274586a82d7d240a72",
           "https://github.com/chadown62-glitch/dms/pull/29"
+        ],
+        [
+          "PR #29 it. 4–5",
+          "Calibration et benchmark stress",
+          "Ouverte; CI 27c5bde verte, nouvelle révision en attente",
+          "82d5da2abba47cbdfed870d1a019d2ba9acabc28",
+          "https://github.com/chadown62-glitch/dms/pull/29"
         ]
       ]
     },
@@ -4106,6 +4118,12 @@
           "PR #29 — itérations fiabilité",
           "4 régressions reproduites/corrigées; 88 tests cœur V8 réussis",
           "Pas de réduction UNKNOWN ou gain FPS physique mesuré; test occultation LAB ajouté."
+        ],
+        [
+          "15/12/2026",
+          "PR #29 — géométrie temporaire et stress",
+          "Fenêtre calibration conservée sous contrôle spatial; 93 tests cœur et 3 tests rapport V8",
+          "Stress photo transformée 30 s; CI modèle réel en attente."
         ]
       ]
     },
@@ -4364,6 +4382,14 @@
           "Repartir de zéro si calibration explicitement demandée et non terminée",
           "2 tests navigateur ajoutés; CI ouverte",
           "Candidat; pas de réutilisation référence acceptée"
+        ],
+        [
+          "D9",
+          "Rejet géométrique ponctuel annule calibration",
+          "UNKNOWN prolongé après perte brève d'iris",
+          "Conserver seulement mesures acceptées, même zone spatiale et <=350 ms; aucun crédit invalide",
+          "5 tests ciblés ajoutés, 93 cœur V8 réussis",
+          "Candidat, revue et validation réelle"
         ]
       ]
     },
