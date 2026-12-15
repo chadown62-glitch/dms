@@ -184,6 +184,11 @@
           "Banc LAB MediaPipe réel",
           "3/3 contrôles initiaux PASS",
           "Run 49546613499 : vidéo vide, portrait fixe, caméra virtuelle vide. Portrait 16,97 FPS / p95 37,1 ms / 0% UNKNOWN calibré sur 5,067 s; pas de précision conducteur ni corrélation physique."
+        ],
+        [
+          "Fiabilité perception — PR #29",
+          "88 tests cœur / 88 (harnais V8)",
+          "4 régressions nouvelles échouent sur ancienne version; correctifs fermeture bilatérale, reprise calibration et rendu. CI native, test modèle réel et validation physique ouverts."
         ]
       ]
     },
@@ -3951,6 +3956,13 @@
           "Ouverte; 3 contrôles réels sur révision antérieure",
           "3d2f8bcd285b3d881f0a20cb80f3d00eb85e848c",
           "https://github.com/chadown62-glitch/dms/pull/28"
+        ],
+        [
+          "PR #29",
+          "Itérations fiabilité tracking",
+          "Ouverte; 88 tests cœur V8",
+          "e3e064f2bc52108e381919274586a82d7d240a72",
+          "https://github.com/chadown62-glitch/dms/pull/29"
         ]
       ]
     },
@@ -4088,6 +4100,12 @@
           "PR #28 — tests LAB réels",
           "3/3 contrôles initiaux PASS (run 49546613499), correctif caméra virtuelle confirmé",
           "Timeline et corrélation renforcées; 17 tests synthétiques V8; CI nouvelle tête et corpus conducteur réel ouverts."
+        ],
+        [
+          "15/12/2026",
+          "PR #29 — itérations fiabilité",
+          "4 régressions reproduites/corrigées; 88 tests cœur V8 réussis",
+          "Pas de réduction UNKNOWN ou gain FPS physique mesuré; test occultation LAB ajouté."
         ]
       ]
     },
@@ -4208,6 +4226,11 @@
           "Banc LAB / corrélation",
           "docs/REAL_INFERENCE_BENCH.md; docs/PHYSICAL_CORRELATION_GATE.md",
           "Contrôles réels de chaîne, trace locale, protocole comparatif."
+        ],
+        [
+          "Itérations fiabilité",
+          "docs/TRACKING_RELIABILITY_ITERATIONS.md",
+          "Régressions iris/paupières, reprise calibration, test occultation."
         ]
       ]
     },
@@ -4325,6 +4348,22 @@
           "Zone spatiale explicite; grace géométrie seule 1 s; absence réelle 350 ms",
           "Tests synthétiques; politique provisoire",
           "Candidat; validation réelle et revue requises"
+        ],
+        [
+          "D8",
+          "Fermeture bilatérale rejetée si iris indisponible",
+          "UNKNOWN à la place de fermeture, perte calibration",
+          "Mesure paupières séparée; seuil relatif inchangé; rejet iris ouvert/unilatéral",
+          "4 nouveaux tests baseline FAIL / candidat PASS; CI native ouverte",
+          "Candidat, validation occlusion/lunettes/fermeture réelle nécessaire"
+        ],
+        [
+          "L5",
+          "Calibration demandée interrompue par gap/watchdog",
+          "Nouvelle intervention manuelle requise",
+          "Repartir de zéro si calibration explicitement demandée et non terminée",
+          "2 tests navigateur ajoutés; CI ouverte",
+          "Candidat; pas de réutilisation référence acceptée"
         ]
       ]
     },
