@@ -1,6 +1,6 @@
 # DMS — Dossier de suivi du stage
 
-**Version documentaire : 15 décembre 2026** · **Référence du code :** `66a1a775416fc2861b4a9544aa5ce7d8d5a209cc` · **Jira :** 43/106 terminés, 8 en cours, 55 à faire.
+**Version documentaire : 15 décembre 2026** · **Référence du code :** `d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84` · **Jira :** 43/106 terminés, 8 en cours, 55 à faire.
 
 ## Livrables
 
@@ -28,3 +28,7 @@
 4. Jira reste la source de vérité; Excel est un instantané versionné, pas une connexion Jira automatique. Les statuts ne constituent pas une approbation formelle. Les rôles IVV sont des propositions.
 
 Le dépôt est public : ne jamais committer de photos, vidéos, identifiants, logs privés ni documents confidentiels du stage. Les preuves sont limitées aux résumés techniques déjà autorisés. Démonstration stationnaire seulement. Pas de qualification automobile.
+
+## Mise à jour du 15 décembre — PR #20
+
+78 tests du moteur réussis, CI candidate complète verte (Windows/Linux/macOS et navigateur/mutation), fusion sur main. Le suivi inclut les nouvelles protections de continuité faciale et la provenance des agrégats. Les statuts sont un instantané Jira; le classeur ne contacte pas Jira automatiquement. La preuve réelle après ce changement reste à produire.

@@ -1,6 +1,6 @@
 # UML — objets, séquences et états
 
-Référence : `66a1a775416fc2861b4a9544aa5ce7d8d5a209cc`. Les classes réelles sont distinguées des objets de données conceptuels.
+Référence : `d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84`. Les classes réelles sont distinguées des objets de données conceptuels.
 
 ## Diagramme de classes
 
@@ -48,6 +48,11 @@ classDiagram
   +frames
   +record(t,inferenceMs,callbackToDecisionMs)
   +snapshot()
+ }
+ class FaceContinuity {
+  +missingSince
+  +invalidated
+  +update(t,hasGeometry)
  }
  class FaceLandmarker {
   <<external>>
@@ -97,6 +102,7 @@ classDiagram
  }
  AppSession --> FaceLandmarker : uses
  AppSession --> CalibrationWindow : uses
+ AppSession --> FaceContinuity : validates continuity
  AppSession --> Engine : orchestrates
  AppSession --> ObservationMetrics : aggregates
  AppSession --> PipelineMetrics : measures
@@ -172,3 +178,5 @@ stateDiagram-v2
 ```
 
 Vue pédagogique non exhaustive : le cumul peut déclencher une alerte sur plusieurs transitions, les erreurs peuvent survenir dans tout état, et le verrou `activeWarning` est indépendant de l'état UNKNOWN/FAULT. Les règles exactes restent dans `src/core.js`.
+
+PR #20 : `FaceContinuity` est une classe réelle. L'adaptateur invalide la référence après perte prolongée, y compris au retour d'une géométrie valide après la limite. Le JSON comporte `currentMode` et `visionEvidence`, pour distinguer la session productrice des agrégats du mode actuel.

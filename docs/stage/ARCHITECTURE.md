@@ -1,6 +1,6 @@
 # Architecture globale — DMS (stage)
 
-Référence logicielle : `66a1a775416fc2861b4a9544aa5ce7d8d5a209cc`. Prototype stationnaire; aucune commande véhicule. Les sources sont exclusives.
+Référence logicielle : `d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84`. Prototype stationnaire; aucune commande véhicule. Les sources sont exclusives.
 
 ```mermaid
 flowchart LR
@@ -15,6 +15,7 @@ flowchart LR
   T[Horloge média et fallback live]
   M[MediaPipe Face Landmarker CPU]
   F[Features : ratios tête / iris / yeux]
+  FC[FaceContinuity]
   K[CalibrationWindow]
   CL[Classification relative]
   P[Speed policy]
@@ -26,7 +27,7 @@ flowchart LR
  C --> A
  V --> A
  A --> T --> M --> F
- F --> K --> CL
+ F --> FC --> K --> CL
  F --> CL
  S --> E
  SP --> P --> E
@@ -79,3 +80,7 @@ flowchart TB
 Les fichiers d'exécution gardent leurs chemins : `src/`, `DMS.html`, `Launch_DMS.command`, `build.py`, `tests/` et `tools/`. Le dossier `docs/stage/` ne fait pas partie du runtime. Voir [classeur](DMS_Suivi_Stage.xlsx), onglets Architecture, Interfaces et Applications; [architecture de base](../ARCHITECTURE_SCOPE.md), [performance](../PERFORMANCE_COMMISSIONING.md) et [évaluation](../LABELLED_EVALUATION.md).
 
 **Limites** : vitesse simulée, aucune mesure d'angle absolu, horloge de présentation ≠ exposition, aucun jeu annoté réel, aucune certification ou conduite sur route.
+
+## Continuité de calibration
+
+PR #20 : après 350 ms sans géométrie exploitable, la référence est invalidée. Une nouvelle calibration est nécessaire; l'avertissement retenu n'est pas effacé. Les exports identifient la session de vision et sa provenance. Voir [FACE_CONTINUITY.md](../FACE_CONTINUITY.md). Ce n'est pas une identification du conducteur.

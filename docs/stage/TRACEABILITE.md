@@ -1,6 +1,6 @@
 # Matrice de traçabilité R01–R24
 
-Instantané 15/12/2026, baseline logicielle `66a1a775416fc2861b4a9544aa5ce7d8d5a209cc`. Statut de workflow ≠ résultat de validation ≠ approbation. R01–R17 provisoires; R18–R24 propositions. Les rôles IVV sont proposés, pas des affectations nominatives approuvées.
+Instantané 15/12/2026, baseline logicielle `d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84`. Statut de workflow ≠ résultat de validation ≠ approbation. R01–R17 provisoires; R18–R24 propositions. Les rôles IVV sont proposés, pas des affectations nominatives approuvées.
 
 | Requirement | Jira | Stories livraison | Cas de test | Tests clôturés / liés | Preuve / limite |
 |---|---|---|---|---:|---|
@@ -8,12 +8,12 @@ Instantané 15/12/2026, baseline logicielle `66a1a775416fc2861b4a9544aa5ce7d8d5a
 | R02 | SCRUM-57 | SCRUM-28, SCRUM-33, SCRUM-37 | TC-02 | 1/1 | Boundary and sample-rate tests pass; policy approval open. |
 | R03 | SCRUM-58 | SCRUM-29, SCRUM-33 | TC-03 | 1/1 | Rolling expiry and partial clipping pass; policy approval open. |
 | R04 | SCRUM-59 | SCRUM-22, SCRUM-25 | TC-04, TC-19 | 1/2 | Synthetic closure/blink pass; actual model accuracy open. |
-| R05 | SCRUM-60 | SCRUM-30, SCRUM-32, SCRUM-37 | TC-05 | 1/1 | Core and mocked invalid/unknown/clock faults pass; policy approval open. |
-| R06 | SCRUM-61 | SCRUM-20, SCRUM-21 | TC-06, TC-20, TC-23 | 2/3 | Gap and callback watchdog mocks pass; physical stall/frozen-content open. |
+| R05 | SCRUM-60 | SCRUM-30, SCRUM-32, SCRUM-37 | TC-05 | 1/1 | PR #20 intégrée: géométrie invalide prolongée impose recalibration; avertissement retenu. Tests logiciels et mock navigateur verts; cas physique ouvert. |
+| R06 | SCRUM-61 | SCRUM-20, SCRUM-21 | TC-06, TC-20, TC-23 | 2/3 | PR #20 intégrée: perte prolongée de géométrie et retour à la limite testés. Watchdog/résolution inchangés; essai physique ouvert. |
 | R07 | SCRUM-62 | SCRUM-31, SCRUM-32 | TC-07 | 1/1 | 500 ms recovery and warning retention pass in session; policy approval open. |
-| R08 | SCRUM-63 | SCRUM-22, SCRUM-23, SCRUM-24, SCRUM-26 | TC-08, TC-21 | 1/2 | Calibration window tests pass; single physical success; wrong-reference and repeats open. |
+| R08 | SCRUM-63 | SCRUM-22, SCRUM-23, SCRUM-24, SCRUM-26 | TC-08, TC-21 | 1/2 | PR #20 intégrée: FaceContinuity, seuil de continuité 350 ms, 4 nouveaux tests; calibration stable et récupération testées en simulation. Nouvel essai réel requis. |
 | R09 | SCRUM-64 | SCRUM-46, SCRUM-47 | TC-09, TC-22 | 1/2 | Offline network consent CI pass; third-party live code/traffic and consent governance open. |
-| R10 | SCRUM-65 | SCRUM-37, SCRUM-38, SCRUM-40 | TC-10 | 1/1 | Affichage, raisons et export avec timers vérifiés logiciel; PR #14 intégrée. Approbation non établie. |
+| R10 | SCRUM-65 | SCRUM-37, SCRUM-38, SCRUM-40 | TC-10 | 1/1 | PR #20 intégrée: currentMode/visionEvidence identifient la session; nouvelle tentative efface les anciens agrégats. Tests navigateur verts. Approbation non établie. |
 | R11 | SCRUM-66 | SCRUM-43 | TC-11 | 0/1 | PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué. |
 | R12 | SCRUM-67 | SCRUM-27, SCRUM-44 | TC-12 | 0/1 | Évaluateur annoté intégré (#18), CI verte avant fusion; aucun jeu réel. |
 | R13 | SCRUM-68 | SCRUM-33 | TC-13 | 1/1 | All four limits independently monotonic at 3501 samples and nine anchors. |
