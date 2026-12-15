@@ -29,4 +29,17 @@ with sync_playwright() as p:
     assert any(x['speedSource']=='unavailable' and x['speedKmh'] is None for x in events)
     assert not errors,errors
     print('PASS: unchanged state logs speed/threshold changes once and exports potential threshold')
+    # Fresh forward observations avoid active episode and rolling-history effects.
+    page.locator('#stop').click();page.locator('#manualStart').click()
+    expect(page.locator('#measuredSpeed')).to_contain_text('not connected')
+    for kmh,limits in [(0,('3.00','4.50','7.50','7.50')),(30,('2.33','3.50','5.83','5.83')),(50,('2.00','3.00','5.00','5.00')),(90,('1.33','2.00','3.33','3.33')),(130,('1.00','1.50','2.50','2.50')),(180,('1.00','1.50','2.50','2.50'))]:
+        page.locator('#speed').fill(str(kmh));page.clock.run_for(200)
+        expect(page.locator('#speedActual')).to_have_text(f'{kmh} km/h (simulated)')
+        for field,value in zip(('potentialLimit','warningLimit','criticalLimit','cumulativeLimit'),limits):
+            expect(page.locator('#'+field)).to_have_text(value)
+    page.locator('#speedAvailable').uncheck();page.clock.run_for(200)
+    expect(page.locator('#speedActual')).to_contain_text('Unavailable')
+    expect(page.locator('#potentialLimit')).to_have_text('1.00')
+    print('PASS: all four displayed thresholds at six speed anchors and unavailable fallback')
+    assert not errors,errors
     browser.close()
