@@ -56,7 +56,7 @@ function extendSimulator(m){
  const d=m.lifecycle.simulator;if(!d)return m;
  const sh=n=>m.sheets.find(s=>s.name===n),J=new Map(sh('Jira').rows.map(r=>[r[0],r])),rows=sh('Lifecycle Trace').rows,links=sh('Trace Links').rows,plan=d.plan;
  const ok=(v,msg)=>{if(!v)throw Error('Simulator: '+msg)},reqIds=new Set([...rows.map(r=>r[0]),...d.requirements.map(r=>r[0])]),testIds=new Map(d.tests.map(t=>[t[0],t]));
- const known=new Set([...reqIds,...J.keys(),...testIds.keys(),...d.needs.map(n=>n[0]),...d.requirements.map(r=>r[4].split(' ')[0]),...sh('Architecture').rows.map(r=>'ARCH:'+r[0]),...sh('Interfaces').rows.map(r=>r[0]),plan]);
+ const known=new Set([...reqIds,...J.keys(),...testIds.keys(),...d.needs.map(n=>n[0]),...d.requirements.map(r=>r[4].split(' ')[0]),...sh('Architecture').rows.map(r=>'ARCH:'+r[0]),...sh('Interfaces').rows.map(r=>r[0]),plan,...(d.foundation?.paths??[]),...(d.foundation?['EV-SIM-ALPHA']:[])]);
  const add=(a,rel,b)=>{ok(known.has(a)&&known.has(b),'dangling planned link '+a+' → '+b);if(!links.some(x=>x[0]===a&&x[1]===rel&&x[2]===b))links.push([a,rel,b,'Planned / draft','Simulator extension; no implementation, test execution or approval']);};
  const status=k=>{ok(J.has(k),'missing Jira '+k);return J.get(k)[2]},fmt=k=>k+' ('+status(k)+')',tcLabel=t=>t[0]+' / '+fmt(t[1])+' — planned';
  ok(d.requirements.length===5&&d.tests.length===7&&J.size===d.jiraCount,'unexpected catalogue size');
@@ -81,6 +81,22 @@ function extendSimulator(m){
   const ids=uniq([...nodes.filter(n=>reqIds.has(n)),...tc.flatMap(t=>testIds.get(t)[2].split(' '))]);
   if(ids.length)r[5]=join([...(String(r[5]).match(/R\d\d/g)??[]),...ids]);if(tc.length)r[6]=join([...(String(r[6]).match(/TC-\d\d/g)??[]),...tc]);
   if(Number(r[0].slice(6))>=107){r[7]=plan;r[9]='Planned scope / work item; see Trace Links';r[10]='Planned — no acceptance';ok(r[5]||r[6]||r[7],'unmapped Jira '+r[0])}
+ }
+ if(d.foundation){
+  const f=d.foundation,ev='EV-SIM-ALPHA',basis='Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open';
+  const register=sh('Artifact Register').rows;
+  for(const p of f.paths){
+   const a=register.find(r=>r[0]===p);ok(a,'missing foundation artifact '+p);
+   a[3]='R25; R26';a[4]='R25; R26';a[6]=p.startsWith('tests/')||p.startsWith('.github/')?'TC-24; TC-25':'';
+   a[7]=basis;
+   for(const id of ['R25','R26'])links.push([id,'partial implementation / supporting work product',p,'Implemented alpha',basis]);
+   if(a[6])for(const id of ['TC-24','TC-25'])links.push([id,'partial verification work product',p,'Executed partial',basis]);
+  }
+  const es=sh('Evidence Register');
+  es.rows=[...es.rows,[ev,'Simulator foundation CI',f.reference,f.run,'11 deterministic tests + Chromium smoke passed; 30 simulated minutes',basis,'R25 R26','TC-24 TC-25','SCRUM-111 SCRUM-112 SCRUM-113 SCRUM-114 SCRUM-128 SCRUM-129']];
+  for(const id of ['R25','R26','TC-24','TC-25','SCRUM-111','SCRUM-112','SCRUM-113','SCRUM-114','SCRUM-128','SCRUM-129'])links.push([id,'has partial evidence',ev,'Recorded / limited',basis]);
+  for(const r of rows.filter(r=>['R25','R26'].includes(r[0]))){r[11]=join([plan,...f.paths]);r[14]=join([plan,...f.paths.filter(p=>p.startsWith('tests/')||p.startsWith('.github/'))]);r[15]=ev;r[18]+='; '+basis;}
+  for(const r of sh('Jira Reverse').rows.filter(r=>['SCRUM-111','SCRUM-112','SCRUM-113','SCRUM-114','SCRUM-128','SCRUM-129'].includes(r[0]))){r[7]=join([plan,...f.paths]);r[8]=ev;r[9]='Partial implemented alpha; see Trace Links';r[10]='In progress; full acceptance open';}
  }
  const defs=[
  ['Simulator Requirements',['ID','Jira','Needs','Draft requirement','Software allocation','Architecture','Interfaces','Epics','Development','Implementation plan','Tests','Acceptance gap','Jira status'],[12,15,20,50,45,25,20,24,32,42,24,45,14],d.requirements.map(r=>[...r.slice(0,7),join(r[7]),join(r[8]),r[9],join(r[10]),r[11],status(r[1])])],
