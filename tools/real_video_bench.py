@@ -24,6 +24,39 @@ SDK = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/"
 STATES = ("forward", "away", "closed", "unknown")
 
 
+# Instrument observations only after production code has evaluated them.
+# Opt-in, local-only diagnostic; no camera/ML substitutions or image data.
+TRACE_HOOK = """() => {
+ const rows=[], interruptions=[];
+ const originalRecord=DMS.ObservationMetrics.prototype.record;
+ const originalStep=DMS.Engine.prototype.step;
+ const originalInterrupt=DMS.ObservationMetrics.prototype.interrupt;
+ let pending=null, overflow=false;
+ const limit=15000;
+ DMS.ObservationMetrics.prototype.record=function(t,obs,reason,calibrated){
+   const accepted=originalRecord.apply(this,arguments);
+   if(accepted){pending={t,obs,reason,calibrated:calibrated===true};}
+   return accepted;
+ };
+ DMS.Engine.prototype.step=function(obs,t){
+   const result=originalStep.apply(this,arguments);
+   if(pending&&pending.t===t){
+     if(rows.length>=limit)overflow=true;
+     else rows.push({...pending,state:result.state,activeWarning:result.activeWarning});
+     pending=null;
+   }
+   return result;
+ };
+ DMS.ObservationMetrics.prototype.interrupt=function(reason){
+   if(interruptions.length>=limit)overflow=true;
+   else interruptions.push({afterMs:this.last,reason:String(reason)});
+   pending=null;
+   return originalInterrupt.apply(this,arguments);
+ };
+ window.__dmsLabReadTrace=()=>({rows,interruptions,overflow,pending:pending!==null});
+}"""
+
+
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
@@ -188,6 +221,8 @@ def run(args):
         page.on("pageerror", lambda _: errors.append(True))
         try:
             page.goto(origin + "/DMS.html", wait_until="load")
+            if args.trace_output:
+                page.evaluate(TRACE_HOOK)
             page.locator("#consent").check()
             page.locator("#inferenceDelegate").select_option(args.backend)
             page.locator("#driverZone").select_option(args.zone)
@@ -226,6 +261,17 @@ def run(args):
                 page.locator("#export").click()
             raw = json.loads(Path(downloaded.value.path()).read_text())
             report = summarize(raw, args.mode, args.backend, sha, duration)
+            if args.trace_output:
+                trace = page.evaluate("window.__dmsLabReadTrace()")
+                if trace["overflow"] or trace["pending"] or len(trace["rows"]) != report["observations"]["frames"]:
+                    raise RuntimeError("Incomplete diagnostic trace; no scoring allowed")
+                trace.update({"schema":"dms-replay-trace-1", "sourceCommit":sha,
+                              "inputSha256":sha256_file(path), "applicationSha256":sha256_file(ROOT / "DMS.html"),
+                              "mode":args.mode, "clock":report["observations"]["clock"],
+                              "clockSource":"native media timestamp (recorded video)", "inputDurationMs":round(duration*1000),
+                              "backend":report["initializedBackend"], "zone":args.zone, "speedKmh":args.speed})
+                args.trace_output.write_text(json.dumps(trace, indent=2)+"\n")
+            report["traceInstrumented"] = bool(args.trace_output)
             report["inputSha256"] = sha256_file(path)
             report["applicationSha256"] = sha256_file(ROOT / "DMS.html")
             report["platform"] = {"os": platform.system(), "release": platform.release(), "architecture": platform.machine(), "browser": browser.version}
@@ -259,11 +305,14 @@ def main():
                         help="Confirm rights/consent for this local input and environment")
     parser.add_argument("--allow-external-runtime", action="store_true", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--trace-output", type=Path, help="Local-only diagnostic timeline; replay mode only")
     args = parser.parse_args()
     if not all(map(math.isfinite, (args.seconds, args.calibrate_at))):
         parser.error("Times must be finite")
     if args.output.exists():
         parser.error("Output already exists; choose a fresh report path")
+    if args.trace_output and (args.mode != "replay" or args.trace_output.exists() or args.trace_output.resolve() == args.output.resolve()):
+        parser.error("Trace requires replay and a fresh distinct output path")
     report = run(args)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))

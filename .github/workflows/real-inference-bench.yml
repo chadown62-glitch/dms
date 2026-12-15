@@ -6,6 +6,7 @@ on:
       - 'tools/real_video_bench_test.py'
       - 'tools/generate_portrait_control.py'
       - 'tools/correlation_gate*.cjs'
+      - 'tools/score_video_trace*.cjs'
       - 'docs/PHYSICAL_CORRELATION_GATE.md'
       - '.github/workflows/real-inference-bench.yml'
   workflow_dispatch:
@@ -23,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tools/correlation_gate.test.cjs
+      - run: node --test tools/correlation_gate.test.cjs tools/score_video_trace.test.cjs
       - run: python -m unittest discover -s tools -p real_video_bench_test.py
       - run: pip install playwright==1.51.0
       - run: python -m playwright install --with-deps chromium
@@ -31,7 +32,7 @@ jobs:
       - name: Generate face-free video (no personal data)
         run: ffmpeg -nostdin -v error -f lavfi -i color=c=gray:s=640x480:r=30 -t 12 -an -c:v libvpx -threads 2 /tmp/negative.webm
       - name: Actual MediaPipe replay, CPU, face-free control
-        run: python tools/real_video_bench.py --video /tmp/negative.webm --mode replay --backend CPU --seconds 7 --calibrate-at 0 --negative-control --authorized-input --allow-external-runtime --output /tmp/dms-replay.json
+        run: python tools/real_video_bench.py --video /tmp/negative.webm --mode replay --backend CPU --seconds 7 --calibrate-at 0 --negative-control --authorized-input --allow-external-runtime --output /tmp/dms-replay.json --trace-output /tmp/dms-negative-trace.json
       - name: Generate static portrait control from pinned public-domain NASA image
         run: |
           pip install scikit-image==0.26.0
