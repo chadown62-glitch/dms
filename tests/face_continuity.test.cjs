@@ -6,3 +6,31 @@ test('brief interruption does not invalidate existing reference',()=>{const c=ne
 test('prolonged loss invalidates exactly once and repeats after return',()=>{const c=new FaceContinuity();assert.equal(c.update(100,false),false);assert.equal(c.update(449,false),false);assert.equal(c.update(450,false),true);assert.equal(c.update(900,false),false);assert.equal(c.update(901,true),false);assert.equal(c.update(1000,false),false);assert.equal(c.update(1350,false),true)});
 test('alternating valid geometry and missing samples do not accumulate loss',()=>{const c=new FaceContinuity();for(let i=0;i<1000;i++)assert.equal(c.update(i*100,i%2===0),false)});
 test('returning geometry cannot bypass elapsed loss boundary',()=>{const c=new FaceContinuity();assert.equal(c.update(100,false),false);assert.equal(c.update(400,false),false);assert.equal(c.update(450,true),true);assert.equal(c.update(500,true),false)});
+
+test('geometry-only dropout preserves calibration briefly, but no evidence is generated',()=>{
+ const c=new FaceContinuity();assert.equal(c.update(0,false,true),false);
+ assert.equal(c.update(400,false,true),false);assert.equal(c.update(999,true,true),false);
+ assert.equal(c.update(1100,false,true),false);assert.equal(c.update(2100,true,true),true);
+});
+test('loss of unique spatial face remains bounded at 350ms despite geometry grace',()=>{
+ const c=new FaceContinuity();assert.equal(c.update(0,false,true),false);
+ assert.equal(c.update(200,false,false),false);assert.equal(c.update(549,false,false),false);
+ assert.equal(c.update(550,false,true),true);
+});
+const {selectDriverFace,hasSpatialFace}=require('../src/core.js');
+const spatial=(lo,hi)=>{const a=[];a[234]={x:lo,y:.5};a[454]={x:hi,y:.5};a[10]={x:(lo+hi)/2,y:.2};a[152]={x:(lo+hi)/2,y:.8};return a;};
+test('explicit region selects the sole wholly contained face independently of result order',()=>{
+ const l=spatial(.1,.4),r=spatial(.6,.9);
+ assert.equal(selectDriverFace([r,l],'left').landmarks,l);
+ assert.equal(selectDriverFace([l,r],'right').landmarks,r);
+ assert.equal(selectDriverFace([l,r],'all').reason,'multiple_faces');
+ assert.equal(selectDriverFace([r],'left').reason,'driver_outside_zone');
+ assert.equal(hasSpatialFace(l),true);assert.equal(hasSpatialFace(null),false);
+});
+test('overlap, two in-zone faces or invalid spatial data are never silently selected',()=>{
+ const l=spatial(.1,.4),r=spatial(.6,.9),cross=spatial(.45,.65);
+ assert.equal(selectDriverFace([l,cross],'left').reason,'ambiguous_driver_zone');
+ assert.equal(selectDriverFace([l,l],'left').reason,'multiple_faces');
+ assert.equal(selectDriverFace([l,[]],'left').reason,'ambiguous_driver_zone');
+ assert.equal(selectDriverFace([r,cross],'right').landmarks,null);
+});

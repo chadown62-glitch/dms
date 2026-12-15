@@ -164,6 +164,11 @@
           "UNKNOWN excessif — Mac",
           "Investigation candidate",
           "Durées par cause, taux calibré + total, réduction de charge affichage; cause réelle non confirmée."
+        ],
+        [
+          "Mac export — UNKNOWN",
+          "93,44 % du temps observé",
+          "47,667 s / 51,016 s; 837 observations calibration requise; 25,28 FPS; p95 traitement 39 ms. Pas de vérité terrain."
         ]
       ]
     },
@@ -4037,6 +4042,12 @@
           "UNKNOWN signalé sur Mac",
           "Diagnostic candidat par durée, phase calibrée et interruptions; rendu optimisé",
           "Comparer 60 s overlay ON/OFF; seuils inchangés. Refonte menus après validation."
+        ],
+        [
+          "15/12/2026",
+          "Analyse export Mac et fiabilité",
+          "307 resets déclarés; 1210/1295 UNKNOWN; candidat zone et continuité bornée",
+          "Validation physique indépendante requise; pas de modification des seuils d'alerte."
         ]
       ]
     },
@@ -4248,6 +4259,22 @@
           "Diagnostic par durée et interruption; rendu groupé et option overlay",
           "6 tests de métriques via harnais JS; cause physique non démontrée",
           "Candidat, CI et export réel requis"
+        ],
+        [
+          "D7",
+          "Réinitialisations comptées sur fenêtre déjà vide",
+          "Surcompte des réinitialisations; diagnostic trompeur",
+          "Compter seulement une fenêtre abandonnée; séparer plusieurs visages",
+          "Tests de régression et reprise fraîche",
+          "Candidat CI"
+        ],
+        [
+          "L4",
+          "Plusieurs visages et perte de géométrie temporaire",
+          "Disponibilité faible / recalibration répétée",
+          "Zone spatiale explicite; grace géométrie seule 1 s; absence réelle 350 ms",
+          "Tests synthétiques; politique provisoire",
+          "Candidat; validation réelle et revue requises"
         ]
       ]
     },

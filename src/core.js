@@ -60,6 +60,27 @@ class Engine {
  total(t){return this.intervals.reduce((s,[a,b])=>s+Math.max(0,b-Math.max(a,t-this.cfg.windowMs)),0);}
  fail(reason,state='UNKNOWN',t=this.last){return this.output={state,reason,awayMs:0,closureMs:0,cumulativeMs:t===null?0:this.total(t),activeWarning:this.latched?.state??null,...this.speedInfo()};}
 }
+// Optional spatial observation zone for stationary bench use. Not identity recognition.
+function selectDriverFace(faces,zone='all'){
+ if(!Array.isArray(faces)||!faces.length)return {landmarks:null,reason:'no_face'};
+ if(!['all','left','right'].includes(zone))return {landmarks:null,reason:'ambiguous_driver_zone'};
+ if(zone==='all')return faces.length===1?{landmarks:faces[0],reason:null}:{landmarks:null,reason:'multiple_faces'};
+ const selected=[];
+ for(const face of faces){
+  const pts=[face?.[234],face?.[454],face?.[10],face?.[152]];
+  if(pts.some(p=>!p||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1))return {landmarks:null,reason:'ambiguous_driver_zone'};
+  const lo=Math.min(...pts.map(p=>p.x)),hi=Math.max(...pts.map(p=>p.x));
+  if(zone==='left'?hi<=.48:lo>=.52)selected.push(face);
+  else if(!(zone==='left'?lo>=.52:hi<=.48))return {landmarks:null,reason:'ambiguous_driver_zone'};
+ }
+ return selected.length===1?{landmarks:selected[0],reason:null}:{landmarks:null,reason:selected.length?'multiple_faces':'driver_outside_zone'};
+}
+// A detected face with sane spatial landmarks is distinct from valid eye geometry.
+// This does not establish identity or make an UNKNOWN observation valid.
+function hasSpatialFace(lm){
+ const a=lm?.[234],b=lm?.[454];
+ return !!a&&!!b&&[a,b].every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1)&&Math.hypot(a.x-b.x,a.y-b.y)>=.08;
+}
 // All geometry in pixel-equivalent coordinates; ratios are calibrated proxies, not physical gaze angles.
 function features(lm,w,h){
  if(!Array.isArray(lm)||lm.length<478||!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return null;
@@ -85,7 +106,7 @@ function calibrate(samples){
 // Short rejected observations add neither samples nor valid duration. A long interruption
 // or insufficient quality starts a new window. Never calibrate across a stream fault.
 class CalibrationWindow {
- constructor(){this.counts={accepted:0,blinkOrOcclusion:0,invalidGeometry:0,eyeAlignment:0,unstable:0,noFace:0,resets:0};this.reset();}
+ constructor(){this.counts={accepted:0,blinkOrOcclusion:0,invalidGeometry:0,eyeAlignment:0,unstable:0,noFace:0,multipleFaces:0,resets:0};this.reset();}
  reset(){this.items=[];this.validMs=0;this.last=null;this.lastGood=null;this.previousGood=false;this.rejected=0;this.started=null;this.low={};this.high={};}
  restart(){this.counts.resets++;this.reset();}
  snapshot(){return {validSamples:this.items.length,validMs:Math.round(this.validMs),windowRejected:this.rejected,...this.counts};}
@@ -95,7 +116,7 @@ class CalibrationWindow {
   if(this.started!==null&&t-this.started>10000)this.restart();
   this.last=t;
   let kind=null,reason='';
-  if(faceCount!==1){kind='noFace';reason='Exactly one visible face required';}
+  if(faceCount!==1){kind=faceCount>1?'multipleFaces':'noFace';reason=faceCount>1?'Multiple faces in monitoring area; select an unambiguous driver zone':'Exactly one visible face required';}
   else if(!valid(f)){kind='invalidGeometry';reason='Facial geometry not reliable';}
   else if(f.openA<.11||f.openB<.11){kind='blinkOrOcclusion';reason='Eyes not sufficiently open or visible (blink, glasses or angle)';}
   else if(f.eyeDiff>.15){kind='eyeAlignment';reason='Eye alignment inconsistent; face the camera';}
@@ -104,7 +125,7 @@ class CalibrationWindow {
   if(kind){
    this.counts[kind]++;this.rejected++;this.previousGood=false;
    // No-face/invalid geometry cannot be assumed to be the same person.
-   if(kind==='noFace'||kind==='invalidGeometry'||(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs))this.restart();
+   if(kind==='noFace'||kind==='multipleFaces'||kind==='invalidGeometry'||(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs)){if(this.items.length||this.started!==null)this.restart();else{this.rejected=0;this.previousGood=false;}this.last=t;}
    return {reason,base:null};
   }
   if(this.lastGood!==null&&t-this.lastGood>DEFAULTS.maxGapMs){this.restart();this.last=t;}
@@ -178,13 +199,21 @@ class PipelineMetrics {
 }
 
 
+// Preserve reference for a bounded geometry-only dropout while a unique spatial
+// face remains detected. True face loss/ambiguity retains the original 350 ms limit.
+// No missing interval is credited to the decision engine.
 class FaceContinuity {
- constructor(){this.missingSince=null;this.invalidated=false;}
- update(t,hasGeometry){
-  if(hasGeometry){const expired=this.missingSince!==null&&!this.invalidated&&t-this.missingSince>=DEFAULTS.maxGapMs;this.missingSince=null;this.invalidated=false;return expired;}
-  if(this.missingSince===null)this.missingSince=t;
-  if(!this.invalidated&&t-this.missingSince>=DEFAULTS.maxGapMs){this.invalidated=true;return true;}
-  return false;
+ constructor(){this.missingSince=null;this.missingFaceSince=null;this.invalidated=false;}
+ update(t,hasGeometry,hasUniqueFace=hasGeometry){
+  if(!hasUniqueFace&&this.missingFaceSince===null)this.missingFaceSince=t;
+  const faceExpired=this.missingFaceSince!==null&&t-this.missingFaceSince>=DEFAULTS.maxGapMs;
+  if(hasUniqueFace)this.missingFaceSince=null;
+  if(!hasGeometry&&this.missingSince===null)this.missingSince=t;
+  const geometryExpired=this.missingSince!==null&&t-this.missingSince>=1000;
+  const expired=!this.invalidated&&(faceExpired||geometryExpired);
+  if(hasGeometry){this.missingSince=null;this.invalidated=false;return expired;}
+  if(expired)this.invalidated=true;
+  return expired;
  }
 }
 
@@ -205,5 +234,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);

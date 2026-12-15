@@ -127,14 +127,15 @@ with sync_playwright() as p:
     data=export_report()
     assert data['currentMode']=='idle' and all(data[k] is None for k in ['visionEvidence','calibration','observationMetrics','pipelineMetrics']),data
     print('PASS: vision evidence is scoped to the latest successful vision session and cleared on new attempt')
-    # Invalid derived ratios are not continuity evidence even when landmarks exist.
+    # Invalid geometry produces UNKNOWN immediately; bounded spatial-face grace only preserves the reference.
     page.locator('#consent').check()
     page.evaluate('window.faceCount=1;window.away=false;window.badGeometry=false')
     start();frames(0,100);page.locator('#calibrate').click();frames(200,2200)
     expect(state).to_have_text('FORWARD')
     page.evaluate('window.badGeometry=true');frames(2300,2700)
-    expect(page.locator('#quality')).to_have_text('invalid geometry');expect(msg).to_contain_text('Recalibrate')
-    page.evaluate('window.badGeometry=false');frames(2800,3800)
+    expect(page.locator('#quality')).to_have_text('invalid geometry');expect(state).to_have_text('UNKNOWN');assert page.evaluate('base!==null')
+    frames(2800,3300);expect(msg).to_contain_text('Recalibrate')
+    page.evaluate('window.badGeometry=false');frames(3400,4400)
     expect(state).to_have_text('UNKNOWN')
     page.locator('#stop').click()
     print('PASS: prolonged impossible geometry invalidates calibration')

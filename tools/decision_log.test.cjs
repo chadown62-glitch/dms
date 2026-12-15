@@ -6,10 +6,11 @@ const {Engine}=require('../src/core.js');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../src/app.js'),'utf8');
 function harness(){
  const showSource=source.split('\n').find(l=>l.startsWith('function show(r)'));
- assert.ok(showSource);
+ const setTextSource=source.split('\n').find(l=>l.startsWith('function setText('));
+ assert.ok(showSource&&setTextSource);
  const elements=new Map(),$=id=>{if(!elements.has(id))elements.set(id,{dataset:{},replaceChildren(){}});return elements.get(id)};
  const document={createElement:()=>({})};
- const runtime=new Function('$','document',`let mode='manual',prevState='',log=[];${showSource};return {show,events:()=>log.slice().reverse(),setMode:m=>mode=m};`)($,document);
+ const runtime=new Function('$','document',`let mode='manual',prevState='',log=[];${setTextSource};${showSource};return {show,events:()=>log.slice().reverse(),setMode:m=>mode=m};`)($,document);
  return {...runtime,$};
 }
 test('same state and speed but changed reason creates an event',()=>{
