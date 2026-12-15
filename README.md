@@ -1,9 +1,12 @@
-# Driver Monitoring System — V0.3.0
+# DMS Studio — V0.4.0 RC1
 Experimental, stationary desk/simulator demonstration only. **Not a validated automotive safety system. Never use while driving.** No vehicle control or assertion of cognitive attention.
 
 ## Run
 Open DMS.html in a compatible browser. Offline simulation needs no account, camera, administrator rights or network. Select a scenario and run it, or use manual observations and simulated speed.
 For camera testing, use a supported secure browser context and authorized hardware with consenting participants. The runtime and model downloads require explicit consent. An operator stationary smoke test demonstrated Femto Bolt RGB acquisition, facial landmark tracking and calibration in Safari using an experimental presentation clock. This is not a hardware qualification or proof of vision accuracy. If available, serve locally using `python3 -m http.server 8000 --bind 127.0.0.1`, then open http://localhost:8000/DMS.html. No security bypasses. See `docs/MAC_LAUNCH.md` for the one-click launcher and approved manual fallback.
+
+## Release candidate and target test
+RC1 consolidates the UNKNOWN diagnostics, real-inference bench and tracking reliability changes. It is an integrated stationary prototype candidate, not an accepted automotive release. CPU and native resolution remain reference defaults; the 480 px experimental full-frame profile has demonstrated lower callback latency in three matched cloud portrait matrices and passed controlled stress, occlusion and multi-face tests. Use CPU/480 for the paired target test, without changing speed or camera settings between runs. GPU/AUTO are experimental; repeated cloud failures remain documented. The export includes a deterministic build fingerprint for source-level provenance (not a security signature or commit SHA). See [release checklist](docs/RELEASE_CANDIDATE.md) and [physical correlation gate](docs/PHYSICAL_CORRELATION_GATE.md).
 
 ## Develop
 - `src/core.js`: deterministic rule engine, geometric proxies, calibration and simulated scenarios.
@@ -14,7 +17,7 @@ For camera testing, use a supported secure browser context and authorized hardwa
 - `docs/REQUIREMENTS.md`: provisional requirements; `docs/TRACEABILITY.md`: work-item mapping.
 
 ## Boundaries
-Live vision uses MediaPipe Tasks Vision 0.10.21 via jsDelivr and Face Landmarker via Google storage. External runtime is not audited; no intentional image upload or storage. Simulated speed only. No real gaze ground truth, real vehicle speed, measured performance, mirror context, acoustic warnings or safety compliance demonstrated. Forward gaze does not establish attention. Keep private records, personal data and recordings out of the public repository.
+Live vision uses MediaPipe Tasks Vision 0.10.21 via jsDelivr and Face Landmarker via Google storage. External runtime is not audited; no intentional image upload or storage. Simulated speed only. No real gaze ground truth, real vehicle speed, validated target performance, mirror context, acoustic warnings or safety compliance demonstrated. Forward gaze does not establish attention. Keep private records, personal data and recordings out of the public repository.
 
 ## Change control
 Use Jira work-item keys in branches and PRs. Record affected requirements, verification evidence and limitations. Do not mark requirements accepted without review. Core tests and build reproducibility are checked by CI; hardware and vision tests require independent evidence.
