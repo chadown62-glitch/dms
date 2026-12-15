@@ -194,6 +194,21 @@ with sync_playwright() as p:
     page.locator('#driverZone').select_option('right');expect(state).to_have_text('FAULT');expect(msg).to_contain_text('Driver zone changed')
     assert page.evaluate('frameCb===null')
     print('PASS: explicit driver zone permits outside bystander; ambiguity/loss/restart remain conservative')
+    # A clock transition must restart an explicitly requested calibration,
+    # never silently calibrate a previously accepted reference.
+    page.locator('#consent').check()
+    page.locator('#driverZone').select_option('all')
+    page.evaluate('window.faceLayout="default";window.faceCount=1;window.away=false;window.testClock=0')
+    start();page.evaluate('frame(0,1,0)');page.locator('#calibrate').click()
+    page.evaluate('frame(0,2,100)')
+    expect(page.locator('#cameraReport')).to_contain_text('experimental presentation clock')
+    assert page.evaluate('samples!==null&&base===null')
+    page.evaluate('for(let i=3;i<=21;i++)frame(0,i,(i-1)*100)')
+    expect(state).to_have_text('UNKNOWN')
+    page.evaluate('frame(0,22,2100)')
+    expect(state).to_have_text('FORWARD')
+    page.locator('#stop').click()
+    print('PASS: clock fallback restarts pending calibration without counting prior clock samples')
     # Backend startup is explicit; automatic GPU failure retries CPU only at initialization.
     page.locator('#driverZone').select_option('all')
     page.locator('#inferenceDelegate').select_option('AUTO')
