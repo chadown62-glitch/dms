@@ -1,6 +1,6 @@
 # DMS — Dossier de suivi du stage
 
-**Version documentaire : 15 décembre 2026** · **Référence du code :** `8fd603362ce98ebe4e7d9a679a0b1c4417076f79` · **Jira :** 47/106 terminés, 42 en cours, 17 à faire.
+**Version documentaire : 15 décembre 2026** · **Référence du code :** `8fd603362ce98ebe4e7d9a679a0b1c4417076f79` · **Jira :** 47/106 terminés, 44 en cours, 15 à faire.
 
 ## Livrables
 
@@ -59,3 +59,6 @@ Voir [exigences et plan ASPICE](../ASPICE_REQUIREMENTS_PLAN.md). Allocations SWE
 
 ## PR #28 — banc LAB réel
 Trois contrôles initiaux réussis dans le cloud (run 49546613499), sans validation physique ni précision indépendante. Voir [rapport](../REAL_INFERENCE_BENCH.md). Suivi Jira synchronisé; PR non fusionnée.
+
+## DMS Studio RC1
+Voir [checklist de livraison](../RELEASE_CANDIDATE.md). PR #29 consolidée vers main. Validation physique, CI exacte et approbations encore ouvertes.

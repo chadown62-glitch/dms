@@ -21,10 +21,14 @@ Three matched cloud portrait resolution matrices, 27/27 functional controls, zer
 - [ ] Supervisor disposition of R01–R17, R18–R24, policy and actual speed interface scope; privacy/runtime review, explicit deferred scope if agreed.
 - [ ] Record signed-off evidence and update Jira/workbook, then approve release. No automotive or public-road use.
 
-## Local launch
+## Local launch (separate checkout; no overwrite of earlier local edits)
 ```sh
-cd ~/Downloads/DMS-V2
-git pull --ff-only
+cd ~/Downloads
+git clone --single-branch -b perception/tracking-reliability-20261215 https://github.com/chadown62-glitch/dms.git DMS-RC1
+cd DMS-RC1
 python3 -m http.server 8001 --bind 127.0.0.1
 ```
-If DMS-V2 is the earlier audit branch, switch to `perception/tracking-reliability-20261215` first using `git fetch origin && git switch --track origin/perception/tracking-reliability-20261215` (or switch to existing local branch). Use http://localhost:8001/DMS.html. Do not overwrite local edits. Select CPU and native or 480 before starting. Export per run. Do not upload personal footage to public GitHub.
+Open http://localhost:8001/DMS.html. Use a fresh directory, or update an existing RC1 checkout with git pull --ff-only. Stop any previous server first. Select CPU and native or 480 before starting. Export per run. Do not upload personal footage to public GitHub.
+
+## Consolidation status
+PR #29 now targets main and includes the ancestor histories of PRs #27 and #28. Do not merge the earlier PRs separately. Prior head f6d0d3f real-inference workflow 49555637726 completed all three jobs successfully; earlier GPU failures remain documented. RC1 application commit 3eb140d has four PR documentation/metric workflows green and Windows/Linux core checks passed; exact browser, macOS and real-inference checks still pending at inspection. Jira snapshot: 47 done, 44 in progress, 15 to do. Environmental robustness and detection accuracy moved to in progress based on development of bench evidence, not acceptance. No new requirement closed. The code fingerprint is unchanged by documentation updates.

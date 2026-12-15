@@ -46,7 +46,7 @@
           "En cours",
           {
             "f": "COUNTIF(Jira!C2:C107,\"En cours\")",
-            "v": 42
+            "v": 44
           },
           "Statut Jira."
         ],
@@ -54,7 +54,7 @@
           "À faire",
           {
             "f": "COUNTIF(Jira!C2:C107,\"À faire\")",
-            "v": 17
+            "v": 15
           },
           "Statut Jira."
         ],
@@ -219,6 +219,11 @@
           "480 px — troisième matrice et robustesse",
           "9/9 contrôles portrait; stress, occultation, multivisage PASS",
           "Run 49554057751: natif 27,19 FPS/29,6 ms; 480 29,11/19,0; 360 28,92/18,5. GPU/AUTO 0/3; CI globale en échec. Pas de validation physique."
+        ],
+        [
+          "DMS Studio 0.4.0 RC1",
+          "Candidat intégré PR #29 → main",
+          "Empreinte compilation ea5920e180bd9a0aa724967e7b26e3e94d574a4a; interface structurée, preuves et checklist. CI exacte et qualification physique ouvertes."
         ]
       ]
     },
@@ -480,7 +485,7 @@
         [
           "SCRUM-27",
           "US-03.6 — Environmental robustness",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-7",
           "p0",
@@ -633,7 +638,7 @@
         [
           "SCRUM-44",
           "US-07.4 — Detection accuracy",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-11",
           "p0",
@@ -1875,7 +1880,7 @@
         [
           "R12",
           "SCRUM-67",
-          "SCRUM-27 (À faire); SCRUM-44 (À faire)",
+          "SCRUM-27 (En cours); SCRUM-44 (En cours)",
           "SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54",
           "TC-12 / SCRUM-84",
           {
@@ -2082,7 +2087,7 @@
         [
           "R21",
           "SCRUM-98",
-          "SCRUM-27 (À faire)",
+          "SCRUM-27 (En cours)",
           "SCRUM-55",
           "",
           {
@@ -4035,6 +4040,13 @@
           "Ouverte; CI précédente labo partiellement réussie; nouvelle révision en attente",
           "4c0dd6bc2ebe3c5e3c69b41c24540d027c0287f9",
           "https://github.com/chadown62-glitch/dms/pull/29"
+        ],
+        [
+          "PR #29 RC1",
+          "DMS Studio 0.4.0-rc.1",
+          "Candidat intégré vers main; CI finale en cours",
+          "3eb140dee09e27706cfcc76c4ed7888c76d991a0",
+          "https://github.com/chadown62-glitch/dms/pull/29"
         ]
       ]
     },
@@ -4214,6 +4226,12 @@
           "PR #29 itération 16",
           "112/112 tests cœur+pipeline V8; rejet inférence périmée; trois matrices résolution 27/27 contrôles portrait",
           "Contrôles 480 réels sur photo transformée réussis. CI nouvelle révision et corrélation cible ouvertes."
+        ],
+        [
+          "15/12/2026",
+          "Livraison RC1",
+          "Consolidation #27–29, HMI et provenance export, checklist physique",
+          "Banc réel f6d0d3f 3/3 jobs verts; RC1 non fusionnée. Jira 47/44/15."
         ]
       ]
     },
@@ -4339,6 +4357,11 @@
           "Itérations fiabilité",
           "docs/TRACKING_RELIABILITY_ITERATIONS.md",
           "Régressions iris/paupières, reprise calibration, test occultation."
+        ],
+        [
+          "Checklist RC1",
+          "docs/RELEASE_CANDIDATE.md",
+          "Périmètre, preuves, critères de livraison et procédure de lancement."
         ]
       ]
     },
