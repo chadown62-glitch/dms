@@ -25,3 +25,10 @@ test('multiple faces are counted separately and cannot calibrate',()=>{
  assert.equal(w.snapshot().multipleFaces,10);assert.equal(w.snapshot().noFace,0);assert.equal(w.snapshot().resets,0);
  assert.equal(w.snapshot().validSamples,0);
 });
+
+test('brief lid-only blink does not discard accepted calibration samples',()=>{
+ let w=new CalibrationWindow(),r;for(let t=0;t<=3000;t+=50){
+  r=w.update(t>=700&&t<850?{headX:0,headY:.55,openA:.03,openB:.03,lidOnly:true}:f,t);
+  if(r.base)break;
+ }assert.ok(r.base);assert.equal(w.snapshot().resets,0);assert.equal(w.snapshot().blinkOrOcclusion,3);assert.ok(w.snapshot().validMs>=2000);
+});

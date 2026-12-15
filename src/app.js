@@ -167,7 +167,7 @@ async function start(kind,file){stop();const id=epoch;calibrationSummary=null;ob
   }
   frameWidth=w;frameHeight=h;
   const inferenceStart=performance.now(),result=model.detectForVideo(video,media),inferenceMs=performance.now()-inferenceStart;const faces=result.faceLandmarks||[],selected=DMS.selectDriverFace(faces,$('driverZone').value),face=selected.landmarks;const f=face?DMS.features(face,video.videoWidth,video.videoHeight):null;const selectedCount=face?1:selected.reason==='multiple_faces'||selected.reason==='ambiguous_driver_zone'?2:0;
-  if(faceContinuity.update(media,!!f,DMS.hasSpatialFace(face))&&base){base=null;samples=null;observationMetrics?.interrupt('prolonged_face_loss');interrupt('Prolonged face loss; recalibration required');status('Face geometry lost for an extended interval. Recalibrate.');}
+  if(faceContinuity.update(media,!!f&&(!f.lidOnly||DMS.classify(f,base)==='closed'),DMS.hasSpatialFace(face))&&base){base=null;samples=null;observationMetrics?.interrupt('prolonged_face_loss');interrupt('Prolonged face loss; recalibration required');status('Face geometry lost for an extended interval. Recalibrate.');}
   if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){canvas.width=video.videoWidth;canvas.height=video.videoHeight;}else ctx.clearRect(0,0,canvas.width,canvas.height);
   if(f&&$('landmarkOverlay').checked){ctx.fillStyle='#51e4c4';ctx.beginPath();for(const p of face){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const x=p.x*canvas.width,y=p.y*canvas.height;ctx.moveTo(x+1.3,y);ctx.arc(x,y,1.3,0,Math.PI*2);}ctx.fill();}
   if(samples){

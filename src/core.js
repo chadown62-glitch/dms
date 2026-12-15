@@ -84,16 +84,31 @@ function hasSpatialFace(lm){
 // All geometry in pixel-equivalent coordinates; ratios are calibrated proxies, not physical gaze angles.
 function features(lm,w,h){
  if(!Array.isArray(lm)||lm.length<478||!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return null;
- const ids=[33,133,159,145,468,362,263,386,374,473,1,234,454,10,152];
- if(ids.some(i=>!lm[i]||!Number.isFinite(lm[i].x)||!Number.isFinite(lm[i].y)||lm[i].x<0||lm[i].x>1||lm[i].y<0||lm[i].y>1))return null;
+ // Separate eyelid geometry from iris evidence. An iris can be unreliable
+ // during bilateral closure; never manufacture a gaze coordinate.
+ const ids=[33,133,159,145,362,263,386,374,1,234,454,10,152];
+ const pointOK=i=>!!lm[i]&&Number.isFinite(lm[i].x)&&Number.isFinite(lm[i].y)&&lm[i].x>=0&&lm[i].x<=1&&lm[i].y>=0&&lm[i].y<=1;
+ if(ids.some(i=>!pointOK(i)))return null;
  const p=i=>({x:lm[i].x*w,y:lm[i].y*h}),sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),dot=(a,b)=>a.x*b.x+a.y*b.y, norm=a=>Math.hypot(a.x,a.y),mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
  const l=p(234),r=p(454),top=p(10),bottom=p(152),nose=p(1),axis=sub(r,l),fw=norm(axis);if(fw<w*.10)return null;
  const ux={x:axis.x/fw,y:axis.y/fw},uy={x:-ux.y,y:ux.x};const fh=dot(sub(bottom,top),uy);if(fh<h*.10||fh/fw<.45||fh/fw>2.5)return null;
- function eye(a,b,u,d,i){const A=p(a),B=p(b),U=p(u),D=p(d),I=p(i),v=sub(B,A),ew=norm(v);if(ew<fw*.09)return null;const ex={x:v.x/ew,y:v.y/ew},ey={x:-ex.y,y:ex.x},op=dot(sub(D,U),ey)/ew;if(op<0||op>.65)return null;const x=dot(sub(I,mid(A,B)),ex)/ew,y=dot(sub(I,mid(U,D)),ey)/ew;if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(x)>.75||Math.abs(y)>.5)return null;return {open:op,x,y};}
+ function eye(a,b,u,d,i){const A=p(a),B=p(b),U=p(u),D=p(d),v=sub(B,A),ew=norm(v);if(ew<fw*.09)return null;const ex={x:v.x/ew,y:v.y/ew},ey={x:-ex.y,y:ex.x},op=dot(sub(D,U),ey)/ew;if(op<0||op>.65)return null;
+  if(!pointOK(i))return {open:op,irisOK:false};
+  const I=p(i),x=dot(sub(I,mid(A,B)),ex)/ew,y=dot(sub(I,mid(U,D)),ey)/ew;
+  return {open:op,x,y,irisOK:Number.isFinite(x)&&Number.isFinite(y)&&Math.abs(x)<=.75&&Math.abs(y)<=.5};}
  const a=eye(33,133,159,145,468),b=eye(362,263,386,374,473);if(!a||!b)return null;
- const geometry={headX:dot(sub(nose,mid(l,r)),ux)/fw,headY:dot(sub(nose,top),uy)/fh,eyeX:(a.x+b.x)/2,eyeY:(a.y+b.y)/2,openA:a.open,openB:b.open,eyeDiff:Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))};
+ const lids={headX:dot(sub(nose,mid(l,r)),ux)/fw,headY:dot(sub(nose,top),uy)/fh,openA:a.open,openB:b.open};
+ if(!validLids(lids))return null;
+ if(!a.irisOK||!b.irisOK){
+  // Absolute aperture guard is additional to the calibrated relative
+  // closure threshold. Neither an open eye nor unilateral occlusion qualifies.
+  return a.open<.11&&b.open<.11?{...lids,lidOnly:true}:null;
+ }
+ const geometry={headX:lids.headX,headY:lids.headY,eyeX:(a.x+b.x)/2,eyeY:(a.y+b.y)/2,openA:a.open,openB:b.open,eyeDiff:Math.max(Math.abs(a.x-b.x),Math.abs(a.y-b.y))};
  return valid(geometry)?geometry:null;
 }
+const validLids=f=>!!f&&['headX','headY','openA','openB'].every(k=>Number.isFinite(f[k]))&&Math.abs(f.headX)<=.75&&f.headY>=0&&f.headY<=1&&f.openA>=0&&f.openA<=0.65&&f.openB>=0&&f.openB<=0.65;
+const lidOnlyValid=f=>f?.lidOnly===true&&validLids(f)&&f.openA<.11&&f.openB<.11&&!('eyeX' in f)&&!('eyeY' in f)&&!('eyeDiff' in f);
 const KEYS=['headX','headY','eyeX','eyeY','openA','openB','eyeDiff'];
 const valid=f=>!!f&&KEYS.every(k=>Number.isFinite(f[k]))&&Math.abs(f.headX)<=.75&&f.headY>=0&&f.headY<=1&&Math.abs(f.eyeX)<=.75&&Math.abs(f.eyeY)<=.5&&f.openA>=0&&f.openA<=.65&&f.openB>=0&&f.openB<=.65&&f.eyeDiff>=0&&f.eyeDiff<=1.5;
 function calibrate(samples){
@@ -117,6 +132,7 @@ class CalibrationWindow {
   this.last=t;
   let kind=null,reason='';
   if(faceCount!==1){kind=faceCount>1?'multipleFaces':'noFace';reason=faceCount>1?'Multiple faces in monitoring area; select an unambiguous driver zone':'Exactly one visible face required';}
+  else if(lidOnlyValid(f)){kind='blinkOrOcclusion';reason='Bilateral eyelid closure; iris unavailable';}
   else if(!valid(f)){kind='invalidGeometry';reason='Facial geometry not reliable';}
   else if(f.openA<.11||f.openB<.11){kind='blinkOrOcclusion';reason='Eyes not sufficiently open or visible (blink, glasses or angle)';}
   else if(f.eyeDiff>.15){kind='eyeAlignment';reason='Eye alignment inconsistent; face the camera';}
@@ -146,7 +162,9 @@ class CalibrationWindow {
 }
 
 function classify(f,base){
- if(!valid(f)||!valid(base)||base.openA<.11||base.openB<.11)return 'unknown';
+ if(!valid(base)||base.openA<.11||base.openB<.11)return 'unknown';
+ if(lidOnlyValid(f))return f.openA<base.openA*.43&&f.openB<base.openB*.43?'closed':'unknown';
+ if(!valid(f))return 'unknown';
  if(f.openA<base.openA*.43&&f.openB<base.openB*.43)return 'closed';
  if(f.openA<base.openA*.55||f.openB<base.openB*.55||f.eyeDiff>.17)return 'unknown';
  const d=k=>Math.abs(f[k]-base[k]);
@@ -158,6 +176,7 @@ function classify(f,base){
 function observationReason(f,base,faceCount,obs){
  if(faceCount===0)return 'no_face';
  if(faceCount!==1)return 'multiple_faces';
+ if(lidOnlyValid(f))return !valid(base)||base.openA<.11||base.openB<.11?'calibration_required':obs==='closed'?'both_eyes_closed':'eye_visibility';
  if(!valid(f))return 'invalid_geometry';
  if(!valid(base)||base.openA<.11||base.openB<.11)return 'calibration_required';
  if(obs==='closed')return 'both_eyes_closed';
