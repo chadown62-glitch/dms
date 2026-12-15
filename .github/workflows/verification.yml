@@ -45,5 +45,6 @@ jobs:
       - run: python tests/camera_preflight_test.py
       - run: python tests/vision_adapter_test.py
       - run: python tests/speed_browser_test.py
+      - run: python tests/demo_browser_test.py
       - run: python tests/recorded_video_test.py
       - run: python tests/mutation_test.py
