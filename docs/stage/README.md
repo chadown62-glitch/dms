@@ -44,3 +44,6 @@ Les 15 scénarios navigateur et les 28 valeurs de seuil HMI ont réussi. L'inter
 ## Audit approfondi — PR #23
 
 Classeur désormais à 16 onglets (Audit bugs et Blocages ajoutés). Trois défauts corrigés, 79 tests moteur réussis, 20 000 perturbations synthétiques sans violation du domaine de géométrie contrôlé; 5 workflows candidat verts. SCRUM-17 et SCRUM-18 clôturés dans leur périmètre documentaire/connexion. Voir [responsabilités IVV et gates](VERIFICATION_RESPONSIBILITIES.md), [audit](../DEEP_REGRESSION_AUDIT.md), [connexion caméra](../CAMERA_CONNECTION_RECORD.md). La validation sur la caméra physique de ces changements reste à faire.
+
+## Audit complémentaire — candidat D4/D5
+Le classeur ajoute deux contre-exemples synthétiques : iris individuel hors domaine masqué par la moyenne, et divergence verticale annulée par la moyenne. 76 tests moteur exécutés via harnais JS, deux régressions échouent sur la baseline et passent sur le candidat. CI native et retest physique requis. La référence logicielle du classeur reste celle du dernier code validé; ces modifications sont candidates.
