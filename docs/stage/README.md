@@ -1,6 +1,6 @@
 # DMS — Dossier de suivi du stage
 
-**Version documentaire : 15 décembre 2026** · **Référence du code :** `15d7a995dae1361ec1a772abd9cc7fbe4cdb5651` · **Jira :** 45/106 terminés, 8 en cours, 53 à faire.
+**Version documentaire : 15 décembre 2026** · **Référence du code :** `2c6335af5a4ec46ef99d5acc6beac0d807abd209` · **Jira :** 47/106 terminés, 6 en cours, 53 à faire.
 
 ## Livrables
 
@@ -40,3 +40,7 @@ Les statuts des exigences et tests sont des formules reliées à l'onglet Jira. 
 ## Mise à jour — PR #21 et #22
 
 Les 15 scénarios navigateur et les 28 valeurs de seuil HMI ont réussi. L'interface affiche les quatre seuils et signale que la vitesse mesurée n'est pas connectée. SCRUM-39 et SCRUM-50 sont terminés pour leur périmètre prototype. La CI documentaire vérifie le classeur; pas de nouvelle mesure physique ni de présentation finale effectuée.
+
+## Audit approfondi — PR #23
+
+Classeur désormais à 16 onglets (Audit bugs et Blocages ajoutés). Trois défauts corrigés, 79 tests moteur réussis, 20 000 perturbations synthétiques sans violation du domaine de géométrie contrôlé; 5 workflows candidat verts. SCRUM-17 et SCRUM-18 clôturés dans leur périmètre documentaire/connexion. Voir [responsabilités IVV et gates](VERIFICATION_RESPONSIBILITIES.md), [audit](../DEEP_REGRESSION_AUDIT.md), [connexion caméra](../CAMERA_CONNECTION_RECORD.md). La validation sur la caméra physique de ces changements reste à faire.

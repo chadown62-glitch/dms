@@ -1,6 +1,6 @@
 # Architecture globale — DMS (stage)
 
-Référence logicielle : `15d7a995dae1361ec1a772abd9cc7fbe4cdb5651`. Prototype stationnaire; aucune commande véhicule. Les sources sont exclusives.
+Référence logicielle : `2c6335af5a4ec46ef99d5acc6beac0d807abd209`. Prototype stationnaire; aucune commande véhicule. Les sources sont exclusives.
 
 ```mermaid
 flowchart LR
@@ -88,3 +88,7 @@ PR #20 : après 350 ms sans géométrie exploitable, la référence est invalid�
 ## HMI vitesse et vérification documentaire
 
 La PR #21 affiche les quatre seuils effectifs (potentiel, avertissement, critique et cumul) et indique la vitesse mesurée non connectée. La PR #22 vérifie la cohérence du classeur, sans dépendance au runtime DMS et sans connexion externe Jira.
+
+## Audit de robustesse — PR #23
+
+La géométrie retourne null si les ratios dérivés sortent du domaine existant. FaceContinuity invalide une référence terminée, tandis que CalibrationWindow continue de redémarrer sa fenêtre pendant la calibration demandée. Le contrôle initial de piste vidéo est partagé entre probe et live. Aucune modification des seuils d'alerte.

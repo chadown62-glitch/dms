@@ -1,6 +1,6 @@
 # UML — objets, séquences et états
 
-Référence : `15d7a995dae1361ec1a772abd9cc7fbe4cdb5651`. Les classes réelles sont distinguées des objets de données conceptuels.
+Référence : `2c6335af5a4ec46ef99d5acc6beac0d807abd209`. Les classes réelles sont distinguées des objets de données conceptuels.
 
 ## Diagramme de classes
 
@@ -182,3 +182,5 @@ Vue pédagogique non exhaustive : le cumul peut déclencher une alerte sur plusi
 PR #20 : `FaceContinuity` est une classe réelle. L'adaptateur invalide la référence après perte prolongée, y compris au retour d'une géométrie valide après la limite. Le JSON comporte `currentMode` et `visionEvidence`, pour distinguer la session productrice des agrégats du mode actuel.
 
 PR #21 : `show()` affiche également le seuil potentiel issu de `Decision`. Aucun changement des classes du moteur.
+
+PR #23 : `cameraTrackError(tracks)` est une fonction partagée de l'adaptateur (une piste live et non mutée). `features()` rejette les ratios invalides; `FaceContinuity` invalide seulement une référence terminée, pas la demande de calibration en cours.

@@ -1,7 +1,7 @@
 {
   "schema": "dms-stage-tracker-1",
   "asOf": "2026-12-15",
-  "sourceCommit": "15d7a995dae1361ec1a772abd9cc7fbe4cdb5651",
+  "sourceCommit": "2c6335af5a4ec46ef99d5acc6beac0d807abd209",
   "sheets": [
     {
       "name": "Pilotage",
@@ -23,8 +23,8 @@
         ],
         [
           "Référence logicielle",
-          "15d7a995dae1361ec1a772abd9cc7fbe4cdb5651",
-          "PR #21 intégrée (4 workflows verts); PR #22 documentation et contrôle intégrés (5 workflows verts). CI combinée en cours au relevé."
+          "2c6335af5a4ec46ef99d5acc6beac0d807abd209",
+          "PR #23 intégrée après CI candidate 5/5. 5/5 workflows main verts."
         ],
         [
           "Tickets total",
@@ -38,7 +38,7 @@
           "Terminés",
           {
             "f": "COUNTIF(Jira!C2:C107,\"Terminé\")",
-            "v": 45
+            "v": 47
           },
           "Statut Jira, pas certification."
         ],
@@ -46,7 +46,7 @@
           "En cours",
           {
             "f": "COUNTIF(Jira!C2:C107,\"En cours\")",
-            "v": 8
+            "v": 6
           },
           "Statut Jira."
         ],
@@ -62,7 +62,7 @@
           "Avancement Jira",
           {
             "f": "IFERROR(B5/B4,0)",
-            "v": 0.42452830188679247,
+            "v": 0.44339622641509435,
             "pct": true
           },
           "Proportion des tickets clôturés."
@@ -124,6 +124,26 @@
           "Contrôle documentaire",
           "5/5 tests",
           "PR #22; comparaison binaire XLSX, liens aller/retour, compteurs et statuts."
+        ],
+        [
+          "Audit de bugs (PR #23)",
+          "3 corrections",
+          "Géométrie invalide, calibration en cours et validation initiale du flux caméra."
+        ],
+        [
+          "Tests du moteur (PR #23)",
+          "79/79",
+          "Rejeu des tests exacts et CI candidate verte."
+        ],
+        [
+          "Fuzz géométrique",
+          "20 000 cas",
+          "7 580 acceptés dans les limites existantes; 12 420 rejetés; 0 violation vérifiée. Pas de mesure de précision physique."
+        ],
+        [
+          "Tickets en cours bloqués",
+          6,
+          "Voir onglet Blocages et VERIFICATION_RESPONSIBILITIES.md."
         ]
       ]
     },
@@ -295,7 +315,7 @@
         [
           "SCRUM-17",
           "US-01.5 — Establish requirements traceability",
-          "En cours",
+          "Terminé",
           "DMS",
           "SCRUM-5",
           "p0",
@@ -304,7 +324,7 @@
         [
           "SCRUM-18",
           "US-02.1 — Camera connectivity",
-          "En cours",
+          "Terminé",
           "DMS",
           "SCRUM-6",
           "p0",
@@ -1115,7 +1135,7 @@
         "Vérification",
         "Statut Jira",
         "Évidence / limitation",
-        "Rôle proposé",
+        "Responsabilité IVV (rôle)",
         "Implémentation / test"
       ],
       "widths": [
@@ -1142,9 +1162,9 @@
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B2,Jira!$A$2:$A$107,0))",
             "v": "À faire"
           },
-          "Synthetic/recorded/mocked sources CI green; actual RGB smoke; sustained qualification open.",
+          "SCRUM-18 terminé pour le dossier de connexion RGB et le fallback documenté. Femto Bolt RGB 640×480 nominal 30fps observé; qualification physique complète TC-18 ouverte. PR #23 contrôle le nombre et l'état initial des pistes.",
           "Integration / bench operator",
-          "src/app.js; tests/browser_test.py; tests/recorded_video_test.py; tests/camera_preflight_test.py"
+          "src/app.js; tests/browser_test.py; tests/recorded_video_test.py; tests/camera_preflight_test.py; tests/vision_adapter_test.py"
         ],
         [
           "R02",
@@ -1202,9 +1222,9 @@
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B6,Jira!$A$2:$A$107,0))",
             "v": "À faire"
           },
-          "PR #20 intégrée: géométrie invalide prolongée impose recalibration; avertissement retenu. Tests logiciels et mock navigateur verts; cas physique ouvert.",
+          "PR #23 : ratios géométriques impossibles rejetés avant le contrôle de continuité, tests géométriques et navigateur verts. Fuzz 20 000 cas, 0 violation de domaine; pas de mesure d'exactitude réelle.",
           "Fault IVV",
-          "src/core.js Engine/classify; src/app.js cameraFrameClock; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs"
+          "src/core.js Engine/classify; src/app.js cameraFrameClock; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs; tests/vision_adapter_test.py; tests/geometry_stress.test.cjs"
         ],
         [
           "R06",
@@ -1217,9 +1237,9 @@
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B7,Jira!$A$2:$A$107,0))",
             "v": "À faire"
           },
-          "PR #20 intégrée: perte prolongée de géométrie et retour à la limite testés. Watchdog/résolution inchangés; essai physique ouvert.",
+          "PR #23 : vérification d'une piste vidéo live non mutée à l'acquisition; quatre formes de flux invalides rejetées. Surveillance du flux et récupération testées en simulation; contenu figé et physique ouverts.",
           "Integration / bench operator",
-          "src/app.js watchdog/cameraFrameClock; tests/camera_preflight_test.py; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs"
+          "src/app.js watchdog/cameraFrameClock; tests/camera_preflight_test.py; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs; tests/vision_adapter_test.py"
         ],
         [
           "R07",
@@ -1247,9 +1267,9 @@
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B9,Jira!$A$2:$A$107,0))",
             "v": "À faire"
           },
-          "PR #20 intégrée: FaceContinuity, seuil de continuité 350 ms, 4 nouveaux tests; calibration stable et récupération testées en simulation. Nouvel essai réel requis.",
+          "PR #23 : perte prolongée pendant la calibration redémarre la fenêtre sans annuler la demande; référence terminée invalidée en cas de géométrie invalide prolongée. Rejeu 21 observations / 2000 ms; CI verte. Retest physique requis.",
           "Perception IVV / bench operator",
-          "src/core.js CalibrationWindow; tests/calibration_window.test.cjs; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs"
+          "src/core.js CalibrationWindow; tests/calibration_window.test.cjs; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs; tests/vision_adapter_test.py; tests/geometry_stress.test.cjs"
         ],
         [
           "R09",
@@ -1503,7 +1523,7 @@
         "Cas de test",
         "TC liés",
         "TC terminés",
-        "Rôle proposé",
+        "Responsabilité IVV (rôle)",
         "Code / tests",
         "Preuve / limite",
         "Statut Jira",
@@ -1527,7 +1547,7 @@
         [
           "R01",
           "SCRUM-56",
-          "SCRUM-18 (En cours); SCRUM-19 (Terminé); SCRUM-40 (Terminé)",
+          "SCRUM-18 (Terminé); SCRUM-19 (Terminé); SCRUM-40 (Terminé)",
           "SCRUM-41; SCRUM-45",
           "TC-01 / SCRUM-73; TC-18 / SCRUM-90; TC-23 / SCRUM-102",
           {
@@ -1539,8 +1559,8 @@
             "v": 2
           },
           "Integration / bench operator",
-          "src/app.js; tests/browser_test.py; tests/recorded_video_test.py; tests/camera_preflight_test.py",
-          "Synthetic/recorded/mocked sources CI green; actual RGB smoke; sustained qualification open.",
+          "src/app.js; tests/browser_test.py; tests/recorded_video_test.py; tests/camera_preflight_test.py; tests/vision_adapter_test.py",
+          "SCRUM-18 terminé pour le dossier de connexion RGB et le fallback documenté. Femto Bolt RGB 640×480 nominal 30fps observé; qualification physique complète TC-18 ouverte. PR #23 contrôle le nombre et l'état initial des pistes.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B2,Jira!$A$2:$A$107,0))",
             "v": "À faire"
@@ -1631,8 +1651,8 @@
             "v": 1
           },
           "Fault IVV",
-          "src/core.js Engine/classify; src/app.js cameraFrameClock; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs",
-          "PR #20 intégrée: géométrie invalide prolongée impose recalibration; avertissement retenu. Tests logiciels et mock navigateur verts; cas physique ouvert.",
+          "src/core.js Engine/classify; src/app.js cameraFrameClock; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs; tests/vision_adapter_test.py; tests/geometry_stress.test.cjs",
+          "PR #23 : ratios géométriques impossibles rejetés avant le contrôle de continuité, tests géométriques et navigateur verts. Fuzz 20 000 cas, 0 violation de domaine; pas de mesure d'exactitude réelle.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B6,Jira!$A$2:$A$107,0))",
             "v": "À faire"
@@ -1654,8 +1674,8 @@
             "v": 2
           },
           "Integration / bench operator",
-          "src/app.js watchdog/cameraFrameClock; tests/camera_preflight_test.py; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs",
-          "PR #20 intégrée: perte prolongée de géométrie et retour à la limite testés. Watchdog/résolution inchangés; essai physique ouvert.",
+          "src/app.js watchdog/cameraFrameClock; tests/camera_preflight_test.py; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs; tests/vision_adapter_test.py",
+          "PR #23 : vérification d'une piste vidéo live non mutée à l'acquisition; quatre formes de flux invalides rejetées. Surveillance du flux et récupération testées en simulation; contenu figé et physique ouverts.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B7,Jira!$A$2:$A$107,0))",
             "v": "À faire"
@@ -1700,8 +1720,8 @@
             "v": 1
           },
           "Perception IVV / bench operator",
-          "src/core.js CalibrationWindow; tests/calibration_window.test.cjs; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs",
-          "PR #20 intégrée: FaceContinuity, seuil de continuité 350 ms, 4 nouveaux tests; calibration stable et récupération testées en simulation. Nouvel essai réel requis.",
+          "src/core.js CalibrationWindow; tests/calibration_window.test.cjs; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs; tests/vision_adapter_test.py; tests/geometry_stress.test.cjs",
+          "PR #23 : perte prolongée pendant la calibration redémarre la fenêtre sans annuler la demande; référence terminée invalidée en cas de géométrie invalide prolongée. Rejeu 21 observations / 2000 ms; CI verte. Retest physique requis.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B9,Jira!$A$2:$A$107,0))",
             "v": "À faire"
@@ -2056,7 +2076,7 @@
         [
           "R24",
           "SCRUM-101",
-          "SCRUM-18 (En cours)",
+          "SCRUM-18 (Terminé)",
           "SCRUM-55",
           "",
           {
@@ -3250,7 +3270,7 @@
           "Calibration",
           "src/core.js: CalibrationWindow, calibrate",
           "Échantillons valides, référence médiane et contrôle de stabilité",
-          "≥20 observations, ≥2000 ms de preuve valide adjacente",
+          "≥20 observations, ≥2000 ms de preuve valide adjacente; nouvelle fenêtre après perte sans annuler la demande de calibration",
           "R08"
         ],
         [
@@ -3435,6 +3455,13 @@
           "missingSince, invalidated",
           "update(t,hasGeometry)",
           "Retourne true une fois à la limite 350 ms; app invalide référence"
+        ],
+        [
+          "cameraTrackError",
+          "Fonction",
+          "tracks: MediaStreamTrack[]",
+          "cameraTrackError(tracks)",
+          "Retourne motif ou null; exactement une piste live et non mutée"
         ]
       ]
     },
@@ -3572,7 +3599,7 @@
           "Caméra → navigateur",
           "MediaStream RGB / video",
           "pixels, fps nominal",
-          "Permission; track live; pas audio",
+          "Permission; exactement 1 piste live et non mutée; pas audio",
           "Données capteur non certifiées"
         ],
         [
@@ -3783,9 +3810,9 @@
         [
           "main",
           "Référence logicielle",
-          "CI combinée en cours au relevé",
-          "c10cb583cd38f6c3210acbd33d99533c911071b6",
-          "https://github.com/chadown62-glitch/dms/actions/runs/49513905053"
+          "5/5 workflows main verts",
+          "2c6335af5a4ec46ef99d5acc6beac0d807abd209",
+          "https://github.com/chadown62-glitch/dms/actions/runs/49516747652"
         ],
         [
           "PR #20",
@@ -3835,6 +3862,20 @@
           "5 tests + XLSX exact : succès",
           "885a060568882d27aca61b49fc9fd51f792aad0a",
           "https://github.com/chadown62-glitch/dms/actions/runs/49513504962"
+        ],
+        [
+          "PR #23",
+          "Audit profond : géométrie, calibration et acquisition",
+          "Fusionnée, 5 workflows verts",
+          "2c6335af5a4ec46ef99d5acc6beac0d807abd209",
+          "https://github.com/chadown62-glitch/dms/pull/23"
+        ],
+        [
+          "CI PR #23",
+          "DMS verification",
+          "4/4 jobs réussis",
+          "90399973feaa00c010da3abbf3642b95414f702b",
+          "https://github.com/chadown62-glitch/dms/actions/runs/49516341101"
         ]
       ]
     },
@@ -3906,6 +3947,12 @@
           "PR #21 et #22 intégrées",
           "15/15 scénarios navigateur; 28/28 seuils HMI; 5/5 tests de suivi. 45/106 tickets terminés.",
           "SCRUM-39 et SCRUM-50 clôturés; présentation et mesures physiques à réaliser."
+        ],
+        [
+          "15/12/2026",
+          "Audit profond / PR #23",
+          "3 défauts corrigés; 79/79 tests; 20 000 cas de fuzz; 47/106 tickets terminés.",
+          "SCRUM-17 et SCRUM-18 clôturés dans leur périmètre. Autres gates et retest physique ouverts."
         ]
       ]
     },
@@ -3924,7 +3971,7 @@
       "rows": [
         [
           "Dépôt GitHub",
-          "https://github.com/chadown62-glitch/dms/tree/15d7a995dae1361ec1a772abd9cc7fbe4cdb5651",
+          "https://github.com/chadown62-glitch/dms/tree/2c6335af5a4ec46ef99d5acc6beac0d807abd209",
           "Baseline logicielle"
         ],
         [
@@ -3981,6 +4028,135 @@
           "PR #22",
           "https://github.com/chadown62-glitch/dms/pull/22",
           "Validation documentaire"
+        ],
+        [
+          "Audit régressions",
+          "https://github.com/chadown62-glitch/dms/blob/2c6335af5a4ec46ef99d5acc6beac0d807abd209/docs/DEEP_REGRESSION_AUDIT.md",
+          "Défauts et corrections"
+        ],
+        [
+          "Connexion caméra",
+          "https://github.com/chadown62-glitch/dms/blob/2c6335af5a4ec46ef99d5acc6beac0d807abd209/docs/CAMERA_CONNECTION_RECORD.md",
+          "Preuve de connexion RGB"
+        ],
+        [
+          "Responsabilités IVV",
+          "https://github.com/chadown62-glitch/dms/blob/edc06d095134b864324cfab75c191888df9f3659/docs/stage/VERIFICATION_RESPONSIBILITIES.md",
+          "17 exigences reliées à 24 associations de tests"
+        ]
+      ]
+    },
+    {
+      "name": "Audit bugs",
+      "headers": [
+        "ID",
+        "Défaut",
+        "Impact",
+        "Correction",
+        "Preuve logicielle",
+        "Statut / limite"
+      ],
+      "widths": [
+        12,
+        47,
+        38,
+        57,
+        65,
+        41
+      ],
+      "rows": [
+        [
+          "D1",
+          "Ratios dérivés hors domaine acceptés par le contrôle de continuité",
+          "Référence obsolète après géométrie impossible",
+          "features() rejette les ratios hors domaine existant",
+          "Régression échoue sur baseline, 6/6 géométrie candidate; 20 000 perturbations, 0 violation",
+          "Corrigé logiciel; retest physique"
+        ],
+        [
+          "D2",
+          "Perte prolongée annule une calibration en cours",
+          "Opérateur doit redemander manuellement",
+          "Invalider uniquement une référence terminée; CalibrationWindow redémarre",
+          "Rejeu 21 observations/2000 ms après perte; navigateur CI vert",
+          "Corrigé logiciel; retest physique"
+        ],
+        [
+          "D3",
+          "Flux caméra invalide non rejeté au démarrage",
+          "Acquisition dégradée ou démarrage incohérent",
+          "Contrôle partagé probe/live : une piste live et non mutée",
+          "4 configurations invalides testées; nettoyage ressources vérifié navigateur",
+          "Corrigé logiciel; retest physique"
+        ],
+        [
+          "L1",
+          "Contenu vidéo potentiellement figé malgré timestamps croissants",
+          "Horloge ne prouve pas l'actualité de l'image",
+          "Diagnostic de contenu à concevoir sans confondre immobilité et gel",
+          "Non reproduit sur matériel; pas de correctif revendiqué",
+          "Ouvert"
+        ],
+        [
+          "L2",
+          "Calibrage stable hors direction de référence",
+          "Référence relative, pas d'angle absolu",
+          "Protocole avec référence indépendante",
+          "Limite déjà reproduite synthétiquement; TC-21 ouvert",
+          "Ouvert"
+        ]
+      ]
+    },
+    {
+      "name": "Blocages",
+      "headers": [
+        "Ticket",
+        "Sujet",
+        "État au relevé",
+        "Condition de clôture"
+      ],
+      "widths": [
+        16,
+        53,
+        24,
+        85
+      ],
+      "rows": [
+        [
+          "SCRUM-2",
+          "Task 2",
+          "En cours",
+          "Aucun contenu; propriétaire doit définir la mission ou décider archivage."
+        ],
+        [
+          "SCRUM-3",
+          "Task 3",
+          "En cours",
+          "Aucun contenu; propriétaire doit définir la mission ou décider archivage."
+        ],
+        [
+          "SCRUM-5",
+          "EP-01 — Requirements and architecture",
+          "En cours",
+          "Approbation du périmètre, exigences et politiques SCRUM-14/16."
+        ],
+        [
+          "SCRUM-8",
+          "EP-04 — Distraction decision engine",
+          "En cours",
+          "Politique avertissement/récupération approuvée; tests logiciels déjà verts."
+        ],
+        [
+          "SCRUM-9",
+          "EP-05 — Speed-adaptive monitoring",
+          "En cours",
+          "Source réelle autorisée et TC-17, ou révision explicite du périmètre."
+        ],
+        [
+          "SCRUM-11",
+          "EP-07 — Verification and validation",
+          "En cours",
+          "Mesures réelles, vérité terrain, performance, preuve des exigences; pas de résultat inventé."
         ]
       ]
     }

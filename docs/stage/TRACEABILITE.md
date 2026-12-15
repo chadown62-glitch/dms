@@ -1,17 +1,17 @@
 # Matrice de traçabilité R01–R24
 
-Instantané 15/12/2026, baseline logicielle `15d7a995dae1361ec1a772abd9cc7fbe4cdb5651`. Statut de workflow ≠ résultat de validation ≠ approbation. R01–R17 provisoires; R18–R24 propositions. Les rôles IVV sont proposés, pas des affectations nominatives approuvées.
+Instantané 15/12/2026, baseline logicielle `2c6335af5a4ec46ef99d5acc6beac0d807abd209`. Statut de workflow ≠ résultat de validation ≠ approbation. R01–R17 provisoires; R18–R24 propositions. Les rôles IVV sont proposés, pas des affectations nominatives approuvées.
 
 | Requirement | Jira | Stories livraison | Cas de test | Tests clôturés / liés | Preuve / limite |
 |---|---|---|---|---:|---|
-| R01 | SCRUM-56 | SCRUM-18, SCRUM-19, SCRUM-40 | TC-01, TC-18, TC-23 | 2/3 | Synthetic/recorded/mocked sources CI green; actual RGB smoke; sustained qualification open. |
+| R01 | SCRUM-56 | SCRUM-18, SCRUM-19, SCRUM-40 | TC-01, TC-18, TC-23 | 2/3 | SCRUM-18 terminé pour le dossier de connexion RGB et le fallback documenté. Femto Bolt RGB 640×480 nominal 30fps observé; qualification physique complète TC-18 ouverte. PR #23 contrôle le nombre et l'état initial des pistes. |
 | R02 | SCRUM-57 | SCRUM-28, SCRUM-33, SCRUM-37 | TC-02 | 1/1 | Boundary and sample-rate tests pass; policy approval open. |
 | R03 | SCRUM-58 | SCRUM-29, SCRUM-33 | TC-03 | 1/1 | Rolling expiry and partial clipping pass; policy approval open. |
 | R04 | SCRUM-59 | SCRUM-22, SCRUM-25 | TC-04, TC-19 | 1/2 | Synthetic closure/blink pass; actual model accuracy open. |
-| R05 | SCRUM-60 | SCRUM-30, SCRUM-32, SCRUM-37 | TC-05 | 1/1 | PR #20 intégrée: géométrie invalide prolongée impose recalibration; avertissement retenu. Tests logiciels et mock navigateur verts; cas physique ouvert. |
-| R06 | SCRUM-61 | SCRUM-20, SCRUM-21 | TC-06, TC-20, TC-23 | 2/3 | PR #20 intégrée: perte prolongée de géométrie et retour à la limite testés. Watchdog/résolution inchangés; essai physique ouvert. |
+| R05 | SCRUM-60 | SCRUM-30, SCRUM-32, SCRUM-37 | TC-05 | 1/1 | PR #23 : ratios géométriques impossibles rejetés avant le contrôle de continuité, tests géométriques et navigateur verts. Fuzz 20 000 cas, 0 violation de domaine; pas de mesure d'exactitude réelle. |
+| R06 | SCRUM-61 | SCRUM-20, SCRUM-21 | TC-06, TC-20, TC-23 | 2/3 | PR #23 : vérification d'une piste vidéo live non mutée à l'acquisition; quatre formes de flux invalides rejetées. Surveillance du flux et récupération testées en simulation; contenu figé et physique ouverts. |
 | R07 | SCRUM-62 | SCRUM-31, SCRUM-32 | TC-07 | 1/1 | 500 ms recovery and warning retention pass in session; policy approval open. |
-| R08 | SCRUM-63 | SCRUM-22, SCRUM-23, SCRUM-24, SCRUM-26 | TC-08, TC-21 | 1/2 | PR #20 intégrée: FaceContinuity, seuil de continuité 350 ms, 4 nouveaux tests; calibration stable et récupération testées en simulation. Nouvel essai réel requis. |
+| R08 | SCRUM-63 | SCRUM-22, SCRUM-23, SCRUM-24, SCRUM-26 | TC-08, TC-21 | 1/2 | PR #23 : perte prolongée pendant la calibration redémarre la fenêtre sans annuler la demande; référence terminée invalidée en cas de géométrie invalide prolongée. Rejeu 21 observations / 2000 ms; CI verte. Retest physique requis. |
 | R09 | SCRUM-64 | SCRUM-46, SCRUM-47 | TC-09, TC-22 | 1/2 | Offline network consent CI pass; third-party live code/traffic and consent governance open. |
 | R10 | SCRUM-65 | SCRUM-37, SCRUM-38, SCRUM-40 | TC-10 | 1/1 | PR #21 : 15/15 scénarios navigateur, export et reset, CI complète verte. PR #20 provenance session; pas de nouvelle acceptation physique. |
 | R11 | SCRUM-66 | SCRUM-43 | TC-11 | 0/1 | PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué. |
@@ -30,3 +30,4 @@ Instantané 15/12/2026, baseline logicielle `15d7a995dae1361ec1a772abd9cc7fbe4cd
 | R24 | SCRUM-101 | SCRUM-18 | À définir | 0/0 | Only one RGB commissioning session, no verified sensor clock. |
 
 La matrice binaire complète, le catalogue des 23 tests et les exigences détaillées se trouvent dans [DMS_Suivi_Stage.xlsx](DMS_Suivi_Stage.xlsx). Sources : [REQUIREMENTS](../REQUIREMENTS.md), [TRACEABILITY](../TRACEABILITY.md), [PROPOSED_GAPS_REVIEW](../PROPOSED_GAPS_REVIEW.md).
+Voir [responsabilités de vérification](VERIFICATION_RESPONSIBILITIES.md) : 17 exigences, 24 associations de test, propriétaire de responsabilité par rôle; acceptation nominative et approbation des exigences restent distinctes.
