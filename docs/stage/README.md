@@ -64,3 +64,6 @@ Trois contrôles initiaux réussis dans le cloud (run 49546613499), sans validat
 Voir [checklist de livraison](../RELEASE_CANDIDATE.md). PR #29 consolidée vers main. Validation physique, CI exacte et approbations encore ouvertes.
 
 Voir aussi [dossier de clôture](../RC1_CLOSURE_DOSSIER.md) et [revue des politiques de défaut](../RC1_FAULT_POLICY_REVIEW.md).
+
+## End-to-end lifecycle register
+The workbook opens on **Lifecycle Trace**: 24 requirement chains, 95 repository file paths, 106 Jira items (102 DMS, four explicitly excluded), 1000 typed edges. See [generated master table](../LIFECYCLE_TRACEABILITY.md). SWREQ and ARCH namespaces disambiguate existing draft software and architecture IDs; linkage and approval are distinct. All views regenerate from the snapshot with the stage CI.

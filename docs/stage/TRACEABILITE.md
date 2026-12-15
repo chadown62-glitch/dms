@@ -1,5 +1,7 @@
 # Matrice de traçabilité R01–R24
 
+**Matrice complète cycle de développement :** [Lifecycle Traceability](../LIFECYCLE_TRACEABILITY.md). Le classeur [DMS_Suivi_Stage.xlsx](DMS_Suivi_Stage.xlsx) s'ouvre sur Lifecycle Trace et contient le registre exhaustif des artefacts, les liens inverses Jira, les preuves et les relations typées. Le tableau historique ci-dessous reste conservé.
+
 Instantané 15/12/2026, baseline logicielle `2c6335af5a4ec46ef99d5acc6beac0d807abd209`. Statut de workflow ≠ résultat de validation ≠ approbation. R01–R17 provisoires; R18–R24 propositions. Les rôles IVV sont proposés, pas des affectations nominatives approuvées.
 
 | Requirement | Jira | Stories livraison | Cas de test | Tests clôturés / liés | Preuve / limite |

@@ -1,6 +1,6 @@
 'use strict';
 // Documentation tool only; does not execute or modify the DMS.
-const fs=require('node:fs');const path=require('node:path');
+const fs=require('node:fs');const path=require('node:path');const {deriveLifecycle,makeTraceMarkdown}=require('./lifecycle.cjs');
 
 function normalizeSnapshot(m){
  if(m.schema!=='dms-stage-tracker-1'||!Array.isArray(m.sheets))throw Error('Unknown snapshot schema');
@@ -38,7 +38,7 @@ function normalizeSnapshot(m){
   for(const key of (t[2]+' '+t[3]).match(/SCRUM-\d+/g)??[])requireStatus(key);
   t[5].v=links.length;t[6].v=links.filter(x=>requireStatus(x[1])==='Terminé').length;
  }
- return m;
+ return deriveLifecycle(m);
 }
 
 function makeXlsx(manifest){
@@ -55,10 +55,10 @@ function makeXlsx(manifest){
  for(let si=0;si<manifest.sheets.length;si++){
   const sh=manifest.sheets[si],rows=[sh.headers,...sh.rows],last=`${col(sh.headers.length-1)}${rows.length}`;
   const cells=rows.map((r,ri)=>{
-   const height=ri===0?32:sh.name==="Matrice TC"?23:Math.min(126,Math.max(28,...r.map((v,ci)=>Math.ceil(String(v&&typeof v==="object"?v.v:v??"").length/Math.max(9,sh.widths[ci]-3))*15+8)));
+   const height=ri===0?32:sh.name==="Matrice TC"?23:Math.min(sh.name==='Lifecycle Trace'||sh.name==='Jira Reverse'||sh.name==='Evidence Register'?220:150,Math.max(28,...r.map((v,ci)=>Math.ceil(String(v&&typeof v==="object"?v.v:v??"").length/Math.max(9,sh.widths[ci]-3))*15+8)));
    return `<row r="${ri+1}" ht="${height}" customHeight="1">${r.map((v,ci)=>{const ref=col(ci)+(ri+1),f=v&&typeof v==="object"&&"f" in v;let s=ri===0?1:ri%2===0?2:0;if(["Terminé","Fusionnée","PASS logiciel (selon Jira)","success"].includes(v))s=3;if(["En cours","NON VALIDÉ","in_progress"].includes(v))s=4;if(sh.name==="Matrice TC"&&ri>0&&ci>0&&typeof v==="number")s=v===1?6:7;if(f&&v.pct)s=5;if(f)return `<c r="${ref}" s="${s}"${typeof v.v==="string"?' t="str"':""}><f>${esc(v.f)}</f><v>${typeof v.v==="string"?esc(v.v):Number(v.v)||0}</v></c>`;if(typeof v==="number")return `<c r="${ref}" s="${s}"><v>${v}</v></c>`;return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`}).join("")}</row>`
   }).join("");
-  files[`xl/worksheets/sheet${si+1}.xml`]=xml+`<worksheet xmlns="${ns}"><dimension ref="A1:${last}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${cells}</sheetData>${["Pilotage","Matrice TC"].includes(sh.name)?"":`<autoFilter ref="A1:${last}"/>`}</worksheet>`
+  files[`xl/worksheets/sheet${si+1}.xml`]=xml+`<worksheet xmlns="${ns}"><dimension ref="A1:${last}"/><sheetViews><sheetView workbookViewId="0">${sh.name==='Lifecycle Trace'?'<pane xSplit="2" ySplit="1" topLeftCell="C2" activePane="bottomRight" state="frozen"/><selection pane="bottomRight" activeCell="C2" sqref="C2"/>':'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/>'}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${cells}</sheetData>${["Pilotage","Matrice TC"].includes(sh.name)?"":`<autoFilter ref="A1:${last}"/>`}</worksheet>`
  }
  const utf8=s=>{const a=[];for(const ch of s){const c=ch.codePointAt(0);if(c<128)a.push(c);else if(c<2048)a.push(192|(c>>6),128|(c&63));else if(c<65536)a.push(224|(c>>12),128|((c>>6)&63),128|(c&63));else a.push(240|(c>>18),128|((c>>12)&63),128|((c>>6)&63),128|(c&63))}return Uint8Array.from(a)};
  const table=Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0}),crc=b=>{let c=0xffffffff;for(const x of b)c=table[(c^x)&255]^(c>>>8);return (c^0xffffffff)>>>0};
@@ -69,14 +69,16 @@ function makeXlsx(manifest){
 module.exports={makeXlsx,normalizeSnapshot};
 if(require.main===module){
  const input=fs.readFileSync(path.join(__dirname,'snapshot.json'),'utf8'),manifest=normalizeSnapshot(JSON.parse(input));
- const serialized=JSON.stringify(manifest,null,2)+'\n',bytes=Buffer.from(makeXlsx(manifest));
+ const serialized=JSON.stringify(manifest,null,2)+'\n',bytes=Buffer.from(makeXlsx(manifest)),md=makeTraceMarkdown(manifest),mdPath=path.join(__dirname,'../LIFECYCLE_TRACEABILITY.md');
  if(process.argv.includes('--check')){
   if(input!==serialized)throw Error('Snapshot derived fields are stale: regenerate');
   if(!fs.readFileSync(path.join(__dirname,'DMS_Suivi_Stage.xlsx')).equals(bytes))throw Error('Workbook differs from snapshot: regenerate');
-  console.log('PASS: stage tracker, cross-links, cached counts and exact XLSX bytes');
+  if(fs.readFileSync(mdPath,'utf8')!==md)throw Error('Lifecycle Markdown differs from snapshot: regenerate');
+  console.log('PASS: stage tracker, lifecycle trace, cached counts and exact XLSX bytes');
  }else{
   fs.writeFileSync(path.join(__dirname,'snapshot.json'),serialized);
   fs.writeFileSync(path.join(__dirname,'DMS_Suivi_Stage.xlsx'),bytes);
+  fs.writeFileSync(mdPath,md);
   console.log('Tracker generated from '+manifest.asOf+' / '+manifest.sourceCommit);
  }
 }
