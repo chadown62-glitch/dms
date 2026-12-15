@@ -242,6 +242,20 @@ with sync_playwright() as p:
     page.locator('#inferenceDelegate').select_option('CPU');expect(state).to_have_text('FAULT')
     assert page.evaluate('frameCb===null')
     print('PASS: GPU preference, startup fallback and backend-change lifecycle')
+    # A different spatial return after a brief disappearance cannot
+    # inherit an accepted reference, even though its relative gaze is equal.
+    page.locator('#driverZone').select_option('all')
+    page.evaluate("window.faceLayout='left';window.faceCount=1;window.away=false;window.badGeometry=false")
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,2200)
+    expect(state).to_have_text('FORWARD')
+    page.evaluate('window.faceCount=0');frames(2300,2300);expect(state).to_have_text('UNKNOWN')
+    page.evaluate("window.faceCount=1;window.faceLayout='right'");frames(2400,2400)
+    expect(state).to_have_text('UNKNOWN')
+    assert page.evaluate('base===null')
+    expect(msg).to_contain_text('inconsistent position')
+    assert page.evaluate('observationMetrics.snapshot().interruptions.face_discontinuity')==1
+    page.locator('#stop').click()
+    print('PASS: discontinuous short face return invalidates old reference')
     # Explicit resize profile passes a full-frame canvas to inference without
     # changing the observation thresholds or using a stale reference.
     page.evaluate("window.frameWidth=640;window.frameHeight=480;window.faceCount=1;window.faceLayout='default';window.away=false;CanvasRenderingContext2D.prototype.drawImage=function(...args){window.lastDraw=args.slice(1)}")

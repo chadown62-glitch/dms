@@ -263,19 +263,29 @@ class PipelineMetrics {
 // face remains detected. True face loss/ambiguity retains the original 350 ms limit.
 // No missing interval is credited to the decision engine.
 class FaceContinuity {
- constructor(){this.missingSince=null;this.missingFaceSince=null;this.invalidated=false;}
- update(t,hasGeometry,hasUniqueFace=hasGeometry){
+ constructor(){this.missingSince=null;this.missingFaceSince=null;this.invalidated=false;this.lastSpatial=null;this.reason=null;}
+ update(t,hasGeometry,hasUniqueFace=hasGeometry,spatial=null){
+  this.reason=null;
+  // Geometry is usable only with a unique spatial face. Conflicting flags
+  // cannot reset continuity or repeatedly re-arm invalidation.
+  hasGeometry=!!hasGeometry&&!!hasUniqueFace;
   if(!hasUniqueFace&&this.missingFaceSince===null)this.missingFaceSince=t;
   const faceExpired=this.missingFaceSince!==null&&t-this.missingFaceSince>=DEFAULTS.maxGapMs;
+  // A short disappearance does not prove continuity. If a valid spatial
+  // signature existed before loss, reject a discontinuous reappearance.
+  // Continuous motion remains unrestricted; this is not identity recognition.
+  const spatialBreak=hasUniqueFace&&this.missingFaceSince!==null&&this.lastSpatial!==null&&!spatiallyConsistent(this.lastSpatial,spatial);
   if(hasUniqueFace)this.missingFaceSince=null;
   if(!hasGeometry&&this.missingSince===null)this.missingSince=t;
   const geometryExpired=this.missingSince!==null&&t-this.missingSince>=1000;
-  const expired=!this.invalidated&&(faceExpired||geometryExpired);
-  if(hasGeometry){this.missingSince=null;this.invalidated=false;return expired;}
+  const expired=!this.invalidated&&(faceExpired||geometryExpired||spatialBreak);
+  if(expired)this.reason=spatialBreak?'face_discontinuity':'prolonged_face_loss';
+  if(hasGeometry){this.missingSince=null;this.invalidated=false;this.lastSpatial=spatial?{...spatial}:null;return expired;}
   if(expired)this.invalidated=true;
   return expired;
  }
 }
+
 
 const scenarios=[
  {name:'Forward',steps:[['forward',6000]],expect:'FORWARD'},

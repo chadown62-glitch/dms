@@ -34,3 +34,28 @@ test('overlap, two in-zone faces or invalid spatial data are never silently sele
  assert.equal(selectDriverFace([l,[]],'left').reason,'ambiguous_driver_zone');
  assert.equal(selectDriverFace([r,cross],'right').landmarks,null);
 });
+
+test('short disappearance followed by a spatial jump invalidates the reference',()=>{
+ const c=new FaceContinuity(),a={x:.35,y:.5,w:.3,h:.4},b={...a,x:.75};
+ assert.equal(c.update(0,true,true,a),false);
+ assert.equal(c.update(100,false,false),false);
+ assert.equal(c.update(200,true,true,b),true);
+ assert.equal(c.reason,'face_discontinuity');
+ assert.equal(c.update(300,true,true,b),false);
+});
+test('consistent brief reappearance and continuous motion retain reference',()=>{
+ const c=new FaceContinuity(),a={x:.35,y:.5,w:.3,h:.4},b={...a,x:.37};
+ c.update(0,true,true,a);c.update(100,false,false);
+ assert.equal(c.update(200,true,true,b),false);
+ assert.equal(c.update(300,true,true,{...a,x:.75}),false);
+});
+test('contradictory geometry flag cannot repeatedly re-arm spatial loss',()=>{
+ const c=new FaceContinuity();assert.equal(c.update(0,true,false),false);
+ assert.equal(c.update(350,true,false),true);assert.equal(c.update(400,true,false),false);
+ assert.equal(c.update(500,true,true),false);
+});
+test('missing spatial evidence after a tracked disappearance does not prove continuity',()=>{
+ const c=new FaceContinuity(),a={x:.35,y:.5,w:.3,h:.4};
+ c.update(0,true,true,a);c.update(100,false,false);
+ assert.equal(c.update(200,true,true,null),true);assert.equal(c.reason,'face_discontinuity');
+});

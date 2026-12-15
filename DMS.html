@@ -265,19 +265,29 @@ class PipelineMetrics {
 // face remains detected. True face loss/ambiguity retains the original 350 ms limit.
 // No missing interval is credited to the decision engine.
 class FaceContinuity {
- constructor(){this.missingSince=null;this.missingFaceSince=null;this.invalidated=false;}
- update(t,hasGeometry,hasUniqueFace=hasGeometry){
+ constructor(){this.missingSince=null;this.missingFaceSince=null;this.invalidated=false;this.lastSpatial=null;this.reason=null;}
+ update(t,hasGeometry,hasUniqueFace=hasGeometry,spatial=null){
+  this.reason=null;
+  // Geometry is usable only with a unique spatial face. Conflicting flags
+  // cannot reset continuity or repeatedly re-arm invalidation.
+  hasGeometry=!!hasGeometry&&!!hasUniqueFace;
   if(!hasUniqueFace&&this.missingFaceSince===null)this.missingFaceSince=t;
   const faceExpired=this.missingFaceSince!==null&&t-this.missingFaceSince>=DEFAULTS.maxGapMs;
+  // A short disappearance does not prove continuity. If a valid spatial
+  // signature existed before loss, reject a discontinuous reappearance.
+  // Continuous motion remains unrestricted; this is not identity recognition.
+  const spatialBreak=hasUniqueFace&&this.missingFaceSince!==null&&this.lastSpatial!==null&&!spatiallyConsistent(this.lastSpatial,spatial);
   if(hasUniqueFace)this.missingFaceSince=null;
   if(!hasGeometry&&this.missingSince===null)this.missingSince=t;
   const geometryExpired=this.missingSince!==null&&t-this.missingSince>=1000;
-  const expired=!this.invalidated&&(faceExpired||geometryExpired);
-  if(hasGeometry){this.missingSince=null;this.invalidated=false;return expired;}
+  const expired=!this.invalidated&&(faceExpired||geometryExpired||spatialBreak);
+  if(expired)this.reason=spatialBreak?'face_discontinuity':'prolonged_face_loss';
+  if(hasGeometry){this.missingSince=null;this.invalidated=false;this.lastSpatial=spatial?{...spatial}:null;return expired;}
   if(expired)this.invalidated=true;
   return expired;
  }
 }
+
 
 const scenarios=[
  {name:'Forward',steps:[['forward',6000]],expect:'FORWARD'},
@@ -474,13 +484,14 @@ async function start(kind,file){stop();const id=epoch;calibrationSummary=null;ob
   }
   if(visionEvidence.decodedSize?.width!==w||visionEvidence.decodedSize?.height!==h){visionEvidence.decodedSize={width:w,height:h};visionEvidence.inferenceInputSize=size;}
   const inferenceStart=performance.now(),result=model.detectForVideo(input,media),inferenceMs=performance.now()-inferenceStart;const faces=result.faceLandmarks||[],selected=DMS.selectDriverFace(faces,$('driverZone').value),face=selected.landmarks;const f=face?DMS.features(face,size.width,size.height):null;const selectedCount=face?1:selected.reason==='multiple_faces'||selected.reason==='ambiguous_driver_zone'?2:0;
-  if(faceContinuity.update(media,!!f&&(!f.lidOnly||DMS.classify(f,base)==='closed'),DMS.hasSpatialFace(face))&&base){base=null;samples=null;observationMetrics?.note('prolonged_face_loss');interrupt('Prolonged face loss; recalibration required');status('Face geometry lost for an extended interval. Recalibrate.');}
+  const spatial=DMS.spatialSignature(face);
+  if(faceContinuity.update(media,!!f&&(!f.lidOnly||DMS.classify(f,base)==='closed'),DMS.hasSpatialFace(face),spatial)&&base){base=null;samples=null;const reason=faceContinuity.reason;observationMetrics?.note(reason);interrupt(reason==='face_discontinuity'?'Discontinuous face return; recalibration required':'Prolonged face loss; recalibration required');status(reason==='face_discontinuity'?'Face returned at an inconsistent position. Recalibrate.':'Face geometry lost for an extended interval. Recalibrate.');}
   const drawOverlay=!!f&&$('landmarkOverlay').checked;
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}else if(drawOverlay||overlayWasDrawn)ctx.clearRect(0,0,canvas.width,canvas.height);
   overlayWasDrawn=drawOverlay;
   if(drawOverlay){ctx.fillStyle='#51e4c4';ctx.beginPath();for(const p of face){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const x=p.x*canvas.width,y=p.y*canvas.height;ctx.moveTo(x+1.3,y);ctx.arc(x,y,1.3,0,Math.PI*2);}ctx.fill();}
   if(samples){
-   const observation=samples.update(f,media,selectedCount,DMS.spatialSignature(face));
+   const observation=samples.update(f,media,selectedCount,spatial);
    calibrationSummary=samples.snapshot();
    $('calibrationReport').textContent=JSON.stringify(calibrationSummary);
    if(observation.base){base=observation.base;samples=null;status('Calibration completed. Off-center visual proxy active.');}
