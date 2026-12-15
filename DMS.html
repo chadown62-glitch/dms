@@ -235,6 +235,11 @@ class ObservationMetrics {
 }
 
 
+// A synchronous inference can block the watchdog itself. Reject the result
+// before it reaches calibration or decision logic if processing is too old.
+function processingFresh(elapsedMs){
+ return Number.isFinite(elapsedMs)&&elapsedMs>=0&&elapsedMs<=DEFAULTS.maxGapMs;
+}
 class PipelineMetrics {
  constructor(source,capacity=1000){
   if(!['camera','video'].includes(source)||!Number.isSafeInteger(capacity)||capacity<1||capacity>10000)throw Error('Invalid pipeline metrics configuration');
@@ -306,7 +311,7 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,processingFresh,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);
 </script><script>'use strict';
 const $=id=>document.getElementById(id), video=$('video'),canvas=$('overlay'),ctx=canvas.getContext('2d');
@@ -457,7 +462,7 @@ async function start(kind,file){stop();const id=epoch;calibrationSummary=null;ob
  setText('delegateActual',inferenceDelegate+(fallbackReason?' (CPU fallback after GPU initialization failed)':''));
  status(kind==='camera'?'Waiting for camera permission…':'Preparing local video…');if(kind==='camera'){let candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());if(id!==epoch){candidate.getTracks().forEach(t=>t.stop());return;}stream=candidate;const tracks=stream.getVideoTracks(),trackError=cameraTrackError(tracks);if(trackError)throw Error(trackError);for(const tr of tracks){tr.addEventListener('ended',()=>{if(id===epoch)stop('Camera disconnected.','FAULT');});tr.addEventListener('mute',()=>{if(id===epoch)stop('Camera track muted. Restart required.','FAULT');});}revealVideo();video.srcObject=stream;}else{revealVideo();url=URL.createObjectURL(file);video.src=url;}
  await video.play();if(id!==epoch)return;if(kind==='camera')cameraReport('Last live acquisition: '+describeCamera(stream.getVideoTracks()[0])+'. Not a hardware qualification.');mode=kind;visionEvidence={source:kind,sessionEpoch:id,driverZone:$('driverZone').value,requestedDelegate,inferenceDelegate,fallbackReason,inputProfile,decodedSize:null,inferenceInputSize:null,overlayInitiallyEnabled:$('landmarkOverlay').checked,active:true,startedAt:new Date().toISOString(),calibrationValidAtEnd:null};observationMetrics=new DMS.ObservationMetrics();pipelineMetrics=new DMS.PipelineMetrics(kind);$('pipelineP95').textContent='—';calibrationSummary=null;$('calibrationReport').textContent='No calibration attempt yet.';$('quality').textContent='Waiting for observations…';lastFrame=performance.now();lastMedia=-1;lastInference=0;stalled=false;$('cameraView').hidden=false;$('simView').hidden=true;$('calibrate').disabled=false;status('Look straight at the intended forward reference and select Calibrate. Stationary test only.');unknown('Calibration required');
- const readClock=cameraFrameClock(kind==='camera');let frameWidth=null,frameHeight=null,overlayWasDrawn=false;const faceContinuity=new DMS.FaceContinuity();let inputCanvas=null,inputContext=null;
+ const readClock=cameraFrameClock(kind==='camera');let frameWidth=null,frameHeight=null,overlayWasDrawn=false;let faceContinuity=new DMS.FaceContinuity();let inputCanvas=null,inputContext=null;
  const interrupt=(reason)=>{engine.prev='unknown';engine.run=0;engine.episodeFactor=null;engine.recovery=0;show(engine.fail(reason,'FAULT'));};
  watchdog=setInterval(()=>{if(id===epoch&&performance.now()-lastFrame>500&&!stalled){stalled=true;const pending=!!samples&&!base;samples=pending?new DMS.CalibrationWindow():null;base=null;observationMetrics?.interrupt('watchdog_stall');$('quality').textContent='Frame stream stalled';interrupt('No fresh frames; recalibration required');setText('fps','—');ctx.clearRect(0,0,canvas.width,canvas.height);status(pending?'Frame stream stalled. Requested calibration will restart on fresh frames.':'Frame stream stalled. Recalibrate when frames resume.');}},100);
  function loop(now,metadata){frameRequest=null;if(id!==epoch)return;const callbackStart=performance.now();try{
@@ -483,7 +488,20 @@ async function start(kind,file){stop();const id=epoch;calibrationSummary=null;ob
    inputContext.drawImage(video,0,0,size.width,size.height);input=inputCanvas;
   }
   if(visionEvidence.decodedSize?.width!==w||visionEvidence.decodedSize?.height!==h){visionEvidence.decodedSize={width:w,height:h};visionEvidence.inferenceInputSize=size;}
-  const inferenceStart=performance.now(),result=model.detectForVideo(input,media),inferenceMs=performance.now()-inferenceStart;const faces=result.faceLandmarks||[],selected=DMS.selectDriverFace(faces,$('driverZone').value),face=selected.landmarks;const f=face?DMS.features(face,size.width,size.height):null;const selectedCount=face?1:selected.reason==='multiple_faces'||selected.reason==='ambiguous_driver_zone'?2:0;
+  const inferenceStart=performance.now(),result=model.detectForVideo(input,media),inferenceMs=performance.now()-inferenceStart;
+  const processingMs=performance.now()-callbackStart;
+  if(!DMS.processingFresh(processingMs)){
+   const pending=!!samples&&!base;base=null;samples=pending?new DMS.CalibrationWindow():null;faceContinuity=new DMS.FaceContinuity();
+   observationMetrics.interrupt('stale_inference');observationMetrics.record(media,'unknown','stale_inference',false);
+   show(engine.step('fault',media,manualSpeed(media)));
+   setText('quality','stale inference');setText('fps','—');lastInference=0;
+   if(overlayWasDrawn){ctx.clearRect(0,0,canvas.width,canvas.height);overlayWasDrawn=false;}
+   pipelineMetrics.record(callbackStart,inferenceMs,performance.now()-callbackStart,metadata.presentedFrames);
+   refreshQualitySummary();const p=pipelineMetrics.snapshot().callbackToDecision;setText('pipelineP95',p?p.p95Ms.toFixed(1)+' ms':'—');
+   status(pending?'Inference exceeded the freshness limit. Restarting requested calibration on fresh frames.':'Inference exceeded the freshness limit. Recalibrate on fresh frames.');
+   frameRequest=video.requestVideoFrameCallback(loop);return;
+  }
+  const faces=result.faceLandmarks||[],selected=DMS.selectDriverFace(faces,$('driverZone').value),face=selected.landmarks;const f=face?DMS.features(face,size.width,size.height):null;const selectedCount=face?1:selected.reason==='multiple_faces'||selected.reason==='ambiguous_driver_zone'?2:0;
   const spatial=DMS.spatialSignature(face);
   if(faceContinuity.update(media,!!f&&(!f.lidOnly||DMS.classify(f,base)==='closed'),DMS.hasSpatialFace(face),spatial)&&base){base=null;samples=null;const reason=faceContinuity.reason;observationMetrics?.note(reason);interrupt(reason==='face_discontinuity'?'Discontinuous face return; recalibration required':'Prolonged face loss; recalibration required');status(reason==='face_discontinuity'?'Face returned at an inconsistent position. Recalibrate.':'Face geometry lost for an extended interval. Recalibrate.');}
   const drawOverlay=!!f&&$('landmarkOverlay').checked;

@@ -233,6 +233,11 @@ class ObservationMetrics {
 }
 
 
+// A synchronous inference can block the watchdog itself. Reject the result
+// before it reaches calibration or decision logic if processing is too old.
+function processingFresh(elapsedMs){
+ return Number.isFinite(elapsedMs)&&elapsedMs>=0&&elapsedMs<=DEFAULTS.maxGapMs;
+}
 class PipelineMetrics {
  constructor(source,capacity=1000){
   if(!['camera','video'].includes(source)||!Number.isSafeInteger(capacity)||capacity<1||capacity>10000)throw Error('Invalid pipeline metrics configuration');
@@ -304,5 +309,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,processingFresh,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);

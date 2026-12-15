@@ -24,3 +24,9 @@ test('rejected latency measurement does not advance presentation baseline',()=>{
  const p=new PipelineMetrics('camera');p.record(0,2,3,1);assert.equal(p.record(10,4,3,2),false);p.record(30,2,3,3);
  assert.equal(p.snapshot().skippedPresentations,1);
 });
+
+const {processingFresh}=require('../src/core.js');
+test('processing deadline rejects stale, invalid and negative elapsed time',()=>{
+ for(const t of [0,33,349,350])assert.equal(processingFresh(t),true);
+ for(const t of [350.001,500,NaN,Infinity,-1])assert.equal(processingFresh(t),false);
+});
