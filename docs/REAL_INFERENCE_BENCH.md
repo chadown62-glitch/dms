@@ -28,3 +28,6 @@ Define calibration and evaluation windows before inference; split by participant
 New workflow runs the Python helper tests and attempts two real MediaPipe no-face negative controls using generated gray WebM, first decoded video then virtual camera. A pass requires actual processed frames and no false classified observations. This is not a face-accuracy benchmark. External model fetch and Chromium availability are execution dependencies; report failures explicitly. Public workflow outputs only aggregate synthetic-control diagnostics. No real person video is downloaded by CI. No hosted results claimed until workflow execution verified.
 
 Initial workflow 49545516256: five helper tests passed, blocked before model execution by Playwright 1.51.0 not supporting Ubuntu 26.04. Pin runner to Ubuntu 24.04; rerun required.
+
+## Owner acceptance directive
+Physical performance is authoritative. Follow [physical correlation gate](PHYSICAL_CORRELATION_GATE.md); replay and live matched evidence must be correlated before claiming real-world improvement. Lab-only CI is not acceptance.
