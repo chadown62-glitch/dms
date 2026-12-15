@@ -6,9 +6,9 @@ from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 html=(root/'DMS.html').read_text()
 mock='''export const FilesetResolver={forVisionTasks:async()=>({})};
-export const FaceLandmarker={createFromOptions:async()=>({close(){window.closedModels++},detectForVideo(v,t){window.inferenceTimes.push(t);if(window.failInference)throw Error('injected inference failure');if(window.faceCount===0)return {faceLandmarks:[]};let a=Array.from({length:478},()=>({x:.5,y:.5}));for(const [i,x,y] of [[234,.25,.5],[454,.75,.5],[10,.5,.2],[152,.5,.8],[1,window.away?.62:.5,window.badGeometry?.95:.53],[33,.32,.4],[133,.45,.4],[159,.385,.38],[145,.385,.42],[468,.385,.4],[362,.55,.4],[263,.68,.4],[386,.615,.38],[374,.615,.42],[473,.615,.4]])a[i]={x,y};return {faceLandmarks:window.faceCount===2?[a,a]:[a]};}})};'''
+export const FaceLandmarker={createFromOptions:async()=>({close(){window.closedModels++},detectForVideo(v,t){window.inferenceTimes.push(t);if(window.failInference)throw Error('injected inference failure');if(window.faceCount===0)return {faceLandmarks:[]};let a=Array.from({length:478},()=>({x:.5,y:.5}));for(const [i,x,y] of [[234,.25,.5],[454,.75,.5],[10,.5,.2],[152,.5,.8],[1,window.away?.62:.5,window.badGeometry?.95:.53],[33,.32,.4],[133,.45,.4],[159,.385,.38],[145,.385,.42],[468,.385,.4],[362,.55,.4],[263,.68,.4],[386,.615,.38],[374,.615,.42],[473,.615,.4]])a[i]={x,y};const place=(shift)=>a.map(p=>({x:p.x*.5+shift,y:p.y*.5+.25}));const layout=window.faceLayout;return {faceLandmarks:layout==='left'?[place(0)]:layout==='split'?[place(.5),place(0)]:layout==='right'?[place(.5)]:layout==='two-left'?[place(0),place(0)]:layout==='overlap'?[place(0),place(.25)]:window.faceCount===2?[a,a]:[a]};}})};'''
 # Explicit mock of browser device and frame APIs, no external traffic, all application code unchanged.
-init='''window.inferenceTimes=[];window.closedModels=0;window.faceCount=1;window.away=false;window.badGeometry=false;window.trackMode='live';window.failInference=false;window.stoppedTracks=0;window.permissionMode='allow';window.pendingPermission=null;window.frameCb=null;let id=0;
+init='''window.inferenceTimes=[];window.closedModels=0;window.faceCount=1;window.faceLayout='default';window.away=false;window.badGeometry=false;window.trackMode='live';window.failInference=false;window.stoppedTracks=0;window.permissionMode='allow';window.pendingPermission=null;window.frameCb=null;let id=0;
 Object.defineProperty(window,'isSecureContext',{value:true});
 Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>{const tr=new EventTarget();tr.stop=()=>window.stoppedTracks++;window.track=tr;tr.readyState=window.trackMode==='ended'?'ended':'live';tr.muted=window.trackMode==='muted';let tracks=window.trackMode==='empty'?[]:window.trackMode==='multiple'?[tr,Object.assign(new EventTarget(),{stop:()=>window.stoppedTracks++,readyState:'live',muted:false})]:[tr];let stream={getTracks:()=>tracks,getVideoTracks:()=>tracks};if(window.permissionMode==='deny')return Promise.reject(Error('permission denied'));if(window.permissionMode==='pending')return new Promise(r=>window.pendingPermission=()=>r(stream));return Promise.resolve(stream);}}});
 const v=HTMLVideoElement.prototype;Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});window.frameWidth=640;window.frameHeight=480;Object.defineProperty(v,'videoWidth',{get(){return window.frameWidth}});Object.defineProperty(v,'videoHeight',{get(){return window.frameHeight}});v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=cb=>{window.frameCb=cb;return ++id};v.cancelVideoFrameCallback=()=>{window.frameCb=null};window.testClock=0;window.testWall=1;Object.defineProperty(performance,'now',{value:()=>window.testWall});Object.defineProperty(v,'currentTime',{get(){return window.testClock;},set(x){window.testClock=x;}});window.frame=(t,p,c,pt)=>{window.testWall+=10;let cb=window.frameCb;if(!cb)throw Error('no callback');window.frameCb=null;if(c!==undefined)testClock=c/1000;cb(performance.now(),{mediaTime:t/1000,presentedFrames:p,presentationTime:pt});};'''
@@ -177,5 +177,22 @@ with sync_playwright() as p:
     expect(state).to_have_text('FAULT')
     assert page.evaluate('stoppedTracks')==before+1 and page.evaluate('closedModels')==models+1 and page.evaluate('frameCb===null')
     print('PASS: withdrawal cancels pending acquisition and stops active vision')
+    # Explicit spatial zone: bystander outside does not affect the selected
+    # observation; ambiguous or missing driver is never silently replaced.
+    page.locator('#consent').check()
+    page.locator('#driverZone').select_option('left')
+    page.evaluate('window.faceLayout="left";window.faceCount=1;window.away=false;window.badGeometry=false;window.permissionMode="allow";window.trackMode="live"')
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,2200)
+    expect(state).to_have_text('FORWARD')
+    page.evaluate('window.faceLayout="split"');frames(2300,2600);expect(state).to_have_text('FORWARD')
+    page.evaluate('window.faceLayout="overlap"');frames(2700,2700);expect(state).to_have_text('UNKNOWN');expect(page.locator('#quality')).to_have_text('ambiguous driver zone')
+    page.evaluate('window.faceLayout="two-left"');frames(2800,2800);expect(state).to_have_text('UNKNOWN');expect(page.locator('#quality')).to_have_text('multiple faces')
+    page.evaluate('window.faceLayout="right"');frames(2900,3200);expect(state).to_have_text('UNKNOWN');expect(page.locator('#quality')).to_have_text('driver outside zone')
+    assert page.evaluate('base===null')
+    page.evaluate('window.faceLayout="split"');frames(3300,3500);expect(state).to_have_text('UNKNOWN')
+    page.locator('#calibrate').click();frames(3600,5600);expect(state).to_have_text('FORWARD')
+    page.locator('#driverZone').select_option('right');expect(state).to_have_text('FAULT');expect(msg).to_contain_text('Driver zone changed')
+    assert page.evaluate('frameCb===null')
+    print('PASS: explicit driver zone permits outside bystander; ambiguity/loss/restart remain conservative')
     assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
     browser.close()
