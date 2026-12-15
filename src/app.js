@@ -181,7 +181,7 @@ async function start(kind,file){stop();const id=epoch;calibrationSummary=null;ob
    else status(`Calibrating: ${calibrationSummary.validSamples} valid frames / 20 minimum; ${(calibrationSummary.validMs/1000).toFixed(1)} / 2.0 s of valid evidence. Look forward.`);
   }
   const obs=DMS.classify(f,base),quality=selected.reason||DMS.observationReason(f,base,selectedCount,obs);observationMetrics.record(media,obs,quality,!!base);setText('quality',quality.replaceAll('_',' '));if(observationMetrics.frames===1||observationMetrics.frames%15===0)refreshQualitySummary();const r=engine.step(obs,media,manualSpeed(media));show(r);setText('fps',lastInference?(1000/(wall-lastInference)).toFixed(1):'—');lastInference=wall;
-  pipelineMetrics.record(callbackStart,inferenceMs,performance.now()-callbackStart);
+  pipelineMetrics.record(callbackStart,inferenceMs,performance.now()-callbackStart,metadata.presentedFrames);
   if(pipelineMetrics.frames===1||pipelineMetrics.frames%30===0){const p=pipelineMetrics.snapshot().callbackToDecision;$('pipelineP95').textContent=p?p.p95Ms.toFixed(1)+' ms':'—';}
   frameRequest=video.requestVideoFrameCallback(loop);
  }catch(e){stop('Vision processing failed: '+e.message,'FAULT');}}

@@ -229,17 +229,25 @@ class ObservationMetrics {
 class PipelineMetrics {
  constructor(source,capacity=1000){
   if(!['camera','video'].includes(source)||!Number.isSafeInteger(capacity)||capacity<1||capacity>10000)throw Error('Invalid pipeline metrics configuration');
-  this.source=source;this.capacity=capacity;this.frames=0;this.rejected=0;this.first=null;this.last=null;this.samples=[];
+  this.source=source;this.capacity=capacity;this.frames=0;this.rejected=0;this.first=null;this.last=null;this.samples=[];this.presentationCounter=null;this.presentationIntervals=0;this.presentationSkipped=0;this.presentationDiscontinuities=0;
  }
- record(t,inferenceMs,callbackToDecisionMs){
+ record(t,inferenceMs,callbackToDecisionMs,presentedFrames=null){
   if(![t,inferenceMs,callbackToDecisionMs].every(Number.isFinite)||t<0||inferenceMs<0||callbackToDecisionMs<inferenceMs||(this.last!==null&&t<this.last)){this.rejected++;return false;}
   if(this.first===null)this.first=t;
-  this.last=t;this.samples[this.frames%this.capacity]=[inferenceMs,callbackToDecisionMs];this.frames++;return true;
+  this.last=t;this.samples[this.frames%this.capacity]=[inferenceMs,callbackToDecisionMs,callbackToDecisionMs-inferenceMs];this.frames++;
+  // Count skipped compositor presentations, not sensor frames. Missing or
+  // non-increasing counters break the measurable interval; no extrapolation.
+  const validCounter=Number.isSafeInteger(presentedFrames)&&presentedFrames>=0;
+  if(this.presentationCounter!==null){
+   if(validCounter&&presentedFrames>this.presentationCounter){this.presentationIntervals++;this.presentationSkipped+=presentedFrames-this.presentationCounter-1;}
+   else this.presentationDiscontinuities++;
+  }
+  this.presentationCounter=validCounter?presentedFrames:null;return true;
  }
  snapshot(){
   const stats=i=>{const x=this.samples.map(v=>v[i]).sort((a,b)=>a-b);if(!x.length)return null;const p=q=>x[Math.max(0,Math.ceil(q*x.length)-1)];return {p50Ms:p(.5),p95Ms:p(.95),maxMs:x[x.length-1]};};
   const elapsedMs=this.first===null?0:this.last-this.first;
-  return {source:this.source,processedFrames:this.frames,rejectedMeasurements:this.rejected,elapsedMs,averageProcessedFps:elapsedMs>0?(this.frames-1)*1000/elapsedMs:null,latencySampleCount:this.samples.length,latencyWindowCapacity:this.capacity,inference:stats(0),callbackToDecision:stats(1),captureToResultMs:null,clock:'performance.now() monotonic browser clock',limitations:'Callback-to-decision excludes camera exposure, transfer before callback, and display paint. Not capture-to-result latency.'};
+  return {source:this.source,processedFrames:this.frames,rejectedMeasurements:this.rejected,elapsedMs,averageProcessedFps:elapsedMs>0?(this.frames-1)*1000/elapsedMs:null,latencySampleCount:this.samples.length,latencyWindowCapacity:this.capacity,inference:stats(0),callbackToDecision:stats(1),otherProcessing:stats(2),presentationIntervals:this.presentationIntervals,skippedPresentations:this.presentationIntervals?this.presentationSkipped:null,presentationDiscontinuities:this.presentationDiscontinuities,presentationSkipFraction:this.presentationIntervals?this.presentationSkipped/(this.presentationIntervals+this.presentationSkipped):null,captureToResultMs:null,clock:'performance.now() monotonic browser clock',limitations:'Callback-to-decision excludes camera exposure, transfer before callback, and display paint. Not capture-to-result latency. Presentation counters measure browser presentations skipped between evaluated frames, not physical sensor loss.'};
  }
 }
 
