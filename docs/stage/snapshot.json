@@ -194,6 +194,11 @@
           "Fiabilité itérations 4–5",
           "93/93 cœur; 3/3 rapport stress (V8)",
           "CI révision 27c5bde verte sur 6 workflows PR; modèle réel occultation PASS. Nouvelle révision à valider; pas de mesure physique."
+        ],
+        [
+          "Stress LAB, MediaPipe réel",
+          "25/25 s FORWARD",
+          "Run 49549294850, 0% UNKNOWN/0% non observé sur photo transformée, pas de validation physique."
         ]
       ]
     },
@@ -3975,6 +3980,13 @@
           "Ouverte; CI 27c5bde verte, nouvelle révision en attente",
           "82d5da2abba47cbdfed870d1a019d2ba9acabc28",
           "https://github.com/chadown62-glitch/dms/pull/29"
+        ],
+        [
+          "PR #29 it. 6–8",
+          "Mesures UNKNOWN, historique compact, banc multivisage/backend",
+          "Ouverte; stress précédent vert; nouveaux essais en CI",
+          "d23d54821dbc005f9821da09fcccb9734a4a7642",
+          "https://github.com/chadown62-glitch/dms/pull/29"
         ]
       ]
     },
@@ -4124,6 +4136,12 @@
           "PR #29 — géométrie temporaire et stress",
           "Fenêtre calibration conservée sous contrôle spatial; 93 tests cœur et 3 tests rapport V8",
           "Stress photo transformée 30 s; CI modèle réel en attente."
+        ],
+        [
+          "15/12/2026",
+          "PR #29 itérations 6–8",
+          "Correction métriques UNKNOWN; compression historique; 96 tests cœur V8, 100000 transitions différentielles identiques",
+          "Tests multivisage et CPU/AUTO (3 répétitions chacun) ajoutés; CI et mesures réelles ouvertes."
         ]
       ]
     },
@@ -4390,6 +4408,22 @@
           "Conserver seulement mesures acceptées, même zone spatiale et <=350 ms; aucun crédit invalide",
           "5 tests ciblés ajoutés, 93 cœur V8 réussis",
           "Candidat, revue et validation réelle"
+        ],
+        [
+          "D10",
+          "Invalidation calibration comptée comme rupture d'acquisition",
+          "Sous-comptage du temps UNKNOWN",
+          "Compter l'invalidation sans effacer la couverture observée",
+          "Régression + 96 tests cœur V8",
+          "Candidat, CI et validation physique"
+        ],
+        [
+          "P1",
+          "Historique de décision fragmenté à chaque image",
+          "Balayage et allocations inutiles",
+          "Fusion intervalles contigus de facteur vitesse identique",
+          "100000 transitions différentielles identiques; 2 tests ajoutés",
+          "Gain global non mesuré"
         ]
       ]
     },
