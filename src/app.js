@@ -81,6 +81,12 @@ function describeCamera(tr){
  const rate=Number.isFinite(s.frameRate)?'; negotiated '+s.frameRate+' fps':'';
  return (w>0&&h>0?w+' × '+h+' decoded video pixels':'resolution unavailable')+rate;
 }
+function cameraTrackError(tracks){
+ if(tracks.length!==1)return 'Expected exactly one video track.';
+ if(tracks[0].readyState!=='live')return 'Camera track is not live.';
+ if(tracks[0].muted)return 'Camera track is already muted.';
+ return null;
+}
 async function probeCamera(){
  stop();cameraDiscovery++;const id=epoch;mode='probe-loading';
  if(!window.isSecureContext||typeof navigator.mediaDevices?.getUserMedia!=='function'||typeof video.requestVideoFrameCallback!=='function'){
@@ -94,7 +100,7 @@ async function probeCamera(){
   const candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());
   if(id!==epoch){candidate.getTracks().forEach(tr=>tr.stop());return;}
   stream=candidate;const tracks=stream.getVideoTracks();
-  if(tracks.length!==1){fail('Expected exactly one video track.');return;}
+  const trackError=cameraTrackError(tracks);if(trackError){fail(trackError);return;}
   const tr=tracks[0];
   tr.addEventListener('ended',()=>fail('Camera disconnected.'));
   tr.addEventListener('mute',()=>fail('Camera track muted.'));
@@ -132,7 +138,7 @@ async function start(kind,file){stop();const id=epoch;calibrationSummary=null;ob
  const {FilesetResolver,FaceLandmarker}=await import(SDK+'/vision_bundle.mjs');if(id!==epoch)return;
  const resolver=await FilesetResolver.forVisionTasks(SDK+'/wasm');if(id!==epoch)return;
  loaded=await FaceLandmarker.createFromOptions(resolver,{baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},runningMode:'VIDEO',numFaces:2,minFaceDetectionConfidence:.65,minFacePresenceConfidence:.65,minTrackingConfidence:.65});if(id!==epoch){closeModel(loaded);return;}model=loaded;loaded=null;
- status(kind==='camera'?'Waiting for camera permission…':'Preparing local video…');if(kind==='camera'){let candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());if(id!==epoch){candidate.getTracks().forEach(t=>t.stop());return;}stream=candidate;for(const tr of stream.getVideoTracks()){tr.addEventListener('ended',()=>{if(id===epoch)stop('Camera disconnected.','FAULT');});tr.addEventListener('mute',()=>{if(id===epoch)stop('Camera track muted. Restart required.','FAULT');});}revealVideo();video.srcObject=stream;}else{revealVideo();url=URL.createObjectURL(file);video.src=url;}
+ status(kind==='camera'?'Waiting for camera permission…':'Preparing local video…');if(kind==='camera'){let candidate=await navigator.mediaDevices.getUserMedia(cameraConstraints());if(id!==epoch){candidate.getTracks().forEach(t=>t.stop());return;}stream=candidate;const tracks=stream.getVideoTracks(),trackError=cameraTrackError(tracks);if(trackError)throw Error(trackError);for(const tr of tracks){tr.addEventListener('ended',()=>{if(id===epoch)stop('Camera disconnected.','FAULT');});tr.addEventListener('mute',()=>{if(id===epoch)stop('Camera track muted. Restart required.','FAULT');});}revealVideo();video.srcObject=stream;}else{revealVideo();url=URL.createObjectURL(file);video.src=url;}
  await video.play();if(id!==epoch)return;if(kind==='camera')cameraReport('Last live acquisition: '+describeCamera(stream.getVideoTracks()[0])+'. Not a hardware qualification.');mode=kind;visionEvidence={source:kind,sessionEpoch:id,active:true,startedAt:new Date().toISOString(),calibrationValidAtEnd:null};observationMetrics=new DMS.ObservationMetrics();pipelineMetrics=new DMS.PipelineMetrics(kind);$('pipelineP95').textContent='—';calibrationSummary=null;$('calibrationReport').textContent='No calibration attempt yet.';$('quality').textContent='Waiting for observations…';lastFrame=performance.now();lastMedia=-1;lastInference=0;stalled=false;$('cameraView').hidden=false;$('simView').hidden=true;$('calibrate').disabled=false;status('Look straight at the intended forward reference and select Calibrate. Stationary test only.');unknown('Calibration required');
  const readClock=cameraFrameClock(kind==='camera');let frameWidth=null,frameHeight=null;const faceContinuity=new DMS.FaceContinuity();
  const interrupt=(reason)=>{engine.prev='unknown';engine.run=0;engine.episodeFactor=null;engine.recovery=0;show(engine.fail(reason,'FAULT'));};
@@ -154,7 +160,7 @@ async function start(kind,file){stop();const id=epoch;calibrationSummary=null;ob
   }
   frameWidth=w;frameHeight=h;
   const inferenceStart=performance.now(),result=model.detectForVideo(video,media),inferenceMs=performance.now()-inferenceStart;const faces=result.faceLandmarks||[];const f=faces.length===1?DMS.features(faces[0],video.videoWidth,video.videoHeight):null;
-  if(faceContinuity.update(media,!!f)&&(base||samples)){base=null;samples=null;interrupt('Prolonged face loss; recalibration required');status('Face geometry lost for an extended interval. Recalibrate.');}
+  if(faceContinuity.update(media,!!f)&&base){base=null;samples=null;interrupt('Prolonged face loss; recalibration required');status('Face geometry lost for an extended interval. Recalibrate.');}
   if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){canvas.width=video.videoWidth;canvas.height=video.videoHeight;}else ctx.clearRect(0,0,canvas.width,canvas.height);
   if(f){ctx.fillStyle='#51e4c4';for(const p of faces[0]){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;ctx.beginPath();ctx.arc(p.x*canvas.width,p.y*canvas.height,1.3,0,Math.PI*2);ctx.fill();}}
   if(samples){

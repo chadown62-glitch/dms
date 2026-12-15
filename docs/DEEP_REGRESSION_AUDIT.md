@@ -1,0 +1,10 @@
+# Deep regression audit — 15 December 2026
+Baseline 8d19d775ba8746765d325a5bf68f6d50e8ac6a16. Stationary internship prototype only.
+## Reproduced defects
+- D1: features() returned derived ratios outside the already defined validity domain; classify() rejected them but FaceContinuity saw a truthy object and could keep an obsolete calibration. Reject invalid geometry at the feature boundary. Existing numeric acceptance thresholds are unchanged.
+- D2: the previous continuity guard cancelled an in-progress calibration after sustained loss, instead of allowing CalibrationWindow to restart and collect fresh observations. Invalidate completed references only; the strict window already resets on missing/invalid geometry. No invalid time is counted.
+- D3: live start did not check track count, initial readyState or initial muted flag; preflight checked only count. Both now require one live unmuted video track and clean up on failure.
+## Tests
+Exact baseline vs candidate: 5 existing geometry stress tests pass on both; one new test with four impossible derived geometries fails on baseline and passes on candidate. Direct calibration-window replay after 800 ms absence confirms fresh >=2000 ms evidence. Browser regressions cover derived geometry continuity, ongoing calibration retry, and four invalid startup cases; CI required before integration. Actual device behavior needs stationary retest.
+## Scope and known remaining limits
+Does not detect frozen content with advancing timestamps, does not certify identity or absolute gaze direction, does not add real speed. Physical accuracy, latency and external runtime review remain open.

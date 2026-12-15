@@ -6,11 +6,11 @@ from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 html=(root/'DMS.html').read_text()
 mock='''export const FilesetResolver={forVisionTasks:async()=>({})};
-export const FaceLandmarker={createFromOptions:async()=>({close(){window.closedModels++},detectForVideo(v,t){window.inferenceTimes.push(t);if(window.failInference)throw Error('injected inference failure');if(window.faceCount===0)return {faceLandmarks:[]};let a=Array.from({length:478},()=>({x:.5,y:.5}));for(const [i,x,y] of [[234,.25,.5],[454,.75,.5],[10,.5,.2],[152,.5,.8],[1,window.away?.62:.5,.53],[33,.32,.4],[133,.45,.4],[159,.385,.38],[145,.385,.42],[468,.385,.4],[362,.55,.4],[263,.68,.4],[386,.615,.38],[374,.615,.42],[473,.615,.4]])a[i]={x,y};return {faceLandmarks:window.faceCount===2?[a,a]:[a]};}})};'''
+export const FaceLandmarker={createFromOptions:async()=>({close(){window.closedModels++},detectForVideo(v,t){window.inferenceTimes.push(t);if(window.failInference)throw Error('injected inference failure');if(window.faceCount===0)return {faceLandmarks:[]};let a=Array.from({length:478},()=>({x:.5,y:.5}));for(const [i,x,y] of [[234,.25,.5],[454,.75,.5],[10,.5,.2],[152,.5,.8],[1,window.away?.62:.5,window.badGeometry?.95:.53],[33,.32,.4],[133,.45,.4],[159,.385,.38],[145,.385,.42],[468,.385,.4],[362,.55,.4],[263,.68,.4],[386,.615,.38],[374,.615,.42],[473,.615,.4]])a[i]={x,y};return {faceLandmarks:window.faceCount===2?[a,a]:[a]};}})};'''
 # Explicit mock of browser device and frame APIs, no external traffic, all application code unchanged.
-init='''window.inferenceTimes=[];window.closedModels=0;window.faceCount=1;window.away=false;window.failInference=false;window.stoppedTracks=0;window.permissionMode='allow';window.pendingPermission=null;window.frameCb=null;let id=0;
+init='''window.inferenceTimes=[];window.closedModels=0;window.faceCount=1;window.away=false;window.badGeometry=false;window.trackMode='live';window.failInference=false;window.stoppedTracks=0;window.permissionMode='allow';window.pendingPermission=null;window.frameCb=null;let id=0;
 Object.defineProperty(window,'isSecureContext',{value:true});
-Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>{const tr=new EventTarget();tr.stop=()=>window.stoppedTracks++;window.track=tr;let stream={getTracks:()=>[tr],getVideoTracks:()=>[tr]};if(window.permissionMode==='deny')return Promise.reject(Error('permission denied'));if(window.permissionMode==='pending')return new Promise(r=>window.pendingPermission=()=>r(stream));return Promise.resolve(stream);}}});
+Object.defineProperty(navigator,'mediaDevices',{value:{getUserMedia:()=>{const tr=new EventTarget();tr.stop=()=>window.stoppedTracks++;window.track=tr;tr.readyState=window.trackMode==='ended'?'ended':'live';tr.muted=window.trackMode==='muted';let tracks=window.trackMode==='empty'?[]:window.trackMode==='multiple'?[tr,Object.assign(new EventTarget(),{stop:()=>window.stoppedTracks++,readyState:'live',muted:false})]:[tr];let stream={getTracks:()=>tracks,getVideoTracks:()=>tracks};if(window.permissionMode==='deny')return Promise.reject(Error('permission denied'));if(window.permissionMode==='pending')return new Promise(r=>window.pendingPermission=()=>r(stream));return Promise.resolve(stream);}}});
 const v=HTMLVideoElement.prototype;Object.defineProperty(v,'srcObject',{get(){return this._stream},set(x){this._stream=x}});window.frameWidth=640;window.frameHeight=480;Object.defineProperty(v,'videoWidth',{get(){return window.frameWidth}});Object.defineProperty(v,'videoHeight',{get(){return window.frameHeight}});v.play=async()=>{};v.pause=()=>{};v.load=()=>{};v.requestVideoFrameCallback=cb=>{window.frameCb=cb;return ++id};v.cancelVideoFrameCallback=()=>{window.frameCb=null};window.testClock=0;Object.defineProperty(v,'currentTime',{get(){return window.testClock;},set(x){window.testClock=x;}});window.frame=(t,p,c,pt)=>{let cb=window.frameCb;if(!cb)throw Error('no callback');window.frameCb=null;if(c!==undefined)testClock=c/1000;cb(performance.now(),{mediaTime:t/1000,presentedFrames:p,presentationTime:pt});};'''
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or ('/usr/bin/chromium' if Path('/usr/bin/chromium').is_file() else None),args=['--no-sandbox'])
@@ -120,5 +120,32 @@ with sync_playwright() as p:
     data=export_report()
     assert data['currentMode']=='idle' and all(data[k] is None for k in ['visionEvidence','calibration','observationMetrics','pipelineMetrics']),data
     print('PASS: vision evidence is scoped to the latest successful vision session and cleared on new attempt')
+    # Invalid derived ratios are not continuity evidence even when landmarks exist.
+    page.locator('#consent').check()
+    page.evaluate('window.faceCount=1;window.away=false;window.badGeometry=false')
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,2200)
+    expect(state).to_have_text('FORWARD')
+    page.evaluate('window.badGeometry=true');frames(2300,2700)
+    expect(page.locator('#quality')).to_have_text('invalid geometry');expect(msg).to_contain_text('Recalibrate')
+    page.evaluate('window.badGeometry=false');frames(2800,3800)
+    expect(state).to_have_text('UNKNOWN')
+    page.locator('#stop').click()
+    print('PASS: prolonged impossible geometry invalidates calibration')
+    # A user-requested calibration remains in retry mode during face loss.
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,700)
+    page.evaluate('window.faceCount=0');frames(800,1500)
+    expect(state).to_have_text('UNKNOWN')
+    page.evaluate('window.faceCount=1');frames(1600,3500);expect(state).to_have_text('UNKNOWN')
+    frames(3600,3600);expect(state).to_have_text('FORWARD')
+    page.locator('#stop').click()
+    print('PASS: active calibration automatically retries from zero after prolonged face loss')
+    # Camera acquisition must not proceed with absent, ended, muted or multiple tracks.
+    for kind,message,released in [('empty','exactly one video track',0),('multiple','exactly one video track',2),('ended','not live',1),('muted','already muted',1)]:
+        before=page.evaluate('stoppedTracks');models=page.evaluate('closedModels')
+        page.evaluate('kind=>window.trackMode=kind',kind);page.locator('#live').click()
+        expect(msg).to_contain_text(message);expect(state).to_have_text('FAULT')
+        assert page.evaluate('stoppedTracks')==before+released
+        assert page.evaluate('closedModels')==models+1 and page.evaluate('frameCb===null')
+    print('PASS: four invalid live stream shapes are rejected and released')
     assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
     browser.close()
