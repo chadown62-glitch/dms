@@ -126,6 +126,9 @@ def summarize(raw, mode, backend, source_sha, duration):
         "initializedBackend": evidence["inferenceDelegate"],
         "fallbackReason": evidence.get("fallbackReason"),
         "driverZone": evidence.get("driverZone"),
+        "inputProfile": evidence.get("inputProfile"),
+        "decodedSize": evidence.get("decodedSize"),
+        "inferenceInputSize": evidence.get("inferenceInputSize"),
         "overlayEnabled": evidence.get("overlayAtExport", evidence.get("overlayInitiallyEnabled")),
         "calibrationValidAtEnd": evidence.get("calibrationValidAtEnd"),
         "calibration": raw.get("calibration"),
@@ -241,6 +244,7 @@ def run(args):
                 page.evaluate(TRACE_HOOK)
             page.locator("#consent").check()
             page.locator("#inferenceDelegate").select_option(args.backend)
+            page.locator("#inputProfile").select_option(getattr(args,"input_profile","native"))
             page.locator("#driverZone").select_option(args.zone)
             page.locator("#landmarkOverlay").set_checked(args.overlay)
             page.locator("#speedAvailable").check()
@@ -285,7 +289,8 @@ def run(args):
                               "inputSha256":sha256_file(path), "applicationSha256":sha256_file(ROOT / "DMS.html"),
                               "mode":args.mode, "clock":report["observations"]["clock"],
                               "clockSource":"native media timestamp (recorded video)", "inputDurationMs":round(duration*1000),
-                              "backend":report["initializedBackend"], "zone":args.zone, "speedKmh":args.speed})
+                              "backend":report["initializedBackend"], "zone":args.zone, "speedKmh":args.speed,
+                              "inputProfile":report["inputProfile"], "inferenceInputSize":report["inferenceInputSize"]})
                 args.trace_output.write_text(json.dumps(trace, indent=2)+"\n")
             report["traceInstrumented"] = bool(args.trace_output)
             report["inputSha256"] = sha256_file(path)
@@ -302,6 +307,7 @@ def main():
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--mode", choices=["replay", "virtual-camera"], default="replay")
     parser.add_argument("--backend", choices=["CPU", "GPU", "AUTO"], default="CPU")
+    parser.add_argument("--input-profile", choices=["native","480","360"], default="native")
     parser.add_argument("--zone", choices=["all", "left", "right"], default="all")
     parser.add_argument("--seconds", type=float, default=60)
     parser.add_argument("--calibrate-at", type=float, required=True)

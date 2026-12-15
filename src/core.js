@@ -100,6 +100,13 @@ function spatiallyConsistent(a,b){
  if(!a||!b||[a,b].some(s=>!['x','y','w','h'].every(k=>Number.isFinite(s[k]))||s.w<.10||s.h<.10||s.w>1||s.h>1||s.x<s.w/2||s.x>1-s.w/2||s.y<s.h/2||s.y>1-s.h/2))return false;
  return Math.abs(a.x-b.x)<=.20*Math.min(a.w,b.w)&&Math.abs(a.y-b.y)<=.20*Math.min(a.h,b.h)&&Math.min(a.w,b.w)/Math.max(a.w,b.w)>=.8&&Math.min(a.h,b.h)/Math.max(a.h,b.h)>=.8;
 }
+// Full-frame downscale only; no crop or change in spatial driver zone.
+function inferenceInputSize(w,h,profile='native'){
+ if(!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||w<=0||h<=0||!['native','480','360'].includes(profile))throw Error('Invalid inference input dimensions or profile');
+ const limit=profile==='native'?Math.max(w,h):Number(profile);
+ const scale=Math.min(1,limit/Math.max(w,h));
+ return {width:Math.max(1,Math.round(w*scale)),height:Math.max(1,Math.round(h*scale))};
+}
 // All geometry in pixel-equivalent coordinates; ratios are calibrated proxies, not physical gaze angles.
 function features(lm,w,h){
  if(!Array.isArray(lm)||lm.length<478||!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return null;
@@ -287,5 +294,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);

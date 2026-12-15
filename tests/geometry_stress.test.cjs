@@ -85,3 +85,15 @@ test('prolonged bilateral closure with unavailable irises triggers existing time
  for(let t=1100;t<=2600;t+=100)r=e.step(classify(landmarks({eyeA:3,eyeB:3,missingIris:true}),base),t,{kmh:50,atMs:t});
  assert.equal(r.state,'EYE_CLOSURE');
 });
+
+const {inferenceInputSize}=require('../src/core.js');
+test('inference image resize preserves complete frame and never upscales',()=>{
+ assert.deepEqual(inferenceInputSize(640,480),{width:640,height:480});
+ assert.deepEqual(inferenceInputSize(640,480,'480'),{width:480,height:360});
+ assert.deepEqual(inferenceInputSize(1920,1080,'360'),{width:360,height:203});
+ assert.deepEqual(inferenceInputSize(480,640,'480'),{width:360,height:480});
+ assert.deepEqual(inferenceInputSize(320,240,'480'),{width:320,height:240});
+});
+test('invalid input profile and dimensions fail closed',()=>{
+ for(const args of [[0,480,'native'],[640,NaN,'480'],[640,480,'crop'],[640.5,480,'native']])assert.throws(()=>inferenceInputSize(...args));
+});
