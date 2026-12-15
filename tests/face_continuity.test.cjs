@@ -59,3 +59,17 @@ test('missing spatial evidence after a tracked disappearance does not prove cont
  c.update(0,true,true,a);c.update(100,false,false);
  assert.equal(c.update(200,true,true,null),true);assert.equal(c.reason,'face_discontinuity');
 });
+
+test('geometry-only loss cannot transfer calibration to a spatially different returning face',()=>{
+ const c=new FaceContinuity(),a={x:.25,y:.5,w:.3,h:.4},b={...a,x:.75};
+ assert.equal(c.update(0,true,true,a),false);
+ assert.equal(c.update(100,false,true,a),false);
+ assert.equal(c.update(200,true,true,b),true);
+ assert.equal(c.reason,'face_discontinuity');
+ assert.equal(c.update(300,true,true,b),false);
+});
+test('geometry-only return at consistent position retains the calibrated reference',()=>{
+ const c=new FaceContinuity(),a={x:.35,y:.5,w:.3,h:.4},b={...a,x:.37};
+ c.update(0,true,true,a);c.update(100,false,true,a);
+ assert.equal(c.update(200,true,true,b),false);
+});

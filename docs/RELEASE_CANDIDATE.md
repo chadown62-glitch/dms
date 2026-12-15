@@ -1,5 +1,5 @@
 # DMS Studio 0.4.0 RC1 — consolidated delivery candidate
-15 December 2026. **Stationary internship demonstration only.** Consolidates all changes on PRs #27–29. This is a release candidate, not a production or safety-qualified release. Main remains unchanged until exact-head CI and review gates are met. Preserve historical failure evidence. Build fingerprint: `ea5920e180bd9a0aa724967e7b26e3e94d574a4a` (Git blob SHA-1 of generated HTML with fingerprint marker before substitution; deterministic source identifier, not a cryptographic signature or exact Git commit).
+15 December 2026. **Stationary internship demonstration only.** Consolidates all changes on PRs #27–29. This is a release candidate, not a production or safety-qualified release. Main remains unchanged until exact-head CI and review gates are met. Preserve historical failure evidence. Build fingerprint: `0538c0f664f7bee3de4d42f2be8b95de1b2d8cbb` (Git blob SHA-1 of generated HTML with fingerprint marker before substitution; deterministic source identifier, not a cryptographic signature or exact Git commit).
 
 ## Delivered
 - Diagnostic UNKNOWN reasons and calibrated/full-coverage durations; strict rejection of missing or ambiguous observations.
@@ -32,3 +32,5 @@ Open http://localhost:8001/DMS.html. Use a fresh directory, or update an existin
 
 ## Consolidation status
 PR #29 now targets main and includes the ancestor histories of PRs #27 and #28. Do not merge the earlier PRs separately. Prior head f6d0d3f real-inference workflow 49555637726 completed all three jobs successfully; earlier GPU failures remain documented. RC1 application commit 3eb140d has four PR documentation/metric workflows green and Windows/Linux core checks passed; exact browser, macOS and real-inference checks still pending at inspection. Jira snapshot: 47 done, 44 in progress, 15 to do. Environmental robustness and detection accuracy moved to in progress based on development of bench evidence, not acceptance. No new requirement closed. The code fingerprint is unchanged by documentation updates.
+
+Sprint B: current fingerprint supersedes the earlier candidate fingerprint. Geometry-only dropout now checks spatial consistency on return; prior model and physical evidence is historical and must be repeated for the new build. No new physical results claimed.

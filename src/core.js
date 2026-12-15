@@ -279,7 +279,10 @@ class FaceContinuity {
   // A short disappearance does not prove continuity. If a valid spatial
   // signature existed before loss, reject a discontinuous reappearance.
   // Continuous motion remains unrestricted; this is not identity recognition.
-  const spatialBreak=hasUniqueFace&&this.missingFaceSince!==null&&this.lastSpatial!==null&&!spatiallyConsistent(this.lastSpatial,spatial);
+  // A geometry-only dropout can conceal a replacement even if the detector
+  // continuously reports one spatial face. Check its first usable return too.
+  const interrupted=this.missingFaceSince!==null||(hasGeometry&&this.missingSince!==null);
+  const spatialBreak=hasUniqueFace&&interrupted&&this.lastSpatial!==null&&!spatiallyConsistent(this.lastSpatial,spatial);
   if(hasUniqueFace)this.missingFaceSince=null;
   if(!hasGeometry&&this.missingSince===null)this.missingSince=t;
   const geometryExpired=this.missingSince!==null&&t-this.missingSince>=1000;
