@@ -92,5 +92,33 @@ with sync_playwright() as p:
     page.locator('#calibrate').click();frames(4100,6100);expect(state).to_have_text('FORWARD')
     page.evaluate('window.frameWidth=0');frames(6200,6200);expect(state).to_have_text('FAULT');expect(msg).to_contain_text('Invalid decoded frame dimensions')
     print('PASS: resolution change cancels in-progress calibration and invalid dimensions fail closed')
+    page.evaluate('window.frameWidth=640;window.frameHeight=480;window.faceCount=1;window.away=false')
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,2200)
+    expect(state).to_have_text('FORWARD')
+    page.evaluate('window.away=true');frames(2300,5300);expect(state).to_have_text('DISTRACTED')
+    page.evaluate('window.faceCount=0');frames(5400,5800)
+    expect(msg).to_contain_text('Recalibrate');expect(warn).to_contain_text('DISTRACTED')
+    page.evaluate('window.faceCount=1;window.away=false');frames(5900,6900)
+    expect(state).to_have_text('UNKNOWN');expect(warn).to_contain_text('DISTRACTED')
+    page.locator('#calibrate').click();frames(7000,9000);expect(state).not_to_have_text('FORWARD')
+    frames(9100,9500);expect(state).to_have_text('FORWARD')
+    page.locator('#stop').click()
+    print('PASS: prolonged face loss requires new calibration and retains unresolved warning')
+    # Session provenance: a finished vision run remains inspectable during simulation,
+    # but a new failed vision attempt cannot export stale summaries as its own.
+    import json
+    def export_report():
+        with page.expect_download() as d:page.locator('#export').click()
+        return json.loads(Path(d.value.path()).read_text())
+    data=export_report()
+    assert data['currentMode']=='idle' and data['visionEvidence']['source']=='camera' and not data['visionEvidence']['active'],data
+    assert data['visionEvidence']['calibrationValidAtEnd'] and not data['visionEvidence']['calibrationCurrentlyValid'],data
+    assert data['pipelineMetrics']['source']=='camera' and data['calibration']['validSamples']>=20,data
+    page.locator('#manualStart').click()
+    data=export_report();assert data['currentMode']=='manual' and not data['visionEvidence']['active'],data
+    page.locator('#stop').click();page.locator('#consent').uncheck();page.locator('#live').click()
+    data=export_report()
+    assert data['currentMode']=='idle' and all(data[k] is None for k in ['visionEvidence','calibration','observationMetrics','pipelineMetrics']),data
+    print('PASS: vision evidence is scoped to the latest successful vision session and cleared on new attempt')
     assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
     browser.close()
