@@ -1,6 +1,6 @@
 # DMS — Dossier de suivi du stage
 
-**Version documentaire : 15 décembre 2026** · **Référence du code :** `2c6335af5a4ec46ef99d5acc6beac0d807abd209` · **Jira :** 47/106 terminés, 6 en cours, 53 à faire.
+**Version documentaire : 15 décembre 2026** · **Référence du code :** `433ca9ebab7c46b6ef7c0606c42f9b971aa122d4` · **Jira :** 47/106 terminés, 8 en cours, 51 à faire.
 
 ## Livrables
 
@@ -47,3 +47,6 @@ Classeur désormais à 16 onglets (Audit bugs et Blocages ajoutés). Trois défa
 
 ## Audit complémentaire — candidat D4/D5
 Le classeur ajoute deux contre-exemples synthétiques : iris individuel hors domaine masqué par la moyenne, et divergence verticale annulée par la moyenne. 76 tests moteur exécutés via harnais JS, deux régressions échouent sur la baseline et passent sur le candidat. CI native et retest physique requis. La référence logicielle du classeur reste celle du dernier code validé; ces modifications sont candidates.
+
+## PR #24 et revue privacy en cours
+PR #24 fusionnée sur 433ca9ebab7c46b6ef7c0606c42f9b971aa122d4. CI PR 5/5 verte, relance push verte. SCRUM-46/47 sont en cours : inventaire et revue statique, retrait du consentement, stabilisation proposée du test navigateur. Voir [revue privacy](../PRIVACY_DEPENDENCY_REVIEW.md). TC-22 réel et approbations restent ouverts.

@@ -10,6 +10,8 @@ with sync_playwright() as p:
     page.on('request',lambda r: requests.append(r.url))
     page.set_content((root/'DMS.html').read_text(),wait_until='load')
     expect(page.locator('#state')).to_have_text('UNKNOWN')
+    assert not page.locator('#consent').is_checked()
+    expect(page.locator('label').filter(has=page.locator('#consent'))).to_contain_text('metrics sent to Google')
     page.screenshot(path=str(root/'docs/dashboard.png'),full_page=True)
     page.locator('#scenario').select_option('2')
     page.locator('#run').click()

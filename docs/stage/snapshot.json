@@ -1,7 +1,7 @@
 {
   "schema": "dms-stage-tracker-1",
   "asOf": "2026-12-15",
-  "sourceCommit": "2c6335af5a4ec46ef99d5acc6beac0d807abd209",
+  "sourceCommit": "433ca9ebab7c46b6ef7c0606c42f9b971aa122d4",
   "sheets": [
     {
       "name": "Pilotage",
@@ -23,8 +23,8 @@
         ],
         [
           "Référence logicielle",
-          "2c6335af5a4ec46ef99d5acc6beac0d807abd209",
-          "PR #23 intégrée après CI candidate 5/5. 5/5 workflows main verts."
+          "433ca9ebab7c46b6ef7c0606c42f9b971aa122d4",
+          "PR #24 fusionnée; 5/5 workflows PR verts, relance push réussie."
         ],
         [
           "Tickets total",
@@ -46,7 +46,7 @@
           "En cours",
           {
             "f": "COUNTIF(Jira!C2:C107,\"En cours\")",
-            "v": 6
+            "v": 8
           },
           "Statut Jira."
         ],
@@ -54,7 +54,7 @@
           "À faire",
           {
             "f": "COUNTIF(Jira!C2:C107,\"À faire\")",
-            "v": 53
+            "v": 51
           },
           "Statut Jira."
         ],
@@ -143,12 +143,17 @@
         [
           "Tickets en cours bloqués",
           6,
-          "Voir onglet Blocages et VERIFICATION_RESPONSIBILITIES.md."
+          "6 gates historiques bloquées; 2 stories privacy/dépendances en cours de traitement."
         ],
         [
           "Audit complémentaire D4/D5",
           "2 défauts reproduits",
-          "Candidat : 76 tests via harnais JS; CI non encore acquise."
+          "76/76 tests natifs moteur (Ubuntu), 5 workflows PR verts et relance push réussie; retest physique requis."
+        ],
+        [
+          "Revue privacy/dépendances",
+          "Partielle",
+          "Inventaire, revue statique, information consentement et retrait; preuve réseau et licences exactes à valider."
         ]
       ]
     },
@@ -581,7 +586,7 @@
         [
           "SCRUM-46",
           "US-08.1 — Data privacy",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-12",
           "p1",
@@ -590,7 +595,7 @@
         [
           "SCRUM-47",
           "US-08.2 — External dependencies",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-12",
           "p1",
@@ -1736,7 +1741,7 @@
         [
           "R09",
           "SCRUM-64",
-          "SCRUM-46 (À faire); SCRUM-47 (À faire)",
+          "SCRUM-46 (En cours); SCRUM-47 (En cours)",
           "SCRUM-41",
           "TC-09 / SCRUM-81; TC-22 / SCRUM-94",
           {
@@ -3881,6 +3886,27 @@
           "4/4 jobs réussis",
           "90399973feaa00c010da3abbf3642b95414f702b",
           "https://github.com/chadown62-glitch/dms/actions/runs/49516341101"
+        ],
+        [
+          "PR #24",
+          "Audit D4/D5 : géométrie binoculaire",
+          "Fusionnée, 5 workflows PR verts",
+          "433ca9ebab7c46b6ef7c0606c42f9b971aa122d4",
+          "https://github.com/chadown62-glitch/dms/pull/24"
+        ],
+        [
+          "CI PR #24",
+          "DMS verification",
+          "4/4 jobs réussis",
+          "3b488f637b139d54368fcfa055c81d0d6a2687b3",
+          "https://github.com/chadown62-glitch/dms/actions/runs/49519551474"
+        ],
+        [
+          "CI push #24",
+          "Relance suite échec vision mock",
+          "Succès tentative 2",
+          "3b488f637b139d54368fcfa055c81d0d6a2687b3",
+          "https://github.com/chadown62-glitch/dms/actions/runs/49519541240"
         ]
       ]
     },
@@ -3964,6 +3990,18 @@
           "Audit complémentaire D4/D5",
           "2 contre-exemples reproduits; 76 tests du moteur passés dans harnais JS",
           "Candidat non fusionné; CI Node/navigateur et revue physique à faire."
+        ],
+        [
+          "15/12/2026",
+          "PR #24 fusionnée",
+          "5 workflows PR verts; relance push verte; 76 tests moteur natifs sur Ubuntu",
+          "Retest perception physique; échec intermittent mock à traiter."
+        ],
+        [
+          "15/12/2026",
+          "Privacy et fiabilité de vérification",
+          "Inventaire + revue statique, retrait du consentement, horloge mock contrôlée",
+          "Candidat; TC-22 et approbations restent ouverts."
         ]
       ]
     },
@@ -4054,6 +4092,21 @@
           "Responsabilités IVV",
           "https://github.com/chadown62-glitch/dms/blob/edc06d095134b864324cfab75c191888df9f3659/docs/stage/VERIFICATION_RESPONSIBILITIES.md",
           "17 exigences reliées à 24 associations de tests"
+        ],
+        [
+          "PR #24",
+          "https://github.com/chadown62-glitch/dms/pull/24",
+          "Fusion et CI"
+        ],
+        [
+          "Privacy MediaPipe",
+          "https://developers.google.com/edge/mediapipe/solutions/tasks",
+          "Traitement local annoncé; métriques possibles"
+        ],
+        [
+          "Licence upstream MediaPipe",
+          "https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE",
+          "Apache-2.0 upstream; termes du bundle non vérifiés"
         ]
       ]
     },
@@ -4122,7 +4175,7 @@
           "Géométrie non fiable acceptée",
           "Vérifier x/y pour chaque iris avant agrégation",
           "Régression synthétique : échec baseline / succès candidat",
-          "Correction candidate; CI et retest réel requis"
+          "Fusionné PR #24; CI verte; retest physique et revue de politique requis"
         ],
         [
           "D5",
@@ -4130,7 +4183,23 @@
           "Faux FORWARD ou calibration invalide",
           "Appliquer le seuil existant de divergence aux deux axes (max)",
           "Régression trois rotations : échec baseline / succès candidat",
-          "Choix conservateur prototype; revue et retest physique requis"
+          "Fusionné PR #24; CI verte; retest physique et revue de politique requis"
+        ],
+        [
+          "D6",
+          "Retrait du consentement vision sans arrêt immédiat",
+          "Session pouvait continuer après retrait explicite",
+          "Arrêt vision/loading et libération par epoch",
+          "Tests navigateur ajoutés : retrait actif et permission tardive; CI requise",
+          "Candidat non fusionné; trafic externe réel non vérifié"
+        ],
+        [
+          "T1",
+          "Test vision mock sensible à la charge du runner",
+          "Échec intermittent en CI push PR #24",
+          "Horloge murale contrôlée uniquement dans mock; stalls injectés explicitement",
+          "Échec push puis relance verte sur même SHA; régression de discontinuité ajoutée",
+          "Candidat; CI requise"
         ]
       ]
     },
