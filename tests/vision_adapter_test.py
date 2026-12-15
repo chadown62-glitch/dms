@@ -164,6 +164,24 @@ with sync_playwright() as p:
     expect(state).to_have_text('UNKNOWN');expect(msg).to_contain_text('interrupted')
     page.locator('#stop').click()
     print('PASS: wall-clock discontinuity with valid media time invalidates calibration')
+    # A pending operator-requested calibration survives a transient stream gap
+    # only as intent. All previous samples are discarded. Accepted references
+    # remain invalidated, as checked in the preceding scenario.
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,1000)
+    assert page.evaluate('samples.snapshot().validSamples')==9
+    page.evaluate('frame(1500)')
+    assert page.evaluate('samples!==null&&base===null')
+    assert page.evaluate('samples.snapshot().validSamples')==1
+    frames(1600,3400);expect(state).to_have_text('UNKNOWN')
+    frames(3500,3500);expect(state).to_have_text('FORWARD')
+    page.locator('#stop').click()
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,1000)
+    page.evaluate('window.testWall+=600');expect(state).to_have_text('FAULT',timeout=2000)
+    assert page.evaluate('samples!==null&&samples.snapshot().validSamples===0')
+    frames(1100,3000);expect(state).to_have_text('UNKNOWN')
+    frames(3100,3100);expect(state).to_have_text('FORWARD')
+    page.locator('#stop').click()
+    print('PASS: pending calibration restarts with fresh evidence after stream gap and watchdog')
     # Withdrawal during acquisition and active vision must release resources, even
     # when the permission response arrives after the user revoked consent.
     page.evaluate('window.permissionMode="pending"');before=page.evaluate('stoppedTracks')
