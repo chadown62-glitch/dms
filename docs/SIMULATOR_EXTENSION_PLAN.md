@@ -65,3 +65,18 @@ Use intent or lateral motion to identify maneuver; indicator alone is not proof 
 
 ## Acceptance gates
 G1 approve draft requirements, R20/R22 disposition and timing/alert policy; review R19 limitations. G2 implement scene, integration and deterministic regressions. G3 approved stationary camera trials, performance and faults. G4 independent labels, directional warning recall/precision, false warnings/hour, UNKNOWN and latency; approve numeric targets. G5 privacy, audio/usability and release review. Preserve all failures. The 24 original requirements and 23 original tests remain in their catalogues, five draft requirements and seven planned tests in extension tabs and the master lifecycle. No runtime source change or test execution in this planning revision.
+
+
+## Sprint organization — Jira board 1 (15 December 2026)
+
+Sprint B remains active for RC1 perception and robustness. Sprint C remains reserved for RC1 integration. Simulator development is a separate extension; its three future sprints have no fabricated start/end dates. Entry and exit gates govern activation.
+
+| Sprint | Jira ID | Planned work | Exit gate |
+|---|---:|---|---|
+| D — 3D simulator foundation | 7 | SCRUM-111–114, 128–129 (6 tickets) | Repeatable road/cockpit/controls and synchronized maneuver context; TC-24/25 evidence |
+| E — Directional DMS & cockpit alerts | 8 | SCRUM-115–119, 130–132 (8 tickets) | Directional checks, warning priorities, visual and opt-in sound; TC-26/27/28 evidence |
+| F — Simulator IVV & release | 9 | SCRUM-120–122, 133–134 (5 tickets) | Integrated regression, independent stationary camera validation and reviewed traceability |
+
+All 19 delivery/verification work items are assigned to those sprints. Epics and draft requirements stay at portfolio/backlog level; none is declared accepted. Native Jira Relates links connect R25–R29 to their implementation and verification items and applicable prior R19/R20/R22 drafts. Native Blocks links define the following delivery dependencies: 113→114; 114→116; 115→116; 116→120; 117→120; 118→120; 120→121; 121→122. All references are SCRUM keys. This is planning, not implementation or test execution.
+
+Decision: use keyboard steering first; an optional wheel interface is a later enhancement. Use a lightweight original generic 3D cockpit with a bounded recycled road and independent camera inference; keep vehicle controls simulated. Candidate check policy (2 s pre-crossing window, 200 ms stable correct-side evidence) is provisional and must be reviewed, not presented as an automotive standard. A mirror-direction check never establishes actual blind-spot clearance.
