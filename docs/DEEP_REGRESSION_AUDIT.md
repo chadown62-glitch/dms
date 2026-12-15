@@ -14,3 +14,6 @@ Baseline 86eb023b3c69d58aba1254cde4ef5dd3c09614c7. D4: individually impossible i
 
 ## PR #24 integration and follow-up
 Merged 433ca9ebab7c46b6ef7c0606c42f9b971aa122d4. All five PR workflows passed; one parallel push vision mock failed at the expected POTENTIAL state (actual FAULT), then passed on rerun at the same SHA. Cause is suspected timing sensitivity, not proven. Candidate controls only mock wall time and explicitly injects stalls. D6: withdrawing external consent did not stop active/loading vision; candidate stops the session and rejects late permissions. Native browser CI pending; no claim about external requests already started.
+
+## UNKNOWN availability follow-up
+Operator reports excessive UNKNOWN. Diagnostic/performance candidate; no decision-threshold relaxation or root-cause claim. See OBSERVATION_QUALITY.md.

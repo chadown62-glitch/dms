@@ -12,3 +12,16 @@ test('frame gaps do not count as evidence',()=>{let w=new CalibrationWindow();fo
 test('reject outlier and preserve final strict range',()=>{let w=new CalibrationWindow(),r;for(let t=0;t<=3000;t+=100){r=w.update(t===1000?{...f,headX:.2}:f,t);if(r.base)break;}assert.ok(r.base);assert.equal(r.base.headX,0);assert.equal(w.snapshot().unstable,1);assert.deepEqual(calibrate(w.items),r.base)});
 test('rapidly alternating head poses cannot calibrate',()=>{let w=new CalibrationWindow();for(let i=0;i<400;i++)assert.equal(w.update({...f,headX:i%2?.2:0},i*33).base,null)});
 test('two faces never calibrate',()=>{let w=new CalibrationWindow();for(let t=0;t<4000;t+=50)assert.equal(w.update(f,t,2).base,null)});
+
+test('continuous absent frames count one discarded calibration window, not one reset per frame',()=>{
+ const w=new CalibrationWindow();for(let t=0;t<=1000;t+=100)w.update(f,t);
+ for(let t=1100;t<=2100;t+=100)w.update(null,t,0);
+ assert.equal(w.snapshot().resets,1);assert.equal(w.snapshot().noFace,11);assert.equal(w.snapshot().validSamples,0);
+ for(let t=2200;t<4200;t+=100)assert.equal(w.update(f,t).base,null);
+ assert.ok(w.update(f,4200).base);
+});
+test('multiple faces are counted separately and cannot calibrate',()=>{
+ const w=new CalibrationWindow();for(let t=0;t<1000;t+=100)w.update(f,t,2);
+ assert.equal(w.snapshot().multipleFaces,10);assert.equal(w.snapshot().noFace,0);assert.equal(w.snapshot().resets,0);
+ assert.equal(w.snapshot().validSamples,0);
+});

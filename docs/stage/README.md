@@ -1,6 +1,6 @@
 # DMS — Dossier de suivi du stage
 
-**Version documentaire : 15 décembre 2026** · **Référence du code :** `790d4a52975ad3c96f7bf10067520befff37416d` · **Jira :** 47/106 terminés, 16 en cours, 43 à faire.
+**Version documentaire : 15 décembre 2026** · **Référence du code :** `8fd603362ce98ebe4e7d9a679a0b1c4417076f79` · **Jira :** 47/106 terminés, 40 en cours, 19 à faire.
 
 ## Livrables
 
@@ -53,3 +53,6 @@ PR #24 fusionnée sur 433ca9ebab7c46b6ef7c0606c42f9b971aa122d4. CI PR 5/5 verte,
 
 ## Essai physique Mac — 15 décembre
 12/12 scénarios déclarés PASS par l'opérateur. Voir [compte rendu](../MAC_PHYSICAL_SMOKE_2026-12-15.md). 8 tickets en cours de validation supplémentaires; pas de clôture sans preuve complète. PR #25 fusionnée après CI verte; SHA effectivement testé sur Mac non confirmé.
+
+## Alignement Automotive SPICE 4.1
+Voir [exigences et plan ASPICE](../ASPICE_REQUIREMENTS_PLAN.md). Allocations SWE proposées, 24 transitions Jira vérifiées, aucune approbation formelle. PR #27 reste candidate.
