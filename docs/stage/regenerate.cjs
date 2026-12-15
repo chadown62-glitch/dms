@@ -1,6 +1,46 @@
 'use strict';
 // Documentation tool only; does not execute or modify the DMS.
 const fs=require('node:fs');const path=require('node:path');
+
+function normalizeSnapshot(m){
+ if(m.schema!=='dms-stage-tracker-1'||!Array.isArray(m.sheets))throw Error('Unknown snapshot schema');
+ const bySheet=new Map(m.sheets.map(s=>[s.name,s]));
+ if(bySheet.size!==m.sheets.length)throw Error('Duplicate sheet');
+ const sheet=n=>{const s=bySheet.get(n);if(!s||!Array.isArray(s.rows)||!s.rows.every(r=>r.length===s.headers.length))throw Error('Invalid sheet '+n);return s;};
+ const j=sheet('Jira').rows,req=sheet('Exigences').rows,tc=sheet('Tests').rows,tr=sheet('Tracabilite').rows,matrix=sheet('Matrice TC'),pilot=sheet('Pilotage').rows;
+ const allowed=new Set(['Terminé','En cours','À faire']),status=new Map(j.map(r=>[r[0],r[2]]));
+ if(j.length!==106||status.size!==j.length||j.some(r=>!/^SCRUM-\d+$/.test(r[0])||!allowed.has(r[2])))throw Error('Invalid Jira snapshot');
+ if(req.length!==24||tc.length!==23||tr.length!==24||matrix.rows.length!==25||matrix.headers.length!==24)throw Error('Requirement/test catalogue dimensions changed; review schema');
+ const requireStatus=k=>{if(!status.has(k))throw Error('Missing Jira reference '+k);return status.get(k);};
+ const statusCell=(row,key)=>({f:'INDEX(Jira!$C$2:$C$107,MATCH(B'+row+',Jira!$A$2:$A$107,0))',v:requireStatus(key)});
+ const count=s=>j.filter(r=>r[2]===s).length;
+ const indicator=(name,v)=>{const r=pilot.find(x=>x[0]===name);if(!r||!r[1]||typeof r[1].f!=='string')throw Error('Missing indicator '+name);r[1].v=v;};
+ indicator('Tickets total',j.length);indicator('Terminés',count('Terminé'));indicator('En cours',count('En cours'));indicator('À faire',count('À faire'));indicator('Avancement Jira',count('Terminé')/j.length);
+ indicator('Tests clôturés',tc.filter(r=>requireStatus(r[1])==='Terminé').length);
+ for(let i=0;i<tc.length;i++){
+  const t=tc[i],id='TC-'+String(i+1).padStart(2,'0');
+  if(t[0]!==id||matrix.headers[i+1]!==id)throw Error('Test order or identifier mismatch');
+  const expected=matrix.rows.slice(0,24).filter(r=>r[i+1]===1).map(r=>r[0]);
+  if(JSON.stringify(expected)!==JSON.stringify(t[3].match(/R\d\d/g)??[]))throw Error('Reverse trace mismatch '+id);
+  t[4]=statusCell(i+2,t[1]);
+  matrix.rows[24][i+1]={f:'Tests!E'+(i+2),v:requireStatus(t[1])};
+ }
+ for(let i=0;i<req.length;i++){
+  const r=req[i],t=tr[i],row=matrix.rows[i],id='R'+String(i+1).padStart(2,'0');
+  if(r[0]!==id||t[0]!==id||row[0]!==id||t[1]!==r[1]||row.slice(1).some(v=>v!==0&&v!==1))throw Error('Requirement order or matrix mismatch '+id);
+  if(!t[7]||!r[8])throw Error('Missing verification role '+id);
+  const links=tc.filter((x,k)=>row[k+1]===1);
+  if(i<17&&!links.length)throw Error('Mandatory requirement without test '+id);
+  const expectedLinks=links.map(x=>x[0]+' / '+x[1]).join('; ');
+  if(t[4]!==expectedLinks)throw Error('Forward trace mismatch '+id);
+  r[6]=statusCell(i+2,r[1]);t[10]=statusCell(i+2,r[1]);
+  t[2]=t[2].replace(/SCRUM-\d+ \([^)]+\)/g,x=>{const key=x.match(/SCRUM-\d+/)[0];return key+' ('+requireStatus(key)+')'});
+  for(const key of (t[2]+' '+t[3]).match(/SCRUM-\d+/g)??[])requireStatus(key);
+  t[5].v=links.length;t[6].v=links.filter(x=>requireStatus(x[1])==='Terminé').length;
+ }
+ return m;
+}
+
 function makeXlsx(manifest){
  const esc=x=>String(x??"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  const col=i=>{let s="";for(let n=i+1;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
@@ -16,7 +56,7 @@ function makeXlsx(manifest){
   const sh=manifest.sheets[si],rows=[sh.headers,...sh.rows],last=`${col(sh.headers.length-1)}${rows.length}`;
   const cells=rows.map((r,ri)=>{
    const height=ri===0?32:sh.name==="Matrice TC"?23:Math.min(126,Math.max(28,...r.map((v,ci)=>Math.ceil(String(v&&typeof v==="object"?v.v:v??"").length/Math.max(9,sh.widths[ci]-3))*15+8)));
-   return `<row r="${ri+1}" ht="${height}" customHeight="1">${r.map((v,ci)=>{const ref=col(ci)+(ri+1),f=v&&typeof v==="object"&&"f" in v;let s=ri===0?1:ri%2===0?2:0;if(["Terminé","Fusionnée","PASS logiciel (selon Jira)","success"].includes(v))s=3;if(["En cours","NON VALIDÉ","in_progress"].includes(v))s=4;if(sh.name==="Matrice TC"&&ri>0&&ci>0&&typeof v==="number")s=v===1?6:7;if(f&&v.pct)s=5;if(f)return `<c r="${ref}" s="${s}"><f>${esc(v.f)}</f><v>${Number(v.v)||0}</v></c>`;if(typeof v==="number")return `<c r="${ref}" s="${s}"><v>${v}</v></c>`;return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`}).join("")}</row>`
+   return `<row r="${ri+1}" ht="${height}" customHeight="1">${r.map((v,ci)=>{const ref=col(ci)+(ri+1),f=v&&typeof v==="object"&&"f" in v;let s=ri===0?1:ri%2===0?2:0;if(["Terminé","Fusionnée","PASS logiciel (selon Jira)","success"].includes(v))s=3;if(["En cours","NON VALIDÉ","in_progress"].includes(v))s=4;if(sh.name==="Matrice TC"&&ri>0&&ci>0&&typeof v==="number")s=v===1?6:7;if(f&&v.pct)s=5;if(f)return `<c r="${ref}" s="${s}"${typeof v.v==="string"?' t="str"':""}><f>${esc(v.f)}</f><v>${typeof v.v==="string"?esc(v.v):Number(v.v)||0}</v></c>`;if(typeof v==="number")return `<c r="${ref}" s="${s}"><v>${v}</v></c>`;return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`}).join("")}</row>`
   }).join("");
   files[`xl/worksheets/sheet${si+1}.xml`]=xml+`<worksheet xmlns="${ns}"><dimension ref="A1:${last}"/><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols>${sh.widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${cells}</sheetData>${["Pilotage","Matrice TC"].includes(sh.name)?"":`<autoFilter ref="A1:${last}"/>`}</worksheet>`
  }
@@ -26,7 +66,17 @@ function makeXlsx(manifest){
  for(const [name,value] of Object.entries(files)){const n=utf8(name),d=utf8(value),c=crc(d),off=bytes.length;put(bytes,0x04034b50,4);for(const v of [20,0x800,0,0,date])put(bytes,v,2);put(bytes,c,4);put(bytes,d.length,4);put(bytes,d.length,4);put(bytes,n.length,2);put(bytes,0,2);append(bytes,n);append(bytes,d);put(central,0x02014b50,4);for(const v of [20,20,0x800,0,0,date])put(central,v,2);put(central,c,4);put(central,d.length,4);put(central,d.length,4);for(const v of [n.length,0,0,0,0])put(central,v,2);put(central,0,4);put(central,off,4);append(central,n)}
  const offset=bytes.length;append(bytes,central);put(bytes,0x06054b50,4);for(const v of [0,0,Object.keys(files).length,Object.keys(files).length])put(bytes,v,2);put(bytes,central.length,4);put(bytes,offset,4);put(bytes,0,2);return Uint8Array.from(bytes)
 }
-const manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'snapshot.json'),'utf8'));
-if(manifest.schema!=='dms-stage-tracker-1')throw Error('Unknown snapshot schema');
-fs.writeFileSync(path.join(__dirname,'DMS_Suivi_Stage.xlsx'),makeXlsx(manifest));
-console.log('Tracker generated from '+manifest.asOf+' / '+manifest.sourceCommit);
+module.exports={makeXlsx,normalizeSnapshot};
+if(require.main===module){
+ const input=fs.readFileSync(path.join(__dirname,'snapshot.json'),'utf8'),manifest=normalizeSnapshot(JSON.parse(input));
+ const serialized=JSON.stringify(manifest,null,2)+'\n',bytes=Buffer.from(makeXlsx(manifest));
+ if(process.argv.includes('--check')){
+  if(input!==serialized)throw Error('Snapshot derived fields are stale: regenerate');
+  if(!fs.readFileSync(path.join(__dirname,'DMS_Suivi_Stage.xlsx')).equals(bytes))throw Error('Workbook differs from snapshot: regenerate');
+  console.log('PASS: stage tracker, cross-links, cached counts and exact XLSX bytes');
+ }else{
+  fs.writeFileSync(path.join(__dirname,'snapshot.json'),serialized);
+  fs.writeFileSync(path.join(__dirname,'DMS_Suivi_Stage.xlsx'),bytes);
+  console.log('Tracker generated from '+manifest.asOf+' / '+manifest.sourceCommit);
+ }
+}

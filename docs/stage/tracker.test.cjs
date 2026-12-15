@@ -1,0 +1,12 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {normalizeSnapshot,makeXlsx}=require('./regenerate.cjs');
+const load=()=>JSON.parse(fs.readFileSync(require('node:path').join(__dirname,'snapshot.json'),'utf8'));
+const sheet=(m,n)=>m.sheets.find(s=>s.name===n).rows;
+test('normalization is idempotent and workbook deterministic',()=>{const a=normalizeSnapshot(load());assert.deepEqual(normalizeSnapshot(JSON.parse(JSON.stringify(a))),a);assert.deepEqual(makeXlsx(a),makeXlsx(a));});
+test('a Jira test status change propagates without asserting new evidence',()=>{const m=load(),jira=sheet(m,'Jira').find(r=>r[0]==='SCRUM-73');jira[2]='À faire';const evidence=sheet(m,'Tests')[0][5];normalizeSnapshot(m);assert.equal(sheet(m,'Tests')[0][4].v,'À faire');assert.equal(sheet(m,'Matrice TC')[24][1].v,'À faire');assert.equal(sheet(m,'Tracabilite')[0][6].v,1);assert.equal(sheet(m,'Tests')[0][5],evidence)});
+test('inconsistent cross-reference is rejected',()=>{const m=load();sheet(m,'Tracabilite')[0][4]='TC-02 / SCRUM-74';assert.throws(()=>normalizeSnapshot(m),/Forward trace mismatch/)});
+test('duplicate Jira identifier is rejected',()=>{const m=load();sheet(m,'Jira')[1][0]=sheet(m,'Jira')[0][0];assert.throws(()=>normalizeSnapshot(m),/Invalid Jira snapshot/)});
+test('provisional requirements are not automatically approved',()=>{const m=normalizeSnapshot(load());assert.equal(sheet(m,'Tracabilite').filter(r=>r[11]==='Approbation non établie').length,17);assert.equal(sheet(m,'Tracabilite').filter(r=>r[11]==='Proposition, non approuvée').length,7)});

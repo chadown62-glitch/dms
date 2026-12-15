@@ -24,7 +24,7 @@
         [
           "Référence logicielle",
           "d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84",
-          "PR #20 intégrée après CI candidate verte; CI post-fusion encore en cours au relevé."
+          "PR #20 intégrée; CI de main 4 workflows verts. PR #21 candidate non intégrée au relevé."
         ],
         [
           "Tickets total",
@@ -1128,7 +1128,10 @@
           "R01 — Interchangeable input sources",
           "Separate synthetic, local video and camera sources; identify source in logs",
           "UI simulation/export; physical camera/video integration",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B2,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Synthetic/recorded/mocked sources CI green; actual RGB smoke; sustained qualification open.",
           "Integration / bench operator",
           "src/app.js; tests/browser_test.py; tests/recorded_video_test.py; tests/camera_preflight_test.py"
@@ -1140,7 +1143,10 @@
           "R02 — Sustained distraction warning",
           "Warn after speed-adaptive thresholds (3 s warning, 2 s potential, 5 s critical at 50 km/h)",
           "Exact boundary tests across sample rates",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B3,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Boundary and sample-rate tests pass; policy approval open.",
           "Decision IVV",
           "src/core.js Engine; tests/core.test.cjs; tests/speed.test.cjs"
@@ -1152,7 +1158,10 @@
           "R03 — Cumulative distraction warning",
           "Warn on speed-adaptive cumulative off-center evidence within 10 s (5 s at 50 km/h)",
           "Repeated glances, window expiry",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B4,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Rolling expiry and partial clipping pass; policy approval open.",
           "Decision IVV",
           "src/core.js Engine.total/step; tests/core.test.cjs"
@@ -1164,7 +1173,10 @@
           "R04 — Prolonged eye closure",
           "Detect prolonged eye closure proxy after 1.5 s; ignore ordinary short blinks as distraction",
           "Synthetic scenarios; real perception evaluation pending",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B5,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Synthetic closure/blink pass; actual model accuracy open.",
           "Perception IVV",
           "src/core.js features/classify/Engine; tests/geometry_stress.test.cjs"
@@ -1176,7 +1188,10 @@
           "R05 — Unknown observation and timestamp faults",
           "Unknown on missing/ambiguous observation; reset continuous evidence only, retain verified rolling evidence and unresolved warning; fault on nonmonotonic timestamps",
           "Core and UI tests",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B6,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "PR #20 intégrée: géométrie invalide prolongée impose recalibration; avertissement retenu. Tests logiciels et mock navigateur verts; cas physique ouvert.",
           "Fault IVV",
           "src/core.js Engine/classify; src/app.js cameraFrameClock; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs"
@@ -1188,7 +1203,10 @@
           "R06 — Frame timing and stream stalls",
           "Do not count frame gaps >350 ms; detect stream stalls; use video timestamps and frame callbacks",
           "Core gap test; hardware disconnect/stall scenarios",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B7,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "PR #20 intégrée: perte prolongée de géométrie et retour à la limite testés. Watchdog/résolution inchangés; essai physique ouvert.",
           "Integration / bench operator",
           "src/app.js watchdog/cameraFrameClock; tests/camera_preflight_test.py; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs"
@@ -1200,7 +1218,10 @@
           "R07 — Warning retention and recovery",
           "Retain warning until 0.5 s consecutive forward evidence; tracking loss/fault supersedes observation state but does not erase unresolved warning within session",
           "Recovery tests",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B8,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "500 ms recovery and warning retention pass in session; policy approval open.",
           "Decision IVV",
           "src/core.js Engine.step; tests/core.test.cjs; tests/vision_adapter_test.py"
@@ -1212,7 +1233,10 @@
           "R08 — Stable calibration",
           "Require stable 20+ samples over >=2 s of actual video time for calibration in UI; reject outliers",
           "Synthetic feature unit tests; real camera calibration",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B9,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "PR #20 intégrée: FaceContinuity, seuil de continuité 350 ms, 4 nouveaux tests; calibration stable et récupération testées en simulation. Nouvel essai réel requis.",
           "Perception IVV / bench operator",
           "src/core.js CalibrationWindow; tests/calibration_window.test.cjs; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs"
@@ -1224,7 +1248,10 @@
           "R09 — Local privacy and download consent",
           "Do not intentionally upload/store images; require explicit external download consent",
           "UI network request test offline; review external code",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B10,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Offline network consent CI pass; third-party live code/traffic and consent governance open.",
           "Privacy reviewer",
           "src/app.js start/export; tests/browser_test.py; tests/camera_preflight_test.py"
@@ -1236,7 +1263,10 @@
           "R10 — Readable state and export",
           "Provide readable state, timers, event reasons and JSON export",
           "Chromium harness",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B11,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "PR #20 intégrée: currentMode/visionEvidence identifient la session; nouvelle tentative efface les anciens agrégats. Tests navigateur verts. Approbation non établie.",
           "HMI IVV",
           "src/app.js show/export; src/template.html; tools/decision_log.test.cjs; tests/vision_adapter_test.py"
@@ -1248,7 +1278,10 @@
           "R11 — Pipeline performance",
           "30 FPS and <=100 ms per-frame pipeline latency proposed",
           "Hardware benchmark",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B12,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué.",
           "Bench performance IVV",
           "src/core.js PipelineMetrics; tests/pipeline_metrics.test.cjs; docs/PERFORMANCE_COMMISSIONING.md"
@@ -1260,7 +1293,10 @@
           "R12 — Detection quality metrics",
           "Measure event recall, precision, false alerts/hour, unknown time, detection delay",
           "Independent annotated dataset + real stationary participants",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B13,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Évaluateur annoté intégré (#18), CI verte avant fusion; aucun jeu réel.",
           "Independent perception IVV",
           "tools/labelled_review.cjs; tools/labelled_review.test.cjs; docs/LABELLED_EVALUATION.md"
@@ -1272,7 +1308,10 @@
           "R13 — Non-increasing speed-dependent thresholds",
           "Warning, potential, critical and cumulative time limits shall be non-increasing with speed, with specified profile anchors",
           "Speed profile and boundary tests",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B14,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "All four limits independently monotonic at 3501 samples and nine anchors.",
           "Decision IVV",
           "src/core.js speedPolicy; tests/speed.test.cjs"
@@ -1284,7 +1323,10 @@
           "R14 — Preserve distraction evidence during speed changes",
           "Speed changes shall not reset continuous evidence; retain strictest continuous-episode limit during deceleration",
           "Acceleration, deceleration and randomized tests",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B15,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Randomized independent oracle 100000 transitions; dynamic threshold pass.",
           "Decision IVV",
           "src/core.js Engine.step; tests/speed.test.cjs"
@@ -1296,7 +1338,10 @@
           "R15 — Invalid or stale vehicle speed",
           "Missing, invalid or stale speed shall be flagged and use strictest profile",
           "Invalid and stale input tests",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B16,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Invalid and freshness boundary tests pass; UI fallback.",
           "Fault IVV",
           "src/core.js speedPolicy; tests/speed.test.cjs"
@@ -1308,7 +1353,10 @@
           "R16 — Speed provenance and effective limits",
           "Clearly label simulated speed, show effective limits and export speed evidence with state changes",
           "Speed UI and JSON export tests",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B17,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Simulated provenance and speed-change export correction passed.",
           "HMI IVV",
           "src/app.js show; tests/speed_browser_test.py; tools/decision_log.test.cjs"
@@ -1320,7 +1368,10 @@
           "R17 — Authorized real speed acquisition",
           "Real speed input shall be sourced from authorized vehicle or simulator interface with validated units, freshness and synchronization before deployment",
           "Hardware integration, timestamp and fault tests",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B18,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Not implemented: real input interface and independent reference required.",
           "Authorized interface owner / bench IVV",
           "Non réalisé; source simulée uniquement dans l'application"
@@ -1332,7 +1383,10 @@
           "R18 — PROPOSED — Head-pose estimation accuracy",
           "Defer calibrated yaw/pitch/roll accuracy claim; current 2D ratios only. Define pose range, angular error limits, confidence and reference equipment.",
           "Labelled pose fixture/independent ground truth, error distribution by pose.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B19,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "No angular reference or approved target.",
           "Superviseur (revue proposée)",
           "src/core.js features (proxy seulement)"
@@ -1344,7 +1398,10 @@
           "R19 — PROPOSED — Eye-gaze estimation accuracy",
           "Define forward and off-center gaze zones and tolerated errors before claiming gaze accuracy.",
           "Independent gaze targets, held-out participants, eyewear and angle strata; recall/precision/availability.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B20,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "No approved dataset or target.",
           "Superviseur (revue proposée)",
           "src/core.js classify (proxy seulement)"
@@ -1356,7 +1413,10 @@
           "R20 — PROPOSED — Normal driving glance classification",
           "Keep mirror/instrument context synthetic-only until authorized driving context exists; avoid calling off-center gaze unsafe automatically.",
           "Labelled glance context and false-warning rate by maneuver.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B21,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "No context interface or approved policy.",
           "Superviseur (revue proposée)",
           "src/core.js scenarios (contexte synthétique)"
@@ -1368,7 +1428,10 @@
           "R21 — PROPOSED — Environmental operating conditions",
           "Define operating envelope: illumination, eyewear, seating, camera location and occlusion.",
           "Condition-stratified tests with supported/excluded cases.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B22,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Representative authorized test setup required.",
           "Superviseur (revue proposée)",
           "docs/CAMERA_BENCH_PROTOCOL.md (protocole)"
@@ -1380,7 +1443,10 @@
           "R22 — PROPOSED — Audible warning behavior",
           "Review opt-in audible warning design separately; visual alerts exist. Do not claim automotive audibility or human-factor validation.",
           "Distinct warning/fault signals, escalation, mute, nuisance and operator consent checks.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B23,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Supervisor needs to specify intended behavior.",
           "Superviseur (revue proposée)",
           "src/template.html (visuel uniquement)"
@@ -1392,7 +1458,10 @@
           "R23 — PROPOSED — Independent system watchdog",
           "Independent watchdog separate from main-thread JS; include frozen content diagnostics with explicit uncertainty.",
           "Inject blocked model/UI, stale frames and device loss; independently measure fault latency.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B24,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Architecture and timing targets not agreed.",
           "Superviseur (revue proposée)",
           "src/app.js watchdog (thread principal)"
@@ -1404,7 +1473,10 @@
           "R24 — PROPOSED — Target hardware and OS compatibility",
           "Qualify exact host/OS/browser/firmware, RGB stream and clock; IR/depth only if actually available and required.",
           "Sustained acquisition, fault handling, performance, permissions, approved fallback.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B25,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Only one RGB commissioning session, no verified sensor clock.",
           "Superviseur (revue proposée)",
           "src/app.js probeCamera; docs/SAFARI_CAMERA_CLOCK.md"
@@ -1459,7 +1531,10 @@
           "Integration / bench operator",
           "src/app.js; tests/browser_test.py; tests/recorded_video_test.py; tests/camera_preflight_test.py",
           "Synthetic/recorded/mocked sources CI green; actual RGB smoke; sustained qualification open.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B2,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1479,7 +1554,10 @@
           "Decision IVV",
           "src/core.js Engine; tests/core.test.cjs; tests/speed.test.cjs",
           "Boundary and sample-rate tests pass; policy approval open.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B3,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1499,7 +1577,10 @@
           "Decision IVV",
           "src/core.js Engine.total/step; tests/core.test.cjs",
           "Rolling expiry and partial clipping pass; policy approval open.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B4,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1519,7 +1600,10 @@
           "Perception IVV",
           "src/core.js features/classify/Engine; tests/geometry_stress.test.cjs",
           "Synthetic closure/blink pass; actual model accuracy open.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B5,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1539,7 +1623,10 @@
           "Fault IVV",
           "src/core.js Engine/classify; src/app.js cameraFrameClock; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs",
           "PR #20 intégrée: géométrie invalide prolongée impose recalibration; avertissement retenu. Tests logiciels et mock navigateur verts; cas physique ouvert.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B6,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1559,7 +1646,10 @@
           "Integration / bench operator",
           "src/app.js watchdog/cameraFrameClock; tests/camera_preflight_test.py; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs",
           "PR #20 intégrée: perte prolongée de géométrie et retour à la limite testés. Watchdog/résolution inchangés; essai physique ouvert.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B7,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1579,7 +1669,10 @@
           "Decision IVV",
           "src/core.js Engine.step; tests/core.test.cjs; tests/vision_adapter_test.py",
           "500 ms recovery and warning retention pass in session; policy approval open.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B8,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1599,7 +1692,10 @@
           "Perception IVV / bench operator",
           "src/core.js CalibrationWindow; tests/calibration_window.test.cjs; tests/vision_adapter_test.py; src/core.js FaceContinuity; tests/face_continuity.test.cjs",
           "PR #20 intégrée: FaceContinuity, seuil de continuité 350 ms, 4 nouveaux tests; calibration stable et récupération testées en simulation. Nouvel essai réel requis.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B9,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1619,7 +1715,10 @@
           "Privacy reviewer",
           "src/app.js start/export; tests/browser_test.py; tests/camera_preflight_test.py",
           "Offline network consent CI pass; third-party live code/traffic and consent governance open.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B10,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1639,7 +1738,10 @@
           "HMI IVV",
           "src/app.js show/export; src/template.html; tools/decision_log.test.cjs; tests/vision_adapter_test.py",
           "PR #20 intégrée: currentMode/visionEvidence identifient la session; nouvelle tentative efface les anciens agrégats. Tests navigateur verts. Approbation non établie.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B11,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1659,7 +1761,10 @@
           "Bench performance IVV",
           "src/core.js PipelineMetrics; tests/pipeline_metrics.test.cjs; docs/PERFORMANCE_COMMISSIONING.md",
           "PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B12,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1679,7 +1784,10 @@
           "Independent perception IVV",
           "tools/labelled_review.cjs; tools/labelled_review.test.cjs; docs/LABELLED_EVALUATION.md",
           "Évaluateur annoté intégré (#18), CI verte avant fusion; aucun jeu réel.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B13,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1699,7 +1807,10 @@
           "Decision IVV",
           "src/core.js speedPolicy; tests/speed.test.cjs",
           "All four limits independently monotonic at 3501 samples and nine anchors.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B14,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1719,7 +1830,10 @@
           "Decision IVV",
           "src/core.js Engine.step; tests/speed.test.cjs",
           "Randomized independent oracle 100000 transitions; dynamic threshold pass.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B15,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1739,7 +1853,10 @@
           "Fault IVV",
           "src/core.js speedPolicy; tests/speed.test.cjs",
           "Invalid and freshness boundary tests pass; UI fallback.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B16,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1759,7 +1876,10 @@
           "HMI IVV",
           "src/app.js show; tests/speed_browser_test.py; tools/decision_log.test.cjs",
           "Simulated provenance and speed-change export correction passed.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B17,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1779,7 +1899,10 @@
           "Authorized interface owner / bench IVV",
           "Non réalisé; source simulée uniquement dans l'application",
           "Not implemented: real input interface and independent reference required.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B18,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Approbation non établie"
         ],
         [
@@ -1799,7 +1922,10 @@
           "Superviseur (revue proposée)",
           "src/core.js features (proxy seulement)",
           "No angular reference or approved target.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B19,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Proposition, non approuvée"
         ],
         [
@@ -1819,7 +1945,10 @@
           "Superviseur (revue proposée)",
           "src/core.js classify (proxy seulement)",
           "No approved dataset or target.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B20,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Proposition, non approuvée"
         ],
         [
@@ -1839,7 +1968,10 @@
           "Superviseur (revue proposée)",
           "src/core.js scenarios (contexte synthétique)",
           "No context interface or approved policy.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B21,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Proposition, non approuvée"
         ],
         [
@@ -1859,7 +1991,10 @@
           "Superviseur (revue proposée)",
           "docs/CAMERA_BENCH_PROTOCOL.md (protocole)",
           "Representative authorized test setup required.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B22,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Proposition, non approuvée"
         ],
         [
@@ -1879,7 +2014,10 @@
           "Superviseur (revue proposée)",
           "src/template.html (visuel uniquement)",
           "Supervisor needs to specify intended behavior.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B23,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Proposition, non approuvée"
         ],
         [
@@ -1899,7 +2037,10 @@
           "Superviseur (revue proposée)",
           "src/app.js watchdog (thread principal)",
           "Architecture and timing targets not agreed.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B24,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Proposition, non approuvée"
         ],
         [
@@ -1919,7 +2060,10 @@
           "Superviseur (revue proposée)",
           "src/app.js probeCamera; docs/SAFARI_CAMERA_CLOCK.md",
           "Only one RGB commissioning session, no verified sensor clock.",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B25,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "Proposition, non approuvée"
         ]
       ]
@@ -1952,7 +2096,10 @@
           "SCRUM-73",
           "TC-01 — Synthetic input and export",
           "R01",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B2,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Run sustained off-center scenario and export JSON; check input source and warning. Review generated video playback.",
           "Correct scenario state; distinct source in export; decoded video follows media timestamps."
@@ -1962,7 +2109,10 @@
           "SCRUM-74",
           "TC-02 — Speed-dependent warning boundaries",
           "R02",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B3,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Run core tests 16, 26, 27 and 40 at multiple sample periods and speed anchors.",
           "No premature warning; warning by next valid sample at threshold; verify escalation at 50 km/h."
@@ -1972,7 +2122,10 @@
           "SCRUM-75",
           "TC-03 — Repeated glances and rolling expiry",
           "R03",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B4,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Run repeated short glances; advance clock through 10 s window; vary speed across glances.",
           "Cumulative warning at configured limit, precise partial interval clipping and expiry."
@@ -1982,7 +2135,10 @@
           "SCRUM-76",
           "TC-04 — Blink versus prolonged eye closure",
           "R04",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B5,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Feed short blink and prolonged closure observations at different simulated speeds.",
           "Brief blink does not independently warn; closure warning at 1.5 s, speed independent."
@@ -1992,7 +2148,10 @@
           "SCRUM-77",
           "TC-05 — Unknown observations and invalid timestamps",
           "R05",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B6,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Inject missing/ambiguous gaze, multiple faces, and duplicate or backwards clocks during active warning.",
           "UNKNOWN/FAULT rather than forward; verified rolling evidence and unresolved warning retained; no missing interval counted."
@@ -2002,7 +2161,10 @@
           "SCRUM-78",
           "TC-06 — Frame gap and stream stall handling",
           "R06",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B7,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Exercise 350/351 ms gap, duplicate timestamp and simulated device disconnect/stall.",
           "Gap beyond limit not counted; warning retained; stall/fault indicated and cleanup performed."
@@ -2012,7 +2174,10 @@
           "SCRUM-79",
           "TC-07 — Warning retention and verified recovery",
           "R07",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B8,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Trigger warning, insert blink and missing observation, then supply consecutive forward observations.",
           "Warning persists until at least 500 ms consecutive forward evidence; unknown separately reported."
@@ -2022,7 +2187,10 @@
           "SCRUM-80",
           "TC-08 — Calibration stability and timing",
           "R08",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B9,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Provide synthetic stable and outlier samples and mocked frame clock; attempt completion before two seconds.",
           "At least 20 stable samples spanning 2 s video time; outliers rejected; no early completion."
@@ -2032,7 +2200,10 @@
           "SCRUM-81",
           "TC-09 — Offline privacy and consent",
           "R09",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B10,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Start simulation while monitoring HTTP requests; attempt live mode without external download consent.",
           "No HTTP requests in simulation; unapproved download refused; review image handling separately."
@@ -2042,7 +2213,10 @@
           "SCRUM-82",
           "TC-10 — State, timer and event export checks",
           "R10",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B11,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Run offline browser scenario; inspect state and timers, then export and inspect event reasons and JSON.",
           "State and timers agree with core; reasons and timestamps included in valid JSON."
@@ -2052,7 +2226,10 @@
           "SCRUM-83",
           "TC-11 — Target-platform throughput and latency benchmark",
           "R11",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B12,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "NON VALIDÉ",
           "On approved target with real camera and real inference model, measure FPS and per-frame capture-to-result latency under representative conditions; record hardware, resolution, sample counts and percentiles.",
           "Compare measured throughput and latency with provisional 30 FPS and <=100 ms targets; document failures and benchmark conditions."
@@ -2062,7 +2239,10 @@
           "SCRUM-84",
           "TC-12 — Independent event-level accuracy evaluation",
           "R12",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B13,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "NON VALIDÉ",
           "Use consented, independently annotated recordings with held-out participants; compute event recall, precision, false alerts/hour, unknown time and detection delay, stratified by conditions.",
           "Report all five metrics with sample counts, labelling protocol, matching rules and limitations; compare against approved targets when set."
@@ -2072,7 +2252,10 @@
           "SCRUM-85",
           "TC-13 — Speed curve anchors and monotonicity",
           "R13",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B14,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Test all profile anchors, interpolation and clamp over 0–350 km/h; verify ordering and non-increasing behavior of warning, potential, critical and cumulative limits.",
           "All four thresholds non-increasing and ordered as specified, anchors match the provisional policy.\n\nHistorical evidence: Archived partial pass: core-test-output-0.3.txt tests 38,39,40,45. Test 39 explicitly checks warning monotonicity and potential/warning/critical ordering, not independent monotonicity of all four limits."
@@ -2082,7 +2265,10 @@
           "SCRUM-86",
           "TC-14 — Acceleration and deceleration within event",
           "R14",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B15,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Run speed transitions during away gaze, including restored speed after unavailable input; compare to independent threshold oracle.",
           "No timer reset; stricter ongoing limit retained during deceleration; warning triggered by next observation when applicable."
@@ -2092,7 +2278,10 @@
           "SCRUM-87",
           "TC-15 — Missing, invalid and stale speed",
           "R15",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B16,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Inject null, nonnumeric, out-of-range, future and stale observations; check fallback at freshness boundary.",
           "Unavailable flagged, strictest policy used, no relaxation during event; boundary behavior correct."
@@ -2102,7 +2291,10 @@
           "SCRUM-88",
           "TC-16 — Speed provenance, effective limits and export",
           "R16",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B17,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "Change simulated speed; toggle availability; inspect UI labels, thresholds and JSON warning evidence.",
           "Simulated source clearly labelled; limits match engine; export includes speed and threshold evidence."
@@ -2112,7 +2304,10 @@
           "SCRUM-89",
           "TC-17 — Authorized measured-speed interface validation",
           "R17",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B18,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "NON VALIDÉ",
           "On approved simulator or supported vehicle bench, inject known speed values and compare units, timestamps and freshness to independent reference; inject loss and invalid samples.",
           "Measured source distinguished from simulated; correct km/h conversion, timing and fallback; no reliance on public-road testing."
@@ -2122,7 +2317,10 @@
           "SCRUM-90",
           "TC-18 — Femto Bolt RGB acquisition on supported host",
           "R01",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B19,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "NON VALIDÉ",
           "Connect powered camera over USB 3; record OS/SDK/firmware and capture sustained RGB stream through supported interface, then test source identification.",
           "Camera recognized; stable timestamped acquisition and correct source in logs; unsupported platforms explicitly reported."
@@ -2132,7 +2330,10 @@
           "SCRUM-91",
           "TC-19 — Real blink and closure perception",
           "R04",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B20,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "NON VALIDÉ",
           "Use consented stationary participants and independently annotated blinks/closures under varied lighting and eyewear; run actual vision model.",
           "Report detection error and warning timing versus ground truth; distinguish normal blink and prolonged closure; agree acceptance limits."
@@ -2142,7 +2343,10 @@
           "SCRUM-92",
           "TC-20 — Physical stream fault injection",
           "R06",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B21,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "NON VALIDÉ",
           "On bench, unplug/reconnect camera, obstruct lens and stop or freeze acquisition; observe timestamps and warning state; test recovery.",
           "No fabricated distraction evidence; UNKNOWN/FAULT clearly indicated; stalled streams detected; safe explicit recovery. Frozen-content detection remains a known gap."
@@ -2152,7 +2356,10 @@
           "SCRUM-93",
           "TC-21 — Real forward-gaze calibration",
           "R08",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B22,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "NON VALIDÉ",
           "With consented seated participants, capture stable forward reference and incorrect/off-center calibration attempts; repeat for eyewear and seating positions.",
           "Stable reference established using >=20 samples over >=2 s; outliers rejected; false forward reference risk measured and resolved or documented."
@@ -2162,7 +2369,10 @@
           "SCRUM-94",
           "TC-22 — External runtime privacy and dependency review",
           "R09",
-          "À faire",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B23,Jira!$A$2:$A$107,0))",
+            "v": "À faire"
+          },
           "NON VALIDÉ",
           "Inspect dependency loading, approved external requests, network traffic and storage in actual live mode; review data retention and licenses.",
           "No intentional image upload/storage by default; downloads explicitly consented; limitations documented and reviewed."
@@ -2172,7 +2382,10 @@
           "SCRUM-102",
           "TC-23 — Local camera preflight and lifecycle (mocked)",
           "R01, R06",
-          "Terminé",
+          {
+            "f": "INDEX(Jira!$C$2:$C$107,MATCH(B24,Jira!$A$2:$A$107,0))",
+            "v": "Terminé"
+          },
           "PASS logiciel (selon Jira)",
           "run tests/camera_preflight_test.py against the current PR #3 head. Verify permission-neutral listing, selected device constraint, no audio/network or attention inference, three distinct decoded frames, consecutive-frame reset after discontinuity, backwards timestamp failure, disconnect cleanup, denied permission and late stream cleanup after cancellation.  \nExpected: all six scenarios pass. This uses mocked camera APIs; physical Femto Bolt validation remains TC-18 (SCRUM-90). Review CI evidence before closure.",
           "all six scenarios pass. This uses mocked camera APIs; physical Femto Bolt validation remains TC-18 (SCRUM-90). Review CI evidence before closure."
@@ -2860,29 +3073,98 @@
         ],
         [
           "Statut des TC",
-          "Terminé",
-          "Terminé",
-          "Terminé",
-          "Terminé",
-          "Terminé",
-          "Terminé",
-          "Terminé",
-          "Terminé",
-          "Terminé",
-          "Terminé",
-          "À faire",
-          "À faire",
-          "Terminé",
-          "Terminé",
-          "Terminé",
-          "Terminé",
-          "À faire",
-          "À faire",
-          "À faire",
-          "À faire",
-          "À faire",
-          "À faire",
-          "Terminé"
+          {
+            "f": "Tests!E2",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E3",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E4",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E5",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E6",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E7",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E8",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E9",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E10",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E11",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E12",
+            "v": "À faire"
+          },
+          {
+            "f": "Tests!E13",
+            "v": "À faire"
+          },
+          {
+            "f": "Tests!E14",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E15",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E16",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E17",
+            "v": "Terminé"
+          },
+          {
+            "f": "Tests!E18",
+            "v": "À faire"
+          },
+          {
+            "f": "Tests!E19",
+            "v": "À faire"
+          },
+          {
+            "f": "Tests!E20",
+            "v": "À faire"
+          },
+          {
+            "f": "Tests!E21",
+            "v": "À faire"
+          },
+          {
+            "f": "Tests!E22",
+            "v": "À faire"
+          },
+          {
+            "f": "Tests!E23",
+            "v": "À faire"
+          },
+          {
+            "f": "Tests!E24",
+            "v": "Terminé"
+          }
         ]
       ]
     },
@@ -3508,6 +3790,20 @@
           "4/4 jobs réussis",
           "80cf05e48f0b9efa95f4b84b52ded7ab848a6eff",
           "https://github.com/chadown62-glitch/dms/actions/runs/49509145988"
+        ],
+        [
+          "CI main",
+          "DMS verification",
+          "4/4 jobs verts",
+          "87c9b5ef3c157ccfad6e9db5fce314703a26118a",
+          "https://github.com/chadown62-glitch/dms/actions/runs/49509999660"
+        ],
+        [
+          "PR #21",
+          "Interface vitesse et démonstration",
+          "En validation; 28/28 valeurs HMI rejouées",
+          "3bb9980d236b0fe088df5daaa87ec8b42b164591",
+          "https://github.com/chadown62-glitch/dms/pull/21"
         ]
       ]
     },
@@ -3567,6 +3863,12 @@
           "PR #20 : continuité et export",
           "78/78 tests du moteur; CI candidate complète verte; fusion sur main",
           "Essai réel après perte visage et nouvelle calibration à faire"
+        ],
+        [
+          "15/12/2026",
+          "Vérification documentation",
+          "Statuts calculés depuis Jira (onglet), liens contrôlés, 5 tests de cohérence",
+          "PR #21 HMI et démo en validation; actualisation externe de Jira manuelle"
         ]
       ]
     },
