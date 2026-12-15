@@ -8,3 +8,20 @@ test('uncalibrated observation is unknown, interruption interval unobserved',()=
 test('mismatched clip/config or incomplete labels blocked',()=>{let {trace,labels}=fixture();labels.speedKmh=40;a.throws(()=>score(trace,labels));labels.speedKmh=50;labels.segments.pop();a.throws(()=>score(trace,labels))});
 test('duplicate timestamps or overflow blocked',()=>{let {trace,labels}=fixture();trace.rows[1].t=0;a.throws(()=>score(trace,labels));trace.rows[1].t=100;trace.overflow=true;a.throws(()=>score(trace,labels))});
 test('latched warning counted once, including UNKNOWN and critical escalation',()=>{let {trace,labels}=fixture();trace.rows[1].activeWarning='DISTRACTED';trace.rows[2].activeWarning='CRITICAL';trace.rows[3].activeWarning='CRITICAL';labels.expectedEvents=[{type:'distraction',startMs:0,expectedWarningAtMs:100,endMs:300}];let r=score(trace,labels);a.equal(r.coverage.truePositives,1);a.equal(r.coverage.warningOnsets,1)});
+
+test('invalid input duration cannot silently pass coverage scoring',()=>{
+ for(const bad of [undefined,null,NaN,Infinity,-1,0,'500']){
+  const {trace,labels}=fixture();trace.inputDurationMs=bad;a.throws(()=>score(trace,labels));
+ }
+});
+test('malformed or unmatched interruption cannot inflate observed coverage',()=>{
+ for(const bad of [null,{}, {afterMs:'200',reason:'fault'}, {afterMs:201,reason:'fault'}, {afterMs:200,reason:''}, {afterMs:600,reason:'fault'}]){
+  const {trace,labels}=fixture();trace.interruptions=[bad];a.throws(()=>score(trace,labels));
+ }
+});
+test('initial and repeated same-frame interruptions are legal; reverse order is blocked',()=>{
+ const {trace,labels}=fixture();trace.interruptions=[{afterMs:null,reason:'calibration'},{afterMs:200,reason:'fault'},{afterMs:200,reason:'recalibration'}];
+ a.equal(score(trace,labels).coverage.unobservedMs,100);
+ trace.interruptions.push({afterMs:100,reason:'bad clock'});a.throws(()=>score(trace,labels));
+ trace.interruptions=[{afterMs:200,reason:'fault'},{afterMs:null,reason:'bad initial'}];a.throws(()=>score(trace,labels));
+});

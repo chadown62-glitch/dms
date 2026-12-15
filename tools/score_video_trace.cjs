@@ -5,7 +5,7 @@ const EXPECTED=new Set(['forward','away','closed','unobservable']);
 const WARN=new Map([['DISTRACTED','distraction'],['CRITICAL','distraction'],['EYE_CLOSURE','closure']]);
 const isNum=(v)=>typeof v==='number'&&Number.isFinite(v);
 function score(trace,labels){
- if(trace?.schema!=='dms-replay-trace-1'||trace.mode!=='replay'||trace.clockSource!=='native media timestamp (recorded video)'||trace.overflow||trace.pending||!Array.isArray(trace.rows)||!trace.rows.length||!Array.isArray(trace.interruptions))throw Error('Complete native recorded-video trace required');
+ if(trace?.schema!=='dms-replay-trace-1'||trace.mode!=='replay'||trace.clockSource!=='native media timestamp (recorded video)'||trace.overflow||trace.pending||!Array.isArray(trace.rows)||!trace.rows.length||!Array.isArray(trace.interruptions)||!isNum(trace.inputDurationMs)||trace.inputDurationMs<=0)throw Error('Complete native recorded-video trace required');
  if(labels?.schema!=='dms-independent-video-labels-1'||labels.groundTruth!=='independent'||labels.inputSha256!==trace.inputSha256||!/^[a-f0-9]{64}$/.test(labels.inputSha256)||labels.speedKmh!==trace.speedKmh||labels.zone!==trace.zone||!isNum(labels.startMs)||!isNum(labels.endMs)||labels.startMs<0||labels.endMs<=labels.startMs||labels.endMs>trace.inputDurationMs)throw Error('Independent labels must identify the exact clip, evaluation interval and configuration');
  const {startMs:start,endMs:end}=labels, duration=end-start;
  const hold=labels.maxObservationHoldMs;
@@ -16,7 +16,16 @@ function score(trace,labels){
  if(cursor!==end)throw Error('Labels must partition the evaluation interval');
  let prev=-1;
  for(const r of trace.rows){if(!isNum(r.t)||r.t<=prev||r.t<0||r.t>trace.inputDurationMs+1||!STATES.has(r.obs)||typeof r.calibrated!=='boolean'||typeof r.reason!=='string'||typeof r.state!=='string'||!(r.activeWarning===null||WARN.has(r.activeWarning)))throw Error('Invalid/incomplete trace row');prev=r.t;}
- const breaks=new Set(trace.interruptions.map(i=>i.afterMs).filter(isNum));
+ // A malformed interruption must not silently turn a missing interval into
+ // observed coverage. The recorder emits null only before its first row.
+ const rowTimes=new Set(trace.rows.map(r=>r.t)),breaks=new Set();
+ let lastBreak=-1;
+ for(const i of trace.interruptions){
+  if(!i||typeof i.reason!=='string'||!i.reason.trim())throw Error('Invalid trace interruption');
+  if(i.afterMs===null){if(lastBreak>=0)throw Error('Out-of-order initial interruption');continue;}
+  if(!isNum(i.afterMs)||!rowTimes.has(i.afterMs)||i.afterMs<lastBreak)throw Error('Invalid trace interruption timestamp');
+  lastBreak=i.afterMs;breaks.add(i.afterMs);
+ }
  // Conservative coverage: only observed intervals bounded by another frame,
  // no interval over a gap or interruption, no invented initial/trailing evidence.
  const coverage=[],timeline=[];
