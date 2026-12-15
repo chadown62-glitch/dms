@@ -204,6 +204,11 @@
           "Comparatif LAB CPU / AUTO",
           "CPU 3/3, GPU/AUTO 2/3",
           "Run 49550723887 : médianes essais réussis CPU 20,49 FPS / 34,7 ms; GPU 4,18 FPS / 200,1 ms. Comparaison incomplète; aucun résultat Mac déduit."
+        ],
+        [
+          "Résolution d'inférence expérimentale",
+          "Native / 480 / 360 px",
+          "Image entière, aucun crop, 3 répétitions CPU par profil; résolution native par défaut. Gains non mesurés."
         ]
       ]
     },
@@ -3999,6 +4004,13 @@
           "Ouverte; 105 tests V8; comparatif incomplet",
           "f5cc5ad8e0bb9df164589e987ab93871392f0f3c",
           "https://github.com/chadown62-glitch/dms/pull/29"
+        ],
+        [
+          "PR #29 it. 12–13",
+          "Résolution d'inférence et comparaison appariée",
+          "Ouverte; 107 tests V8, mesures réelles en attente",
+          "f877434913c4e76b01bcc2740c85ecffc9aa2a62",
+          "https://github.com/chadown62-glitch/dms/pull/29"
         ]
       ]
     },
@@ -4160,6 +4172,12 @@
           "PR #29 itérations 9–11",
           "CPU par défaut; mesures images sautées et coût hors inférence; 105/105 tests cœur+pipeline V8",
           "Multivisage 1 PASS, 1 échec échantillonnage; échecs de calibration conservés, stimulus retour prolongé sans relâcher les règles. CI et validation physique ouvertes."
+        ],
+        [
+          "15/12/2026",
+          "PR #29 itérations 12–13",
+          "107/107 tests cœur+pipeline V8; options de résolution et banc comparatif",
+          "Multivisage répété PASS (49552129071); CPU 3/3, AUTO 0/3 (observations FORWARD insuffisantes); CI navigateur bloquée installation HTTP 403. Validation physique ouverte."
         ]
       ]
     },
@@ -4458,6 +4476,14 @@
           "Conserver mesures et motif fonctionnel, verdict échec maintenu",
           "Régression Python ajoutée; CI native ouverte",
           "Candidat"
+        ],
+        [
+          "P3",
+          "Coût inférence MediaPipe élevé",
+          "Cadence insuffisante",
+          "Profils expérimentaux image entière et mesure dimensions effectives",
+          "107 tests V8; matrice 9 essais ajoutée, résultats en attente",
+          "Natif référence; vérifier précision et corrélation cible"
         ]
       ]
     },
