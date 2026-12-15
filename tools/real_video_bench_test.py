@@ -1,5 +1,5 @@
 import unittest
-from real_video_bench import allowed_request, summarize, negative_control
+from real_video_bench import allowed_request, summarize, negative_control, positive_control
 
 class BenchTests(unittest.TestCase):
     def raw(self):
@@ -31,6 +31,16 @@ class BenchTests(unittest.TestCase):
     def test_source_mismatch_fails(self):
         with self.assertRaises(ValueError):
             summarize(self.raw(),"virtual-camera","CPU","abc",2)
+    def test_positive_control_requires_valid_reference_and_forward(self):
+        r=summarize(self.raw(),"replay","CPU","abc",2)
+        with self.assertRaises(ValueError):
+            positive_control(r)
+        r["calibrationValidAtEnd"]=True
+        r["observations"]["observations"]["forward"]=25
+        r["observations"]["calibratedMs"]=1200
+        positive_control(r)
+        self.assertEqual(r["verdict"],"PASS_STATIC_PORTRAIT_CONTROL_ONLY")
+
     def test_allowlist(self):
         origin="http://127.0.0.1:8000"
         self.assertTrue(allowed_request(origin+"/DMS.html","GET",origin))

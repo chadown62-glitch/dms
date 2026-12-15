@@ -11,6 +11,7 @@ import http.server
 import json
 import math
 import os
+import platform
 from pathlib import Path
 import subprocess
 import tempfile
@@ -110,6 +111,25 @@ def summarize(raw, mode, backend, source_sha, duration):
     }
 
 
+def sha256_file(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def positive_control(report):
+    # A static portrait is a detector/geometry/calibration control, not a
+    # labelled gaze or natural movement benchmark. Require actual forward
+    # observations after calibration; do not lower thresholds for this fixture.
+    obs = report["observations"]
+    if not report["calibrationValidAtEnd"]:
+        raise ValueError("Static portrait calibration failed")
+    if obs.get("observations", {}).get("forward", 0) < 20:
+        raise ValueError("Insufficient forward observations after calibration")
+    if obs.get("calibratedMs", 0) < 1000:
+        raise ValueError("Insufficient calibrated duration")
+    report["verdict"] = "PASS_STATIC_PORTRAIT_CONTROL_ONLY"
+
+
 def negative_control(report):
     obs = report["observations"]
     if obs.get("reasons", {}).get("no_face", 0) < 10:
@@ -144,10 +164,14 @@ def run(args):
                  "-t", str(args.seconds + 2), "-pix_fmt", "yuv420p", "-f", "yuv4mpegpipe", str(y4m)],
                 check=True, timeout=120
             )
-            launch_args = ["--use-fake-device-for-media-stream",
+            launch_args = ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream",
                            "--use-file-for-fake-video-capture=" + str(y4m)]
+        # Full Chromium headless mode (rather than the headless shell) for the
+        # virtual-device path. No application camera API is substituted.
+        executable = os.environ.get("CHROMIUM_PATH") or None
         browser = pw.chromium.launch(headless=not args.headed, args=launch_args,
-                                      executable_path=os.environ.get("CHROMIUM_PATH") or None)
+                                      channel="chromium" if args.mode == "virtual-camera" and not executable else None,
+                                      executable_path=executable)
         context = browser.new_context(accept_downloads=True)
         if args.mode == "virtual-camera":
             context.grant_permissions(["camera"], origin=origin)
@@ -176,7 +200,7 @@ def run(args):
                 page.locator("#live").click()
             page.wait_for_function("!document.getElementById('calibrate').disabled || (mode==='idle'&&engine.output.state==='FAULT')", timeout=60000)
             if page.locator("#calibrate").is_disabled():
-                raise RuntimeError("Vision startup failed; check model/network/browser")
+                raise RuntimeError("Vision startup failed: " + page.locator("#message").inner_text()[:250])
             start = time.monotonic()
             # Calibrate only when the independently chosen forward segment starts.
             # Negative controls deliberately attempt calibration on no-face input.
@@ -195,15 +219,20 @@ def run(args):
             if page.evaluate("mode!=='idle'"):
                 page.locator("#stop").click()
             elif page.locator("#message").inner_text() != "Recording completed.":
-                raise RuntimeError("Vision stopped unexpectedly")
+                raise RuntimeError("Vision stopped unexpectedly: " + page.locator("#message").inner_text()[:250])
             if errors:
                 raise RuntimeError("Uncaught browser errors during inference")
             with page.expect_download() as downloaded:
                 page.locator("#export").click()
             raw = json.loads(Path(downloaded.value.path()).read_text())
             report = summarize(raw, args.mode, args.backend, sha, duration)
+            report["inputSha256"] = sha256_file(path)
+            report["applicationSha256"] = sha256_file(ROOT / "DMS.html")
+            report["platform"] = {"os": platform.system(), "release": platform.release(), "architecture": platform.machine(), "browser": browser.version}
             if args.negative_control:
                 negative_control(report)
+            elif args.positive_control:
+                positive_control(report)
             elif not report["calibrationValidAtEnd"]:
                 report["verdict"] = "CALIBRATION_NOT_VALID_AT_END"
             return report
@@ -223,7 +252,9 @@ def main():
     parser.add_argument("--speed", type=int, choices=range(0, 131), default=50)
     parser.add_argument("--overlay", action="store_true")
     parser.add_argument("--headed", action="store_true")
-    parser.add_argument("--negative-control", action="store_true")
+    controls = parser.add_mutually_exclusive_group()
+    controls.add_argument("--negative-control", action="store_true")
+    controls.add_argument("--positive-control", action="store_true")
     parser.add_argument("--authorized-input", action="store_true", required=True,
                         help="Confirm rights/consent for this local input and environment")
     parser.add_argument("--allow-external-runtime", action="store_true", required=True)

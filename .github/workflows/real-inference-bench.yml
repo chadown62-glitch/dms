@@ -4,6 +4,7 @@ on:
     paths:
       - 'tools/real_video_bench.py'
       - 'tools/real_video_bench_test.py'
+      - 'tools/generate_portrait_control.py'
       - 'tools/correlation_gate*.cjs'
       - 'docs/PHYSICAL_CORRELATION_GATE.md'
       - '.github/workflows/real-inference-bench.yml'
@@ -31,5 +32,12 @@ jobs:
         run: ffmpeg -nostdin -v error -f lavfi -i color=c=gray:s=640x480:r=30 -t 12 -an -c:v libvpx -threads 2 /tmp/negative.webm
       - name: Actual MediaPipe replay, CPU, face-free control
         run: python tools/real_video_bench.py --video /tmp/negative.webm --mode replay --backend CPU --seconds 7 --calibrate-at 0 --negative-control --authorized-input --allow-external-runtime --output /tmp/dms-replay.json
+      - name: Generate static portrait control from pinned public-domain NASA image
+        run: |
+          pip install scikit-image==0.26.0
+          python tools/generate_portrait_control.py --output /tmp/portrait.webm
+      - name: Actual MediaPipe static portrait, CPU
+        run: python tools/real_video_bench.py --video /tmp/portrait.webm --mode replay --backend CPU --seconds 7 --calibrate-at 0 --positive-control --authorized-input --allow-external-runtime --output /tmp/dms-portrait.json
       - name: Actual MediaPipe virtual camera, CPU, face-free control
+        if: always()
         run: python tools/real_video_bench.py --video /tmp/negative.webm --mode virtual-camera --backend CPU --seconds 7 --calibrate-at 0 --negative-control --authorized-input --allow-external-runtime --output /tmp/dms-virtual.json
