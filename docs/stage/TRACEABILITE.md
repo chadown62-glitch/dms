@@ -1,6 +1,6 @@
 # Matrice de traçabilité R01–R24
 
-Instantané 15/12/2026, baseline logicielle `d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84`. Statut de workflow ≠ résultat de validation ≠ approbation. R01–R17 provisoires; R18–R24 propositions. Les rôles IVV sont proposés, pas des affectations nominatives approuvées.
+Instantané 15/12/2026, baseline logicielle `15d7a995dae1361ec1a772abd9cc7fbe4cdb5651`. Statut de workflow ≠ résultat de validation ≠ approbation. R01–R17 provisoires; R18–R24 propositions. Les rôles IVV sont proposés, pas des affectations nominatives approuvées.
 
 | Requirement | Jira | Stories livraison | Cas de test | Tests clôturés / liés | Preuve / limite |
 |---|---|---|---|---:|---|
@@ -13,13 +13,13 @@ Instantané 15/12/2026, baseline logicielle `d5fcf8cbbef004ecc27eac3ff5ca0e42ad7
 | R07 | SCRUM-62 | SCRUM-31, SCRUM-32 | TC-07 | 1/1 | 500 ms recovery and warning retention pass in session; policy approval open. |
 | R08 | SCRUM-63 | SCRUM-22, SCRUM-23, SCRUM-24, SCRUM-26 | TC-08, TC-21 | 1/2 | PR #20 intégrée: FaceContinuity, seuil de continuité 350 ms, 4 nouveaux tests; calibration stable et récupération testées en simulation. Nouvel essai réel requis. |
 | R09 | SCRUM-64 | SCRUM-46, SCRUM-47 | TC-09, TC-22 | 1/2 | Offline network consent CI pass; third-party live code/traffic and consent governance open. |
-| R10 | SCRUM-65 | SCRUM-37, SCRUM-38, SCRUM-40 | TC-10 | 1/1 | PR #20 intégrée: currentMode/visionEvidence identifient la session; nouvelle tentative efface les anciens agrégats. Tests navigateur verts. Approbation non établie. |
+| R10 | SCRUM-65 | SCRUM-37, SCRUM-38, SCRUM-40 | TC-10 | 1/1 | PR #21 : 15/15 scénarios navigateur, export et reset, CI complète verte. PR #20 provenance session; pas de nouvelle acceptation physique. |
 | R11 | SCRUM-66 | SCRUM-43 | TC-11 | 0/1 | PipelineMetrics intégré (#17), CI verte avant fusion; benchmark physique non effectué. |
 | R12 | SCRUM-67 | SCRUM-27, SCRUM-44 | TC-12 | 0/1 | Évaluateur annoté intégré (#18), CI verte avant fusion; aucun jeu réel. |
 | R13 | SCRUM-68 | SCRUM-33 | TC-13 | 1/1 | All four limits independently monotonic at 3501 samples and nine anchors. |
 | R14 | SCRUM-69 | SCRUM-34 | TC-14 | 1/1 | Randomized independent oracle 100000 transitions; dynamic threshold pass. |
-| R15 | SCRUM-70 | SCRUM-35, SCRUM-39 | TC-15 | 1/1 | Invalid and freshness boundary tests pass; UI fallback. |
-| R16 | SCRUM-71 | SCRUM-39, SCRUM-40 | TC-16 | 1/1 | Simulated provenance and speed-change export correction passed. |
+| R15 | SCRUM-70 | SCRUM-35, SCRUM-39 | TC-15 | 1/1 | Fallback vitesse indisponible, affichage des quatre seuils validé par PR #21; politique provisoire. |
+| R16 | SCRUM-71 | SCRUM-39, SCRUM-40 | TC-16 | 1/1 | SCRUM-39 terminé (HMI du prototype); PR #21 : 28/28 valeurs des quatre seuils, CI navigateur verte. Vitesse mesurée explicitement non connectée; R17 ouvert. |
 | R17 | SCRUM-72 | SCRUM-36 | TC-17 | 0/1 | Not implemented: real input interface and independent reference required. |
 | R18 | SCRUM-95 | SCRUM-23 | À définir | 0/0 | No angular reference or approved target. |
 | R19 | SCRUM-96 | SCRUM-24 | À définir | 0/0 | No approved dataset or target. |

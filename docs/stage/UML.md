@@ -1,6 +1,6 @@
 # UML — objets, séquences et états
 
-Référence : `d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84`. Les classes réelles sont distinguées des objets de données conceptuels.
+Référence : `15d7a995dae1361ec1a772abd9cc7fbe4cdb5651`. Les classes réelles sont distinguées des objets de données conceptuels.
 
 ## Diagramme de classes
 
@@ -180,3 +180,5 @@ stateDiagram-v2
 Vue pédagogique non exhaustive : le cumul peut déclencher une alerte sur plusieurs transitions, les erreurs peuvent survenir dans tout état, et le verrou `activeWarning` est indépendant de l'état UNKNOWN/FAULT. Les règles exactes restent dans `src/core.js`.
 
 PR #20 : `FaceContinuity` est une classe réelle. L'adaptateur invalide la référence après perte prolongée, y compris au retour d'une géométrie valide après la limite. Le JSON comporte `currentMode` et `visionEvidence`, pour distinguer la session productrice des agrégats du mode actuel.
+
+PR #21 : `show()` affiche également le seuil potentiel issu de `Decision`. Aucun changement des classes du moteur.

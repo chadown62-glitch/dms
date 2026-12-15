@@ -1,6 +1,6 @@
 # Architecture globale — DMS (stage)
 
-Référence logicielle : `d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84`. Prototype stationnaire; aucune commande véhicule. Les sources sont exclusives.
+Référence logicielle : `15d7a995dae1361ec1a772abd9cc7fbe4cdb5651`. Prototype stationnaire; aucune commande véhicule. Les sources sont exclusives.
 
 ```mermaid
 flowchart LR
@@ -84,3 +84,7 @@ Les fichiers d'exécution gardent leurs chemins : `src/`, `DMS.html`, `Launch_DM
 ## Continuité de calibration
 
 PR #20 : après 350 ms sans géométrie exploitable, la référence est invalidée. Une nouvelle calibration est nécessaire; l'avertissement retenu n'est pas effacé. Les exports identifient la session de vision et sa provenance. Voir [FACE_CONTINUITY.md](../FACE_CONTINUITY.md). Ce n'est pas une identification du conducteur.
+
+## HMI vitesse et vérification documentaire
+
+La PR #21 affiche les quatre seuils effectifs (potentiel, avertissement, critique et cumul) et indique la vitesse mesurée non connectée. La PR #22 vérifie la cohérence du classeur, sans dépendance au runtime DMS et sans connexion externe Jira.

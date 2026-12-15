@@ -1,6 +1,6 @@
 # DMS — Dossier de suivi du stage
 
-**Version documentaire : 15 décembre 2026** · **Référence du code :** `d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84` · **Jira :** 43/106 terminés, 8 en cours, 55 à faire.
+**Version documentaire : 15 décembre 2026** · **Référence du code :** `15d7a995dae1361ec1a772abd9cc7fbe4cdb5651` · **Jira :** 45/106 terminés, 8 en cours, 53 à faire.
 
 ## Livrables
 
@@ -36,3 +36,7 @@ Le dépôt est public : ne jamais committer de photos, vidéos, identifiants, lo
 ## Contrôle de cohérence
 
 Les statuts des exigences et tests sont des formules reliées à l'onglet Jira. Le générateur recalcule les caches et refuse les références incohérentes, la matrice invalide et les exigences baseline sans cas de test. `node docs/stage/regenerate.cjs --check` contrôle la cohérence interne et le XLSX exact; le workflow Stage documentation verification l'exécute sur chaque push/PR. Modifier `snapshot.json` après un relevé réel Jira, régénérer et committer les deux fichiers ensemble. Les résultats d'essais et approbations ne sont pas déduits automatiquement d'un statut; cette CI ne contacte pas Jira et ne vérifie pas l'actualité externe.
+
+## Mise à jour — PR #21 et #22
+
+Les 15 scénarios navigateur et les 28 valeurs de seuil HMI ont réussi. L'interface affiche les quatre seuils et signale que la vitesse mesurée n'est pas connectée. SCRUM-39 et SCRUM-50 sont terminés pour leur périmètre prototype. La CI documentaire vérifie le classeur; pas de nouvelle mesure physique ni de présentation finale effectuée.

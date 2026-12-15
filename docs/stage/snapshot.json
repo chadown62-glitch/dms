@@ -1,7 +1,7 @@
 {
   "schema": "dms-stage-tracker-1",
   "asOf": "2026-12-15",
-  "sourceCommit": "d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84",
+  "sourceCommit": "15d7a995dae1361ec1a772abd9cc7fbe4cdb5651",
   "sheets": [
     {
       "name": "Pilotage",
@@ -23,8 +23,8 @@
         ],
         [
           "Référence logicielle",
-          "d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84",
-          "PR #20 intégrée; CI de main 4 workflows verts. PR #21 candidate non intégrée au relevé."
+          "15d7a995dae1361ec1a772abd9cc7fbe4cdb5651",
+          "PR #21 intégrée (4 workflows verts); PR #22 documentation et contrôle intégrés (5 workflows verts). CI combinée en cours au relevé."
         ],
         [
           "Tickets total",
@@ -38,7 +38,7 @@
           "Terminés",
           {
             "f": "COUNTIF(Jira!C2:C107,\"Terminé\")",
-            "v": 43
+            "v": 45
           },
           "Statut Jira, pas certification."
         ],
@@ -54,7 +54,7 @@
           "À faire",
           {
             "f": "COUNTIF(Jira!C2:C107,\"À faire\")",
-            "v": 55
+            "v": 53
           },
           "Statut Jira."
         ],
@@ -62,7 +62,7 @@
           "Avancement Jira",
           {
             "f": "IFERROR(B5/B4,0)",
-            "v": 0.4056603773584906,
+            "v": 0.42452830188679247,
             "pct": true
           },
           "Proportion des tickets clôturés."
@@ -92,8 +92,8 @@
         ],
         [
           "Démo synthétique",
-          "15/15",
-          "Rejeu du moteur le 14/12, voir INTERNSHIP_DEMO.md."
+          "15/15 navigateur",
+          "PR #21 : tous les scénarios, export et reset, sans réseau; pas de nouvel essai physique."
         ],
         [
           "Essai physique",
@@ -108,12 +108,22 @@
         [
           "Mise à jour",
           "Manuelle",
-          "Mettre à jour snapshot.json puis exécuter node docs/stage/regenerate.cjs; Jira reste la référence."
+          "Relever Jira, modifier snapshot.json puis exécuter regenerate.cjs. CI contrôle les liens, les valeurs dérivées et le XLSX exact."
         ],
         [
           "Tests du moteur (PR #20)",
           "78/78",
           "Rejeu des tests exacts et CI candidate verte sur 3 OS, navigateur et mutation. Pas de nouvelle validation physique."
+        ],
+        [
+          "Vérification HMI",
+          "28/28 valeurs",
+          "Quatre seuils, six vitesses et vitesse indisponible; PR #21."
+        ],
+        [
+          "Contrôle documentaire",
+          "5/5 tests",
+          "PR #22; comparaison binaire XLSX, liens aller/retour, compteurs et statuts."
         ]
       ]
     },
@@ -483,7 +493,7 @@
         [
           "SCRUM-39",
           "US-06.3 — Speed visualization",
-          "À faire",
+          "Terminé",
           "DMS",
           "SCRUM-10",
           "p1",
@@ -582,7 +592,7 @@
         [
           "SCRUM-50",
           "US-08.5 — Final demonstration",
-          "À faire",
+          "Terminé",
           "DMS",
           "SCRUM-12",
           "p1",
@@ -1267,9 +1277,9 @@
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B11,Jira!$A$2:$A$107,0))",
             "v": "À faire"
           },
-          "PR #20 intégrée: currentMode/visionEvidence identifient la session; nouvelle tentative efface les anciens agrégats. Tests navigateur verts. Approbation non établie.",
+          "PR #21 : 15/15 scénarios navigateur, export et reset, CI complète verte. PR #20 provenance session; pas de nouvelle acceptation physique.",
           "HMI IVV",
-          "src/app.js show/export; src/template.html; tools/decision_log.test.cjs; tests/vision_adapter_test.py"
+          "src/app.js show/export; src/template.html; tools/decision_log.test.cjs; tests/vision_adapter_test.py; tests/speed_browser_test.py; tests/demo_browser_test.py"
         ],
         [
           "R11",
@@ -1342,9 +1352,9 @@
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B16,Jira!$A$2:$A$107,0))",
             "v": "À faire"
           },
-          "Invalid and freshness boundary tests pass; UI fallback.",
+          "Fallback vitesse indisponible, affichage des quatre seuils validé par PR #21; politique provisoire.",
           "Fault IVV",
-          "src/core.js speedPolicy; tests/speed.test.cjs"
+          "src/core.js speedPolicy; tests/speed.test.cjs; tests/speed_browser_test.py; tests/demo_browser_test.py"
         ],
         [
           "R16",
@@ -1357,9 +1367,9 @@
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B17,Jira!$A$2:$A$107,0))",
             "v": "À faire"
           },
-          "Simulated provenance and speed-change export correction passed.",
+          "SCRUM-39 terminé (HMI du prototype); PR #21 : 28/28 valeurs des quatre seuils, CI navigateur verte. Vitesse mesurée explicitement non connectée; R17 ouvert.",
           "HMI IVV",
-          "src/app.js show; tests/speed_browser_test.py; tools/decision_log.test.cjs"
+          "src/app.js show; tests/speed_browser_test.py; tools/decision_log.test.cjs; tests/speed_browser_test.py; tests/demo_browser_test.py"
         ],
         [
           "R17",
@@ -1736,8 +1746,8 @@
             "v": 1
           },
           "HMI IVV",
-          "src/app.js show/export; src/template.html; tools/decision_log.test.cjs; tests/vision_adapter_test.py",
-          "PR #20 intégrée: currentMode/visionEvidence identifient la session; nouvelle tentative efface les anciens agrégats. Tests navigateur verts. Approbation non établie.",
+          "src/app.js show/export; src/template.html; tools/decision_log.test.cjs; tests/vision_adapter_test.py; tests/speed_browser_test.py; tests/demo_browser_test.py",
+          "PR #21 : 15/15 scénarios navigateur, export et reset, CI complète verte. PR #20 provenance session; pas de nouvelle acceptation physique.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B11,Jira!$A$2:$A$107,0))",
             "v": "À faire"
@@ -1839,7 +1849,7 @@
         [
           "R15",
           "SCRUM-70",
-          "SCRUM-35 (Terminé); SCRUM-39 (À faire)",
+          "SCRUM-35 (Terminé); SCRUM-39 (Terminé)",
           "SCRUM-42",
           "TC-15 / SCRUM-87",
           {
@@ -1851,8 +1861,8 @@
             "v": 1
           },
           "Fault IVV",
-          "src/core.js speedPolicy; tests/speed.test.cjs",
-          "Invalid and freshness boundary tests pass; UI fallback.",
+          "src/core.js speedPolicy; tests/speed.test.cjs; tests/speed_browser_test.py; tests/demo_browser_test.py",
+          "Fallback vitesse indisponible, affichage des quatre seuils validé par PR #21; politique provisoire.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B16,Jira!$A$2:$A$107,0))",
             "v": "À faire"
@@ -1862,7 +1872,7 @@
         [
           "R16",
           "SCRUM-71",
-          "SCRUM-39 (À faire); SCRUM-40 (Terminé)",
+          "SCRUM-39 (Terminé); SCRUM-40 (Terminé)",
           "SCRUM-41",
           "TC-16 / SCRUM-88",
           {
@@ -1874,8 +1884,8 @@
             "v": 1
           },
           "HMI IVV",
-          "src/app.js show; tests/speed_browser_test.py; tools/decision_log.test.cjs",
-          "Simulated provenance and speed-change export correction passed.",
+          "src/app.js show; tests/speed_browser_test.py; tools/decision_log.test.cjs; tests/speed_browser_test.py; tests/demo_browser_test.py",
+          "SCRUM-39 terminé (HMI du prototype); PR #21 : 28/28 valeurs des quatre seuils, CI navigateur verte. Vitesse mesurée explicitement non connectée; R17 ouvert.",
           {
             "f": "INDEX(Jira!$C$2:$C$107,MATCH(B17,Jira!$A$2:$A$107,0))",
             "v": "À faire"
@@ -3773,9 +3783,9 @@
         [
           "main",
           "Référence logicielle",
-          "CI intégrée en cours au relevé",
-          "d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84",
-          "https://github.com/chadown62-glitch/dms/actions/runs/49509538962"
+          "CI combinée en cours au relevé",
+          "c10cb583cd38f6c3210acbd33d99533c911071b6",
+          "https://github.com/chadown62-glitch/dms/actions/runs/49513905053"
         ],
         [
           "PR #20",
@@ -3801,9 +3811,30 @@
         [
           "PR #21",
           "Interface vitesse et démonstration",
-          "En validation; 28/28 valeurs HMI rejouées",
-          "3bb9980d236b0fe088df5daaa87ec8b42b164591",
+          "Fusionnée, 4 workflows verts",
+          "15d7a995dae1361ec1a772abd9cc7fbe4cdb5651",
           "https://github.com/chadown62-glitch/dms/pull/21"
+        ],
+        [
+          "PR #22",
+          "Cohérence Excel et traçabilité",
+          "Fusionnée, 5 workflows verts",
+          "c10cb583cd38f6c3210acbd33d99533c911071b6",
+          "https://github.com/chadown62-glitch/dms/pull/22"
+        ],
+        [
+          "CI PR #21",
+          "15 scénarios navigateur",
+          "4/4 jobs DMS verts",
+          "3bb9980d236b0fe088df5daaa87ec8b42b164591",
+          "https://github.com/chadown62-glitch/dms/actions/runs/49513152244"
+        ],
+        [
+          "CI PR #22",
+          "Stage documentation verification",
+          "5 tests + XLSX exact : succès",
+          "885a060568882d27aca61b49fc9fd51f792aad0a",
+          "https://github.com/chadown62-glitch/dms/actions/runs/49513504962"
         ]
       ]
     },
@@ -3869,6 +3900,12 @@
           "Vérification documentation",
           "Statuts calculés depuis Jira (onglet), liens contrôlés, 5 tests de cohérence",
           "PR #21 HMI et démo en validation; actualisation externe de Jira manuelle"
+        ],
+        [
+          "15/12/2026",
+          "PR #21 et #22 intégrées",
+          "15/15 scénarios navigateur; 28/28 seuils HMI; 5/5 tests de suivi. 45/106 tickets terminés.",
+          "SCRUM-39 et SCRUM-50 clôturés; présentation et mesures physiques à réaliser."
         ]
       ]
     },
@@ -3887,7 +3924,7 @@
       "rows": [
         [
           "Dépôt GitHub",
-          "https://github.com/chadown62-glitch/dms/tree/d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84",
+          "https://github.com/chadown62-glitch/dms/tree/15d7a995dae1361ec1a772abd9cc7fbe4cdb5651",
           "Baseline logicielle"
         ],
         [
@@ -3934,6 +3971,16 @@
           "FACE_CONTINUITY.md",
           "https://github.com/chadown62-glitch/dms/blob/d5fcf8cbbef004ecc27eac3ff5ca0e42ad779e84/docs/FACE_CONTINUITY.md",
           "Règle de continuité et provenance d'export"
+        ],
+        [
+          "PR #21",
+          "https://github.com/chadown62-glitch/dms/pull/21",
+          "Validation navigateur et HMI"
+        ],
+        [
+          "PR #22",
+          "https://github.com/chadown62-glitch/dms/pull/22",
+          "Validation documentaire"
         ]
       ]
     }
