@@ -176,6 +176,17 @@ class PipelineMetrics {
  }
 }
 
+
+class FaceContinuity {
+ constructor(){this.missingSince=null;this.invalidated=false;}
+ update(t,hasGeometry){
+  if(hasGeometry){this.missingSince=null;this.invalidated=false;return false;}
+  if(this.missingSince===null)this.missingSince=t;
+  if(!this.invalidated&&t-this.missingSince>=DEFAULTS.maxGapMs){this.invalidated=true;return true;}
+  return false;
+ }
+}
+
 const scenarios=[
  {name:'Forward',steps:[['forward',6000]],expect:'FORWARD'},
  {name:'Brief mirror glance (simulated context)',steps:[['forward',1000],['glance',1000],['forward',1000]],expect:'FORWARD'},
@@ -193,5 +204,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);

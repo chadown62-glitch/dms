@@ -1,0 +1,2 @@
+# Calibration continuity
+After 350 ms of continuously missing/unreliable geometry, invalidate the reference and require operator recalibration. Brief missing observations still interrupt verified evidence without automatically invalidating calibration. Existing warning retention and 500 ms forward recovery remain unchanged. This is not identity recognition; a brief person substitution may remain undetectable. No physical accuracy claim. Mocked browser and deterministic boundary tests are provided.
