@@ -1,6 +1,6 @@
 # DMS — Dossier de suivi du stage
 
-**Version documentaire : 15 décembre 2026** · **Référence du code :** `8fd603362ce98ebe4e7d9a679a0b1c4417076f79` · **Jira :** 47/106 terminés, 40 en cours, 19 à faire.
+**Version documentaire : 15 décembre 2026** · **Référence du code :** `8fd603362ce98ebe4e7d9a679a0b1c4417076f79` · **Jira :** 47/106 terminés, 42 en cours, 17 à faire.
 
 ## Livrables
 
@@ -56,3 +56,6 @@ PR #24 fusionnée sur 433ca9ebab7c46b6ef7c0606c42f9b971aa122d4. CI PR 5/5 verte,
 
 ## Alignement Automotive SPICE 4.1
 Voir [exigences et plan ASPICE](../ASPICE_REQUIREMENTS_PLAN.md). Allocations SWE proposées, 24 transitions Jira vérifiées, aucune approbation formelle. PR #27 reste candidate.
+
+## PR #28 — banc LAB réel
+Trois contrôles initiaux réussis dans le cloud (run 49546613499), sans validation physique ni précision indépendante. Voir [rapport](../REAL_INFERENCE_BENCH.md). Suivi Jira synchronisé; PR non fusionnée.
