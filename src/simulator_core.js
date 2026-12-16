@@ -23,7 +23,7 @@ class DrivingSimulator {
   const oldSpeed=this.speed,ratio=oldSpeed/MAX_SPEED_KMH;
   // Smooth power delivery, aerodynamic drag and high performance braking.
   // Inputs are virtual keyboard controls and never actuate a vehicle.
-  const drag=.45+5.5*ratio*ratio;
+  const drag=.04+5.5*ratio*ratio;
   const acceleration=accelerate?24*(1-.5*ratio)-drag:0;
   const deceleration=brake?39+10*ratio:0;
   this.speed=clamp(oldSpeed+(brake?-deceleration:accelerate?acceleration:-drag)*dt/1000,0,MAX_SPEED_KMH);
