@@ -33,6 +33,17 @@ with sync_playwright() as p:
     assert page.locator("#warning").bounding_box()["y"] < 300
     assert page.locator("#cameraLaunch").bounding_box()["y"] < 300
     assert page.locator("#scene").evaluate("(c)=>{const a=c.getContext('2d').getImageData(100,50,1,1).data;return a[3]===255;}")
+    expect(page.locator("#sceneQuality")).to_have_value("auto")
+    assert page.locator("#scene").evaluate("c=>c.width===960&&c.height===540")
+    page.locator("#sceneQuality").select_option("eco")
+    page.clock.run_for(70)
+    assert page.locator("#scene").evaluate("c=>c.width===768&&c.height===432")
+    expect(page.locator("#renderStatus")).to_contain_text("20 FPS visual cap")
+    page.locator("#sceneQuality").select_option("auto")
+    page.clock.run_for(70)
+    assert page.locator("#scene").evaluate("c=>c.width===960&&c.height===540")
+    Path("artifacts").mkdir(exist_ok=True)
+    page.screenshot(path="artifacts/simulator-dashboard.png",full_page=True)
     page.locator("#start").click()
     page.locator("#gaze").select_option("left")
     page.clock.run_for(300)
@@ -84,6 +95,8 @@ with sync_playwright() as p:
     expect(page.locator("#perception")).to_have_value("camera")
     expect(page.locator("#syntheticControls")).to_be_hidden()
     expect(page.locator("#cameraControls")).to_be_visible()
+    assert page.locator("#scene").evaluate("c=>c.width===768&&c.height===432")
+    expect(page.locator("#renderStatus")).to_contain_text("20 FPS visual cap")
     page.locator("#start").click()
     page.clock.run_for(200)
     expect(page.locator("#warning")).to_contain_text("UNAVAILABLE")
@@ -115,6 +128,11 @@ with sync_playwright() as p:
     expect(page.locator("#applyMapping")).to_be_enabled()
     page.locator("#applyMapping").click()
     expect(page.locator("#orientation")).to_have_value("1")
+    page.locator("#sceneQuality").select_option("balanced")
+    assert page.locator("#scene").evaluate("c=>c.width===960&&c.height===540")
+    expect(page.locator("#orientation")).to_have_value("1")
+    page.locator("#sceneQuality").select_option("auto")
+    assert page.locator("#scene").evaluate("c=>c.width===768&&c.height===432")
     for _ in range(7):
         injection("left")
         page.clock.run_for(50)
@@ -150,6 +168,7 @@ with sync_playwright() as p:
     expect(page.locator("#syntheticControls")).to_be_visible()
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path="artifacts/simulator-mobile.png",full_page=True)
     assert not errors,errors
     assert not unexpected,unexpected
     # Real browser camera API exercised against Chromium's emulated video device.

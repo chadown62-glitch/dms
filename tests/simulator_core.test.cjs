@@ -13,3 +13,22 @@ test('speed bounded, braking takes priority',()=>{const s=start();run(s,1000,{ac
 test('30 simulated minutes: bounded road phase, events and valid lanes',()=>{const s=start();for(let i=0;i<90000;i++){if(i%90===0&&!s.maneuver)s.request(s.lane===2?'left':'right');s.advance(s.time+20);a.ok(s.distance>=0&&s.distance<ROAD_PERIOD_M);a.ok(s.lane>=0&&s.lane<=2);a.ok(s.events.length<=MAX_EVENTS);}a.equal(s.elapsedMs,1800000);a.equal(s.events.length,MAX_EVENTS);});
 test('reset clears context and changes session identity',()=>{const s=start();const session=s.session;s.request('left');run(s,60);s.reset();a.equal(s.session,session+1);a.equal(s.events.length,0);a.equal(s.lane,1);a.equal(s.paused,true);});
 test('event IDs distinct, crossing estimate within observed interval',()=>{const s=start();s.request('left');run(s,60);const e=s.events.find(e=>e.type==='crossing');a.ok(e.crossingEstimateMs<=e.tMs&&e.crossingEstimateMs>=e.tMs-20.001);a.equal(new Set(s.events.map(e=>e.id)).size,s.events.length);});
+
+test('visual profiles adapt to perception source without changing the simulation state',()=>{
+ const v=require('../src/simulator_vehicle.js'),s=start(),before=s.snapshot();
+ a.equal(v.resolveQuality('auto','synthetic'),'balanced');a.equal(v.resolveQuality('auto','camera'),'eco');a.equal(v.resolveQuality('auto','video'),'eco');a.equal(v.resolveQuality('balanced','camera'),'balanced');
+ a.deepEqual(v.profile('eco'),{width:768,height:432,fps:20});a.equal(v.profile('balanced').fps,30);a.deepEqual(s.snapshot(),before);
+});
+test('visual frame budget limits running draws and skips identical paused frames',()=>{
+ const {RenderBudget}=require('../src/simulator_vehicle.js');
+ for(const [quality,max] of [['balanced',31],['eco',21]]){const b=new RenderBudget(quality);let draws=0;for(let i=0;i<=60;i++)if(b.shouldDraw(i*1000/60,false,'drive'))draws++;a.ok(draws<=max&&draws>=max-2,`${quality}: ${draws}`);a.equal(b.shouldDraw(1020,true,'pause'),true);for(let i=1;i<=200;i++)a.equal(b.shouldDraw(1020+i*16,true,'pause'),false);a.equal(b.shouldDraw(5000,true,'reset'),true);b.setQuality('eco');a.equal(b.shouldDraw(5001,true,'reset'),true);}
+});
+test('road projection and scenery recycle continuously across the 1200 m phase',()=>{
+ const v=require('../src/simulator_vehicle.js');for(const gap of [12,20,30,40])for(const phase of [0,1.7,1199.8]){const x=v.recycledDepths(phase,gap,Math.ceil(v.FAR/gap)+1,9);a.deepEqual(x,v.recycledDepths(phase+1200,gap,Math.ceil(v.FAR/gap)+1,9).map((z,i)=>Math.abs(z-x[i])<1e-8?x[i]:z));a.ok(x.length<=Math.ceil(v.FAR/gap)+1);a.ok(x.every(z=>z>=v.NEAR&&z<=v.FAR));}
+ a.equal(v.projectRoad(0,20,0)[0],480);a.equal(v.projectRoad(3.6,20,3.6)[0],480);a.ok(v.projectRoad(-1.8,20,0)[0]<v.projectRoad(1.8,20,0)[0]);
+});
+test('scene uses seven bounded cached canvases, no per-frame layer allocation',()=>{
+ const v=require('../src/simulator_vehicle.js');let layers=0,calls=0;
+ function fake(){const g={addColorStop(){}};return new Proxy({}, {get(o,k){if(k==='createLinearGradient'||k==='createRadialGradient')return ()=>g;if(!(k in o))return ()=>{calls++;};return o[k]||(()=>{});},set(o,k,x){o[k]=x;return true;}});}
+ const main=fake(),r=v.createScene(main,(w,h)=>{a.ok(w<=960&&h<=540);layers++;return {getContext:()=>fake()};});a.equal(layers,7);a.equal(r.cacheCount,7);const s=start();for(let i=0;i<100;i++){s.advance(s.time+20);const prev=calls;r.draw(s.snapshot(),null,i%2?'eco':'balanced');a.ok(calls-prev<1800);}a.equal(layers,7);
+});
