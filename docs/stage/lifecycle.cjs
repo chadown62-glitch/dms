@@ -83,7 +83,7 @@ function extendSimulator(m){
   if(Number(r[0].slice(6))>=107){r[7]=plan;r[9]='Planned scope / work item; see Trace Links';r[10]='Planned — no acceptance';ok(r[5]||r[6]||r[7],'unmapped Jira '+r[0])}
  }
  if(d.foundation){
-  const f=d.foundation,ev='EV-SIM-ALPHA',basis='Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open';
+  const f=d.foundation,ev='EV-SIM-ALPHA',basis='Foundation-stage evidence only: native Node and Chromium PASS; physical endurance and camera synchronization open; actual 3D geometry was not present at foundation stage';
   const register=sh('Artifact Register').rows;
   for(const p of f.paths){
    const a=register.find(r=>r[0]===p);ok(a,'missing foundation artifact '+p);
@@ -117,7 +117,7 @@ function extendSimulator(m){
    links.push([id,'has partial evidence',ev,'Recorded / limited',basis]);
    for(const tc of testsByReq[id]){links.push([tc,'has partial evidence',ev,'Recorded / limited',basis]);for(const p of verification)links.push([tc,'verification work product',p,'Partial',basis]);}
   }
-  for(const r of sh('Jira Reverse').rows.filter(r=>related.includes(r[0]))){r[7]=join([plan,...v.paths]);r[8]=join([...(r[8]?[r[8]]:[]),ev]);r[9]='Integrated preview; see Trace Links';r[10]='Partial local software evidence; acceptance open';links.push([r[0],'has partial evidence',ev,'Recorded / limited',basis]);}
+  for(const r of sh('Jira Reverse').rows.filter(r=>related.includes(r[0]))){r[7]=join([plan,...v.paths]);r[8]=join([...(r[8]?[r[8]]:[]),ev]);r[9]='Integrated preview; see Trace Links';r[10]=status(r[0])==='Terminé'?'Software story closed; physical/requirement acceptance open':'Partial local software evidence; acceptance open';links.push([r[0],'has partial evidence',ev,'Recorded / limited',basis]);}
   sh('V-cycle map').rows.push(['SWE.3–SWE.6 extension','Simulator implementation and deterministic local verification','SCRUM-111–121; SCRUM-128–133','Partial software evidence; physical validation and approval open']);
  }
  const defs=[

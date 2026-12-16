@@ -35,3 +35,9 @@ Existing baseline gates, approved real speed source, independently labelled reco
 - Evidence review 49745214062, labelled evaluation 49745214171, pipeline metrics 49745214169 and stage documentation 49745214026: PASS.
 - Real inference bench 49745214167: backend comparison failed in experimental AUTO/GPU (2/3 static portrait controls; median 3.57 FPS and 228.85 ms p95 on successful controls); CPU passed 3/3 controls (median 14.78 FPS, 38.9 ms callback p95). Do not represent the partial report as a target-camera benchmark, full CI pass or approved requirement. Keep CPU as reference and retain this failure.
 - SCRUM-113 (controls) and SCRUM-117 (dashboard software) moved to Done with exact-code simulator CI evidence. Draft R25–R29, physical TC-30 and remaining acceptance gates remain open.
+
+## Candidate 8b019e2 — visual review and deep bug hunt
+- Simulator verification 49746096028 passed its deterministic and Chromium jobs, including opt-in audio controls, source control visibility, clock and bridge fixture. Synthetic warning screenshot artifact 16973718316 visually reviewed after fixing the elevated vehicle camera. Generic low-poly vehicle and schematic cockpit, not a production visual model.
+- Local native suite 150/150 (140 core + simulator, 10 evidence review). Independent seeded simulation: 100,000 observations, 3,542 crossings, 513 verified checks and 3,029 missed checks, zero oracle divergences and 128 bounded event records. No physical gaze accuracy claim.
+- SCRUM-112 software story closed after visual inspection and simulator CI. 112, 113 and 117 are software-closed; TC-24 physical rendering endurance, all draft requirement approvals and TC-30 remain open.
+- Runtime candidate for operator stationary test: 8b019e2f8b4b8038d1ae79f2c966178caa8f7f62. Use CPU reference; earlier experimental AUTO/GPU failure remains unresolved. Current full DMS/real inference CI results tracked on PR #30.
