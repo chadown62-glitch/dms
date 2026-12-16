@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'),a=require('node:assert/strict');
-const {LaneSupervisor,selectAlert,SoundPolicy}=require('../src/simulator_supervision.js');
+const {LaneSupervisor,selectAlert,SoundPolicy,soundPattern,pausedAlert,AlertHistory}=require('../src/simulator_supervision.js');
 const {directionalProxy}=require('../src/core.js');
 const {DrivingSimulator}=require('../src/simulator_core.js');
 const start=()=>new LaneSupervisor();
@@ -48,4 +48,37 @@ test('100,000 seeded observations against independent directional evidence oracl
   }
  }
  a.deepEqual({count,passed,missed,logBound:s.events.length},{count:3542,passed:513,missed:3029,logBound:128});
+});
+
+test('lane prewarning and missed crossing are distinct, higher priority escalation is immediate',()=>{
+ const p=new SoundPolicy(), preview=selectAlert({state:'FORWARD'},{direction:'left',preview:true},true),
+ cross=selectAlert({state:'FORWARD'},{direction:'left'},true), danger=selectAlert({state:'CRITICAL'},null,true);
+ a.equal(preview.stage,'preview');a.equal(cross.stage,'crossed');
+ a.equal(p.next(preview,100,true,.08).tones.length,1);
+ a.equal(p.next(cross,350,true,.08).tones.length,2);
+ a.equal(p.next(danger,400,true,.08).tones.length,3);
+ a.equal(p.next(preview,450,true,.08),null);
+ a.equal(p.next(danger,500,true,.08),null);
+});
+test('sound signatures bounded and distinguish urgency, no tone for paused/normal',()=>{
+ const keys=['CRITICAL','EYE_CLOSURE','DISTRACTED','FAULT','POTENTIAL','LANE_left','LANE_right'];
+ const patterns=keys.map(key=>soundPattern({key,stage:'active'},99));
+ a.equal(new Set(patterns.map(p=>JSON.stringify(p.tones))).size,keys.length);
+ for(const p of patterns){a.equal(p.volume,.2);a.ok(p.durationMs<=1000);a.ok(p.tones.every(t=>t.frequency>=250&&t.frequency<=1100&&t.durationMs>=100));}
+ a.equal(soundPattern({key:'NORMAL'},.2),null);a.equal(soundPattern(pausedAlert(),.2),null);a.equal(soundPattern({key:'CRITICAL'},0),null);
+});
+test('flapping equal priorities debounced; pause/reset re-arms warning',()=>{
+ const p=new SoundPolicy(), fault=selectAlert({state:'FAULT'},null,false), normal=selectAlert({state:'FORWARD'},null,true);
+ a.ok(p.next(fault,0,true,.08));a.equal(p.next(normal,100,true,.08),null);a.equal(p.next(fault,120,true,.08),null);
+ a.ok(p.next(fault,700,true,.08));p.reset();a.ok(p.next(fault,720,true,.08));
+});
+test('bounded alert timeline logs transitions including pause, source and crossing phase, not frames',()=>{
+ const log=new AlertHistory(), normal=selectAlert({state:'FORWARD'},null,true),
+ preview=selectAlert({state:'FORWARD'},{direction:'right',preview:true},true), missed=selectAlert({state:'FORWARD'},{direction:'right'},true);
+ a.ok(log.observe(pausedAlert(),0,'synthetic'));a.ok(log.observe(normal,1,'synthetic'));a.equal(log.observe(normal,2,'synthetic'),null);
+ a.ok(log.observe(preview,3,'synthetic'));a.ok(log.observe(missed,4,'synthetic'));a.ok(log.observe(missed,4,'camera'));
+ a.deepEqual(log.snapshot().map(e=>e.stage),['paused','active','preview','crossed','crossed']);
+ for(let i=0;i<1000;i++)log.observe(i%2?normal:pausedAlert(),5+i,'camera');
+ a.equal(log.snapshot().length,128);a.equal(log.snapshot().at(-1).id,1005);
+ log.reset();a.deepEqual(log.snapshot(),[]);
 });

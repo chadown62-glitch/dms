@@ -37,18 +37,74 @@ class LaneSupervisor{
  }
  snapshot(){return {source:this.source,last:this.last?{...this.last}:null,alert:this.alert?{...this.alert}:null,events:this.events.map(e=>({...e}))};}
 }
+const PRESENTATION={
+ CRITICAL:{title:'Critical distraction',action:'Return gaze forward',severity:'danger',rank:6},
+ EYE_CLOSURE:{title:'Prolonged eye closure',action:'Open eyes and return gaze forward',severity:'danger',rank:5},
+ DISTRACTED:{title:'Distraction warning',action:'Return gaze forward',severity:'danger',rank:4},
+ FAULT:{title:'DMS unavailable',action:'Verify camera, calibration and view of driver',severity:'fault',rank:3},
+ POTENTIAL:{title:'Attention warning',action:'Return gaze forward',severity:'warning',rank:1},
+ NORMAL:{title:'Monitoring',action:'Stationary prototype — no active warning',severity:'normal',rank:0},
+ PAUSED:{title:'Monitoring paused',action:'Resume simulator when ready',severity:'paused',rank:0}
+};
+function presentation(key,stage='active'){
+ if(key==='LANE_left'||key==='LANE_right'){
+  const side=key==='LANE_left'?'left':'right';
+  return {title:stage==='crossed'?'Missed '+side+' check':'Check '+side,action:stage==='crossed'?'Directional evidence was not verified at crossing':'Look toward the '+side+' before crossing',severity:'warning',rank:stage==='crossed'?2.5:2};
+ }
+ return PRESENTATION[key]||PRESENTATION.FAULT;
+}
+function makeAlert(key,stage,text){const info=presentation(key,stage);return {key,stage,...info,text};}
 function selectAlert(result,lane,available){
  const active=result?.activeWarning,state=result?.state;
- for(const type of ['CRITICAL','EYE_CLOSURE','DISTRACTED'])if(state===type||active===type)return {severity:'danger',key:type,text:{CRITICAL:'CRITICAL DISTRACTION',EYE_CLOSURE:'PROLONGED EYE CLOSURE',DISTRACTED:'DISTRACTION WARNING'}[type]};
- if(state==='FAULT'||!available)return {severity:'fault',key:'FAULT',text:'DMS UNAVAILABLE — no verified gaze'};
- if(lane)return {severity:'warning',key:'LANE_'+lane.direction,text:'CHECK '+lane.direction.toUpperCase()+' — lane crossing without verified check'};
- if(state==='POTENTIAL')return {severity:'warning',key:'POTENTIAL',text:'Attention warning'};
- return {severity:'normal',key:'NORMAL',text:'Monitoring — stationary prototype'};
+ for(const type of ['CRITICAL','EYE_CLOSURE','DISTRACTED'])if(state===type||active===type)return makeAlert(type,'active',{CRITICAL:'CRITICAL DISTRACTION',EYE_CLOSURE:'PROLONGED EYE CLOSURE',DISTRACTED:'DISTRACTION WARNING'}[type]);
+ if(state==='FAULT'||!available)return makeAlert('FAULT','active','DMS UNAVAILABLE — no verified gaze');
+ if(lane){const stage=lane.preview?'preview':'crossed';return makeAlert('LANE_'+lane.direction,stage,'CHECK '+lane.direction.toUpperCase()+(lane.preview?' — lane crossing ahead':' — lane crossing without verified check'));}
+ if(state==='POTENTIAL')return makeAlert('POTENTIAL','active','Attention warning');
+ return makeAlert('NORMAL','active','Monitoring — stationary prototype');
+}
+function pausedAlert(fault){return fault?makeAlert('PAUSED','clock_fault','SIMULATOR CLOCK FAULT — resume explicitly'):makeAlert('PAUSED','paused','PAUSED — monitoring inactive');}
+// Distinct bounded signals; audio amplitude is not a calibrated sound pressure level.
+const TONE_SEQUENCES={
+ CRITICAL:[[880,135,75],[1040,135,75],[880,190,0]],
+ EYE_CLOSURE:[[620,180,90],[820,180,90],[620,180,0]],
+ DISTRACTED:[[740,170,100],[740,170,0]],
+ FAULT:[[440,180,85],[330,180,0]],
+ POTENTIAL:[[500,120,0]],
+ LANE_left:[[540,160,0]], LANE_right:[[660,160,0]]
+};
+function soundPattern(alert,volume){
+ const v=Math.max(0,Math.min(.2,Number.isFinite(volume)?volume:0));
+ const base=TONE_SEQUENCES[alert?.key];if(!base||!v)return null;
+ const tones=(alert.stage==='crossed'&&alert.key.startsWith('LANE_')?[[base[0][0],150,90],[base[0][0],180,0]]:base)
+  .map(([frequency,durationMs,gapMs])=>({frequency,durationMs,gapMs}));
+ return {frequency:tones[0].frequency,durationMs:tones.reduce((sum,n)=>sum+n.durationMs+n.gapMs,0),volume:v,tones};
 }
 class SoundPolicy{
- constructor(){this.lastKey=null;this.lastTime=-Infinity;}
- next(alert,t,enabled,volume){const v=Math.max(0,Math.min(.2,Number.isFinite(volume)?volume:0));if(!enabled||v===0||alert.key==='NORMAL'){this.lastKey=null;return null;}if(alert.key===this.lastKey||t-this.lastTime<650)return null;this.lastKey=alert.key;this.lastTime=t;return {frequency:alert.severity==='danger'?880:alert.severity==='fault'?440:alert.key==='LANE_right'?660:540,durationMs:160,volume:v};}
+ constructor(){this.reset();}
+ reset(){this.lastSignature=null;this.lastRank=0;this.lastTime=-Infinity;}
+ next(alert,t,enabled,volume){
+  const pattern=enabled?soundPattern(alert,volume):null;
+  if(!pattern){this.lastSignature=null;return null;}
+  if(!Number.isFinite(t)||t<this.lastTime)return null;
+  const signature=alert.key+':'+(alert.stage||'active'), rank=presentation(alert.key,alert.stage).rank;
+  if(signature===this.lastSignature)return null;
+  if(t-this.lastTime<650&&rank<=this.lastRank)return null;
+  this.lastSignature=signature;this.lastRank=rank;this.lastTime=t;return pattern;
+ }
 }
-const api={LaneSupervisor,selectAlert,SoundPolicy,WINDOW_MS,DWELL_MS,MAX_GAP_MS};
+// Presentation transitions only, never individual frames. The bounded log does not prove a warning was heard.
+class AlertHistory{
+ constructor(){this.reset();}
+ reset(){this.items=[];this.serial=0;this.last=null;}
+ observe(alert,simElapsedMs,source){
+  if(!Number.isFinite(simElapsedMs)||simElapsedMs<0||!sources.has(source)||!alert?.key)return null;
+  const signature=[source,alert.key,alert.stage,alert.text].join('|');
+  if(this.last?.signature===signature)return null;
+  const event={id:++this.serial,simElapsedMs,source,key:alert.key,stage:alert.stage,severity:alert.severity,text:alert.text,previousKey:this.last?.key??null};
+  this.last={key:alert.key,signature};this.items.push(event);if(this.items.length>MAX_WARNINGS)this.items.shift();return {...event};
+ }
+ snapshot(){return this.items.map(e=>({...e}));}
+}
+const api={LaneSupervisor,selectAlert,pausedAlert,presentation,soundPattern,SoundPolicy,AlertHistory,WINDOW_MS,DWELL_MS,MAX_GAP_MS};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMSSupervision=api;
 })(globalThis);

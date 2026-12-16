@@ -2,22 +2,77 @@
 (function(){
 const $=id=>document.getElementById(id),sim=new DMSSimulator.DrivingSimulator(),cv=$('scene'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
 const keys=new Set();let lastEvents='',lastHud=0;
-const supervisor=new DMSSupervision.LaneSupervisor(), engine=new DMS.Engine(),soundPolicy=new DMSSupervision.SoundPolicy();
-let lastResult=engine.output,source='synthetic',audioContext=null,oscillator=null,lastSound=null,lastMessage=null,lastSpeedSent=0,processedCrossings=new Set(),lastAlertKey='',syntheticLast=null,sourceEpoch=1;
-function stopSound(){if(oscillator){try{oscillator.stop();}catch{}oscillator=null;}}
+const supervisor=new DMSSupervision.LaneSupervisor(), engine=new DMS.Engine(),soundPolicy=new DMSSupervision.SoundPolicy(),alertHistory=new DMSSupervision.AlertHistory();
+let lastResult=engine.output,source='synthetic',audioContext=null,masterGain=null,audioNodes=new Set(),audioKind=null,lastMessage=null,lastSpeedSent=0,processedCrossings=new Set(),syntheticLast=null,sourceEpoch=1,audioEvents=[],audioSerial=0;
+function setText(id,value){const el=$(id);if(el.textContent!==value)el.textContent=value;}
+function stopSound(){
+ for(const o of audioNodes){try{o.stop();}catch{}}
+ audioNodes.clear();audioKind=null;
+}
 function sendSpeed(s){const child=$('dmsFrame').contentWindow;if(child&&location.origin!=='null'&&source!=='synthetic')child.postMessage({type:'dms-simulator-speed-v1',active:!s.paused&&!s.fault,kmh:s.speedKmh},location.origin);}
 function resetPerception(){supervisor.reset(source);engine.reset();lastResult=engine.output;lastMessage=null;syntheticLast=null;sourceEpoch++;lastSpeedSent=0;}
-function audioFor(a,t){
- const beep=soundPolicy.next(a,t,$('audio').checked,Number($('volume').value));
- if(!beep||!audioContext||audioContext.state!=='running')return;
- stopSound();const o=audioContext.createOscillator(),g=audioContext.createGain(),now=audioContext.currentTime;
- o.type='sine';o.frequency.value=beep.frequency;g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(beep.volume,now+.025);g.gain.linearRampToValueAtTime(0,now+beep.durationMs/1000);o.connect(g);g.connect(audioContext.destination);o.start();o.stop(now+beep.durationMs/1000+.01);oscillator=o;o.onended=()=>{o.disconnect();g.disconnect();if(oscillator===o)oscillator=null;};
+function volume(){return Math.max(0,Math.min(.2,Number($('volume').value)||0));}
+function applyVolume(){if(masterGain&&audioContext)masterGain.gain.setValueAtTime(volume(),audioContext.currentTime);setText('volumeValue',Math.round(volume()/.2*100)+'%');}
+function audioRecord(kind,key,stage,result,pattern){
+ const e={id:++audioSerial,kind,key,stage,result,source,simElapsedMs:sim.elapsedMs,volume:pattern?.volume??volume(),toneCount:pattern?.tones?.length??0};
+ audioEvents.push(e);if(audioEvents.length>128)audioEvents.shift();
 }
-$('audio').onchange=async()=>{if(!$('audio').checked){stopSound();return;}try{audioContext??=new (window.AudioContext||window.webkitAudioContext)();await audioContext.resume();}catch{$('audio').checked=false;$('sourceStatus').textContent='Audio unavailable; visual alerts remain active.';}};
-$('volume').oninput=()=>{if(Number($('volume').value)===0)stopSound();};
+function audioControls(){
+ $('audioTest').disabled=!sim.paused||!$('audio').checked||volume()===0;
+
+}
+function playPattern(pattern,kind,alert){
+ if(!pattern||!audioContext||audioContext.state!=='running'||!masterGain)return false;
+ stopSound();audioKind=kind;let offset=.02;
+ try{
+  for(const tone of pattern.tones){
+   const o=audioContext.createOscillator(),g=audioContext.createGain(),start=audioContext.currentTime+offset,end=start+tone.durationMs/1000;
+   o.type='sine';o.frequency.value=tone.frequency;
+   g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(1,start+.015);g.gain.setValueAtTime(1,end-.025);g.gain.linearRampToValueAtTime(0,end);
+   o.connect(g);g.connect(masterGain);audioNodes.add(o);
+   o.onended=()=>{try{o.disconnect();g.disconnect();}catch{}audioNodes.delete(o);if(!audioNodes.size)audioKind=null;};
+   o.start(start);o.stop(end+.01);offset+=(tone.durationMs+tone.gapMs)/1000;
+  }
+  audioRecord(kind,alert.key,alert.stage,'scheduled',pattern);
+  setText('audioStatus',(kind==='test'?'Test signal scheduled: ':'Warning signal scheduled: ')+DMSSupervision.presentation(alert.key,alert.stage).title+'. Confirm audibility at your device.');
+  return true;
+ }catch{
+  stopSound();audioRecord(kind,alert.key,alert.stage,'failed',pattern);setText('audioStatus','Audio scheduling failed. Visual alerts remain active.');return false;
+ }
+}
+async function enableAudio(){
+ try{
+  if(!audioContext){
+   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Web Audio unavailable');
+   audioContext=new Audio();masterGain=audioContext.createGain();masterGain.connect(audioContext.destination);
+  }
+  applyVolume();await audioContext.resume();
+  if(!$('audio').checked)return false;if(volume()===0){setText('audioStatus','Sound muted by volume. Visual alerts remain active.');return false;}
+  if(audioContext.state!=='running')throw Error('Audio context inactive');
+  setText('audioStatus','Sound enabled — '+(sim.paused?'choose a test sound or start the simulator.':'automatic warning tones ready.'));
+  return true;
+ }catch{
+  $('audio').checked=false;stopSound();audioControls();setText('audioStatus','Audio unavailable or blocked by the browser. Visual alerts remain active.');return false;
+ }
+}
+function audioFor(a,t){
+ if(!$('audio').checked||volume()===0||!audioContext||audioContext.state!=='running'){soundPolicy.next(a,t,false,0);if(audioKind==='alert')stopSound();return;}
+ const pattern=soundPolicy.next(a,t,true,volume());
+ if(pattern)playPattern(pattern,'alert',a);
+ else if(a.key==='NORMAL'&&audioKind==='alert')stopSound();
+}
+$('audio').onchange=async()=>{if(!$('audio').checked){stopSound();soundPolicy.reset();setText('audioStatus','Sound off. Visual alerts remain active.');audioControls();return;}await enableAudio();audioControls();};
+$('volume').oninput=()=>{applyVolume();if(volume()===0){stopSound();soundPolicy.reset();setText('audioStatus','Sound muted by volume. Visual alerts remain active.');}else if($('audio').checked)setText('audioStatus','Sound volume adjusted.');audioControls();};
+$('audioTest').onclick=async()=>{
+ if(!sim.paused||!$('audio').checked||volume()===0)return;
+ const [key,stage='preview']=$('audioTestType').value.split(':');
+ const alert={key,stage:key.startsWith('LANE_')?stage:'active'};
+ const ready=await enableAudio();
+ if(ready&&sim.paused&&$('audio').checked)playPattern(DMSSupervision.soundPattern(alert,volume()),'test',alert);
+};
 function selectSource(next){
  if(next===source)return;
- keys.clear();sim.pause();source=next;$('perception').value=source;resetPerception();$('orientation').value='0';
+ keys.clear();sim.pause();stopSound();soundPolicy.reset();source=next;$('perception').value=source;resetPerception();$('orientation').value='0';
  $('syntheticControls').hidden=source!=='synthetic';$('cameraControls').hidden=source==='synthetic';$('workspace').dataset.live=String(source!=='synthetic');
  $('cameraLaunch').textContent=source==='camera'?'Disconnect / synthetic mode':source==='video'?'Switch to live camera':'Connect camera';
  const f=$('dmsFrame');
@@ -44,14 +99,14 @@ window.addEventListener('message',event=>{
  const d=event.data,now=performance.now(),t=d.tEpochMs-performance.timeOrigin;
  if(d.source!==source||!Number.isFinite(t)||t<0||t>now+5||now-t>350){supervisor.invalidate();lastMessage=null;return;}
  const mapping=Number($('orientation').value);
- let zone=d.zone;
+ const rawZone=d.zone;let zone=rawZone;
  if(['left','right'].includes(zone))zone=mapping===0?'away':mapping===1?zone:zone==='left'?'right':'left';
  const accepted=supervisor.observe({source,zone,tMs:t,calibrated:d.calibrated===true,epoch:d.epoch},now);
- lastMessage={tMs:t,accepted,source,zone,epoch:d.epoch,buildFingerprint:d.buildFingerprint};
+ lastMessage={tMs:t,accepted,source,zone,rawZone,calibrated:d.calibrated===true,epoch:d.epoch,buildFingerprint:d.buildFingerprint};
  lastResult={state:d.state,activeWarning:d.activeWarning};
 });
 function process(s,t){
- if(s.paused){supervisor.invalidate();syntheticLast=null;return {...DMSSupervision.selectAlert(lastResult,supervisor.alert,false),text:s.fault?'SIMULATOR CLOCK FAULT — resume explicitly':'PAUSED — monitoring inactive'};}
+ if(s.paused){supervisor.invalidate();syntheticLast=null;return DMSSupervision.pausedAlert(s.fault);}
  if(source==='synthetic'){
   const zone=$('gaze').value;
   if(syntheticLast===null||t-syntheticLast>=20){
@@ -63,17 +118,37 @@ function process(s,t){
  const available=source==='synthetic'?$('gaze').value!=='unknown':!!lastMessage&&lastMessage.accepted&&t-lastMessage.tMs<=350&&lastMessage.zone!=='unknown';
  const imminent=s.maneuver&&!s.maneuver.crossed&&s.maneuver.progress>=.25&&!supervisor.check(s.maneuver.direction,t,t)?{direction:s.maneuver.direction,preview:true}:null;
  const a=DMSSupervision.selectAlert(lastResult,supervisor.alert||imminent,available);
- if(imminent&&!supervisor.alert&&a.key==='LANE_'+imminent.direction)a.text='CHECK '+imminent.direction.toUpperCase()+' — lane crossing ahead';
- // A missing check remains visible even when a data fault has higher priority.
- if((supervisor.alert||imminent)&&a.key==='FAULT')a.text+=' · '+(supervisor.alert||imminent).direction.toUpperCase()+' check not verified';
+ // Keep concurrent directional warnings visible without replacing the higher-priority warning.
+ const lane=supervisor.alert||imminent;
+ if(lane&&!a.key.startsWith('LANE_'))a.text+=' · '+lane.direction.toUpperCase()+' check not verified';
  return a;
 }
 function showWarning(a,s,t){
- const el=$('warning');if(el.textContent!==a.text){el.textContent=a.text;el.dataset.severity=a.severity;}
- const z=source==='synthetic'?$('gaze').value:lastMessage?.zone||'unknown';
- const label=(source==='synthetic'?'SYNTHETIC TEST':source==='camera'?'LIVE CAMERA PROXY':'LOCAL VIDEO REPLAY')+' · gaze '+z+' · provisional 2 s / 200 ms policy'+(source!=='synthetic'&&Number($('orientation').value)===0?' · direction mapping not commissioned':'')+(source!=='synthetic'&&(location.origin==='null'||!window.isSecureContext)?' · use localhost launcher':'');
- if($('sourceStatus').textContent!==label)$('sourceStatus').textContent=label;
- if(!s.paused)audioFor(a,t);else stopSound();
+ const severityText={danger:'High priority',warning:'Warning',fault:'Perception fault',normal:'Monitoring',paused:s.fault?'Clock fault':'Paused'};
+ setText('warning',a.text);$('warning').dataset.severity=a.severity;$('alertPanel').dataset.severity=a.severity;
+ setText('alertLevel',severityText[a.severity]||a.severity);setText('alertAction',a.action);
+ setText('monitorMode',source==='synthetic'?'SYNTHETIC · NO CAMERA':source==='camera'?'LIVE CAMERA PROXY':'LOCAL VIDEO REPLAY');
+ const fresh=lastMessage?.accepted&&t-lastMessage.tMs<=350&&t>=lastMessage.tMs-5, z=source==='synthetic'?$('gaze').value:fresh?lastMessage.zone:'unknown';
+ const label=source==='synthetic'?'SYNTHETIC TEST':source==='camera'?'LIVE CAMERA PROXY':'LOCAL VIDEO REPLAY';
+ setText('sourceStatus',label+' · gaze '+z+' · provisional 2 s / 200 ms policy'+(source!=='synthetic'&&Number($('orientation').value)===0?' · direction mapping not commissioned':'')+(source!=='synthetic'&&(location.origin==='null'||!window.isSecureContext)?' · use localhost launcher':''));
+ setText('rawGaze',source==='synthetic'?'Not using camera':fresh?(lastMessage.rawZone||'unknown')+' (image coordinates)':'Waiting for calibrated observation');
+ const valid=source==='synthetic'?z!=='unknown':fresh&&z!=='unknown';
+ $('gazeCard').dataset.ready=String(Boolean(!s.paused&&valid));
+ setText('gazeState',s.paused?'Not monitoring':!valid?'Unverified / unknown':z==='closed'?'Eyes closed':z==='away'?'Off center':z.charAt(0).toUpperCase()+z.slice(1));
+ for(const side of ['left','right']){
+  const check=!s.paused&&supervisor.check(side,t,t);
+  const c=$(side+'Card');c.dataset.ready=String(Boolean(check));
+  const pending=s.maneuver?.direction===side&&!s.maneuver.crossed, missed=supervisor.alert?.direction===side;
+  setText(side+'Check',s.paused?'Not monitoring':missed?'Missed at crossing':check?'Recent check observed':pending?'Check not verified':'No recent check');
+ }
+ if(alertHistory.observe(a,s.simElapsedMs,source)){
+  $('alertEvents').replaceChildren(...alertHistory.snapshot().slice(-10).reverse().map(e=>{
+   const li=document.createElement('li');li.textContent=(e.simElapsedMs/1000).toFixed(2)+' s · '+e.source+' · '+e.text;return li;
+  }));
+ }
+ if(!s.paused)audioFor(a,t);
+ else{if(audioKind==='alert')stopSound();soundPolicy.reset();}
+ audioControls();
 }
 
 function polygon(points,fill){ctx.fillStyle=fill;ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fill();}
@@ -100,20 +175,20 @@ function render(s,a){
  polygon([[0,374],[142,352],[320,341],[640,341],[818,352],[960,374],[960,540],[0,540]],'#273645');
  polygon([[0,399],[230,374],[730,374],[960,399],[960,540],[0,540]],'#121c28');
  for(const [x,side] of [[22,'LEFT'],[802,'RIGHT']]){
-  rect(x,263,136,68,'#14202d');rect(x+5,268,126,58,'#526776');polygon([[x+5,326],[x+131,326],[x+86,282],[x+48,282]],'#333f48');line(x+68,288,x+68,324,'#e5e3d7',2);text(side,x+68,346,12,'#bed2e0');}
+  rect(x,263,136,68,s.indicator===side.toLowerCase()&&a?.key==='LANE_'+side.toLowerCase()?'#e1b354':'#14202d');rect(x+5,268,126,58,'#526776');polygon([[x+5,326],[x+131,326],[x+86,282],[x+48,282]],'#333f48');line(x+68,288,x+68,324,'#e5e3d7',2);text(side,x+68,346,12,'#bed2e0');}
  rect(350,392,260,116,'#09131e');text(Math.round(s.speedKmh),480,441,40,'#eef5fc');text('km/h · SIM',480,459,12,'#9bafc3');
  for(let i=0;i<3;i++){rect(436+i*31,474,26,12,i===s.lane?'#61e0cd':'#334456');}
  if(s.indicator){text(s.indicator==='left'?'◀':'▶',s.indicator==='left'?373:587,433,24,'#65e4a6');}
  ctx.strokeStyle='#455461';ctx.lineWidth=16;ctx.beginPath();ctx.arc(480,557,78,Math.PI,2*Math.PI);ctx.stroke();
- if(a&&a.key!=='NORMAL'&&!s.paused){rect(166,49,628,42,a.severity==='danger'?'#942537':a.severity==='fault'?'#293240':'#855315');text(a.text,480,76,15,'#fff');}
+ if(a&&a.key!=='NORMAL'&&!s.paused){rect(166,49,628,42,a.severity==='danger'?'#942537':a.severity==='fault'?'#293240':'#855315');text(a.title.toUpperCase(),480,76,15,'#fff');}
  DMSVehicle.draw(ctx,760,95,170,130,(s.maneuver?.direction==='left'?-1:s.maneuver?.direction==='right'?1:0)*.20);text('3D VEHICLE',845,217,10,'#c9d6df');
  text('SIMULATED VEHICLE',26,28,13,'#ecf6ff','left');text(s.paused?'PAUSED':'RUNNING',934,28,13,'#ecf6ff','right');
 }
-function hud(s){$('speed').textContent=Math.round(s.speedKmh)+' km/h';$('lane').textContent=(s.lane+1)+' / 3';$('indicator').textContent=s.indicator||'—';$('maneuver').textContent=s.maneuver?s.maneuver.direction+' '+Math.round(s.maneuver.progress*100)+'%':'—';$('status').textContent=s.fault?'Paused: '+s.fault+'; resume explicitly.':s.paused?'Paused — stationary prototype.':'Running — simulated vehicle context.';const k=s.events.map(e=>e.id).join(',');if(k!==lastEvents){lastEvents=k;$('events').replaceChildren(...s.events.slice(-10).reverse().map(e=>{const li=document.createElement('li');li.textContent=e.type+' · '+(e.direction||'')+' · '+(e.simElapsedMs/1000).toFixed(2)+' s';return li;}));}}
+function hud(s){$('start').disabled=!s.paused;$('pause').disabled=s.paused;$('left').disabled=s.paused||!!s.maneuver||s.speedKmh<=0||s.lane===0;$('right').disabled=s.paused||!!s.maneuver||s.speedKmh<=0||s.lane===2;$('cancel').disabled=!s.maneuver||s.maneuver.crossed;$('speed').textContent=Math.round(s.speedKmh)+' km/h';$('lane').textContent=(s.lane+1)+' / 3';$('indicator').textContent=s.indicator||'—';$('maneuver').textContent=s.maneuver?s.maneuver.direction+' '+Math.round(s.maneuver.progress*100)+'%':'—';setText('status',s.fault?'Paused: '+s.fault+'; resume explicitly.':s.paused?'Paused — stationary prototype.':'Running — simulated vehicle context.');const k=s.events.map(e=>e.id).join(',');if(k!==lastEvents){lastEvents=k;$('events').replaceChildren(...s.events.slice(-10).reverse().map(e=>{const li=document.createElement('li');li.textContent=e.type+' · '+(e.direction||'')+' · '+(e.simElapsedMs/1000).toFixed(2)+' s';return li;}));}}
 function frame(t){const now=performance.now();const s=sim.advance(now,{accelerate:keys.has('ArrowUp'),brake:keys.has('ArrowDown')});const alert=process(s,now);render(s,alert);showWarning(alert,s,now);if(t-lastHud>100||s.paused){hud(s);lastHud=t;}requestAnimationFrame(frame);}
-$('start').onclick=()=>{if(sim.paused){supervisor.invalidate();syntheticLast=null;sim.resume(performance.now());}};$('pause').onclick=()=>{keys.clear();sim.pause();sendSpeed(sim.snapshot());};$('reset').onclick=()=>{keys.clear();sim.reset();resetPerception();processedCrossings.clear();sendSpeed(sim.snapshot());};$('left').onclick=()=>sim.request('left');$('right').onclick=()=>sim.request('right');$('cancel').onclick=()=>sim.cancel();
-$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({schema:'dms-simulator-context-2',...sim.snapshot(),perception:source,supervision:supervisor.snapshot(),latestDmsState:lastResult,perceptionBridge:lastMessage,policyStatus:'provisional_stationary_only'},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='dms-simulator-context.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+$('start').onclick=()=>{if(sim.paused){stopSound();soundPolicy.reset();supervisor.invalidate();syntheticLast=null;sim.resume(performance.now());if($('audio').checked)setText('audioStatus','Sound enabled — automatic warning tones ready.');}};$('pause').onclick=()=>{keys.clear();sim.pause();sendSpeed(sim.snapshot());};$('reset').onclick=()=>{keys.clear();sim.reset();stopSound();soundPolicy.reset();resetPerception();alertHistory.reset();audioEvents=[];audioSerial=0;processedCrossings.clear();sendSpeed(sim.snapshot());};$('left').onclick=()=>sim.request('left');$('right').onclick=()=>sim.request('right');$('cancel').onclick=()=>sim.cancel();
+$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({schema:'dms-simulator-context-2',...sim.snapshot(),perception:source,supervision:supervisor.snapshot(),latestDmsState:lastResult,perceptionBridge:lastMessage,alertTimeline:alertHistory.snapshot(),audioEvidence:{enabled:$('audio').checked,events:audioEvents.slice(),limitations:'Tone scheduling only; audibility not measured. Test sounds are not real alerts.'},policyStatus:'provisional_stationary_only'},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='dms-simulator-context.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 window.addEventListener('keydown',e=>{if(e.target instanceof HTMLElement&&['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&e.key!=='Escape')return;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Escape'].includes(e.key))return;e.preventDefault();keys.add(e.key);if(e.repeat)return;if(e.key==='ArrowLeft')sim.request('left');if(e.key==='ArrowRight')sim.request('right');if(e.key==='Escape'){keys.clear();sim.pause();sendSpeed(sim.snapshot());}});
 window.addEventListener('keyup',e=>keys.delete(e.key));window.addEventListener('blur',()=>{keys.clear();sim.pause();sendSpeed(sim.snapshot());});document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();sim.pause();sendSpeed(sim.snapshot());}});
-render(sim.snapshot());hud(sim.snapshot());requestAnimationFrame(frame);
+render(sim.snapshot());hud(sim.snapshot());audioControls();requestAnimationFrame(frame);
 })();

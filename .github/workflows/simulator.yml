@@ -33,5 +33,5 @@ jobs:
         if: always()
         with:
           name: simulator-warning-preview
-          path: artifacts/simulator-warning-preview.png
+          path: artifacts/simulator-*.png
           if-no-files-found: warn

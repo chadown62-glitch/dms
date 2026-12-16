@@ -38,4 +38,4 @@ DMS controls to consent, start the camera, calibrate forward, and actively commi
 mapping while stationary. Select Local replay for local video. Do not mix simulated and camera evidence.
 The provisional 2 s / 200 ms policy checks directional proxies at lane crossing. It does not certify
 mirror-check accuracy or blind-spot clearance. Sound and real-camera behavior need physical acceptance.
-See [integration evidence and remaining gates](docs/SIMULATOR_INTEGRATION.md).
+The warning panel and directional observation cards are above the road. Distinct opt-in synthesized sounds can be previewed while paused; a volume slider limits software gain but does not measure sound level. Export context includes bounded alert transitions and scheduling attempts (not proof of physical audibility). See [integration evidence and remaining gates](docs/SIMULATOR_INTEGRATION.md).

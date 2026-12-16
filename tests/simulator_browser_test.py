@@ -25,11 +25,16 @@ with sync_playwright() as p:
     expect(page.locator("#lane")).to_have_text("2 / 3")
     expect(page.locator("#status")).to_contain_text("Paused")
     expect(page.locator("#cameraLaunch")).to_be_visible()
+    expect(page.locator("#audioTest")).to_be_disabled()
+    expect(page.locator("#left")).to_be_disabled()
+    expect(page.locator("#alertPanel")).to_have_attribute("data-severity","paused")
+    assert page.locator("#warning").bounding_box()["y"] < 300
     assert page.locator("#cameraLaunch").bounding_box()["y"] < 300
     assert page.locator("#scene").evaluate("(c)=>{const a=c.getContext('2d').getImageData(100,50,1,1).data;return a[3]===255;}")
     page.locator("#start").click()
     page.locator("#gaze").select_option("left")
     page.clock.run_for(300)
+    expect(page.locator("#leftCheck")).to_have_text("Recent check observed")
     page.locator("#left").click()
     page.clock.run_for(1500)
     expect(page.locator("#lane")).to_have_text("1 / 3")
@@ -38,6 +43,8 @@ with sync_playwright() as p:
     page.locator("#right").click()
     page.clock.run_for(420)
     expect(page.locator("#warning")).to_contain_text("CHECK RIGHT")
+    expect(page.locator("#alertPanel")).to_have_attribute("data-severity","warning")
+    expect(page.locator("#alertEvents")).to_contain_text("lane crossing ahead")
     Path("artifacts").mkdir(exist_ok=True)
     page.screenshot(path="artifacts/simulator-warning-preview.png",full_page=True)
     page.locator("#audio").check()
@@ -59,6 +66,12 @@ with sync_playwright() as p:
     assert data["source"]=="simulated_vehicle" and data["perception"]=="synthetic"
     assert sum(e["type"]=="crossing" for e in data["events"])==2
     assert data["paused"]
+    phases=[(e["key"],e["stage"]) for e in data["alertTimeline"]]
+    assert ("LANE_right","preview") in phases and ("LANE_right","crossed") in phases, phases
+    assert data["alertTimeline"][-1]["key"]=="PAUSED"
+    assert data["audioEvidence"]["enabled"] is False
+    assert all(e["kind"] in ("alert","test") for e in data["audioEvidence"]["events"])
+
     assert [e["type"] for e in data["supervision"]["events"]]==["directional_check_observed","missed_directional_check"],data["supervision"]["events"]
     page.locator("#reset").click()
     expect(page.locator("#lane")).to_have_text("2 / 3")
@@ -97,6 +110,7 @@ with sync_playwright() as p:
         injection("left")
         page.clock.run_for(50)
     expect(page.locator("#sourceStatus")).to_contain_text("gaze left")
+    expect(page.locator("#rawGaze")).to_contain_text("left (image coordinates)")
     page.locator("#left").click()
     for _ in range(14):
         injection("forward")
@@ -123,6 +137,20 @@ with sync_playwright() as p:
     probe.route("**/*",route)
     probe.context.grant_permissions(["camera"],origin="http://localhost:8765")
     probe.goto("http://localhost:8765/Simulator.html")
+    # Real Web Audio API scheduling in a paused, opt-in test. No physical speaker assertion.
+    probe.locator("#audio").check()
+    expect(probe.locator("#audioTest")).to_be_enabled()
+    probe.locator("#audioTestType").select_option("CRITICAL")
+    probe.locator("#audioTest").click()
+    expect(probe.locator("#audioStatus")).to_contain_text("Test signal scheduled")
+    with probe.expect_download() as sound_dl:
+        probe.locator("#export").click()
+    sound_data=json.loads(Path(sound_dl.value.path()).read_text())
+    assert sound_data["audioEvidence"]["events"][-1]["kind"]=="test"
+    assert sound_data["audioEvidence"]["events"][-1]["toneCount"]==3
+    assert sound_data["audioEvidence"]["events"][-1]["result"]=="scheduled"
+    probe.locator("#audio").uncheck()
+    expect(probe.locator("#audioTest")).to_be_disabled()
     probe.locator("#cameraLaunch").click()
     camera=probe.frame_locator("#dmsFrame")
     expect(camera.locator("#live")).to_be_visible()
