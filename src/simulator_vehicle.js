@@ -16,17 +16,22 @@ for(const x of [-.99,.99])for(const z of [-1.34,1.34]){
  faces.push({v:b,color:'#15191d'},{v:inner,color:'#84959c'});
 }
 for(const x of [-.65,.65]){faces.push({v:[[x-.20,.66,2.174],[x+.20,.66,2.174],[x+.20,.81,2.174],[x-.20,.81,2.174]],color:'#b52e32'});}
+function viewTransform([px,py,pz],yaw=0){
+ const a=-.75+yaw,b=.52,c=Math.cos(a),s=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ const X=px*c-pz*s,Z=px*s+pz*c,Y=py-.68;
+ // Elevated rear-quarter camera: higher world points are closer, not farther.
+ return [X,Y*cb+Z*sb,-Y*sb+Z*cb+8.5];
+}
 function draw(ctx,x,y,w,h,yaw=0){
  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='#122333';ctx.fillRect(x,y,w,h);
  // Rotate actual world-space mesh; transform to elevated camera space.
- const a=-.75+yaw,b=.52,c=Math.cos(a),s=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
- const transform=([px,py,pz])=>{const X=px*c-pz*s,Z=px*s+pz*c,Y=py-.68;return [X,Y*cb-Z*sb,Y*sb+Z*cb+8.5];};
+ const transform=v=>viewTransform(v,yaw);
  const projected=faces.map(f=>{const v=f.v.map(transform);return {v,color:f.color,depth:v.reduce((n,p)=>n+p[2],0)/v.length};}).sort((a,b)=>b.depth-a.depth);
  const focal=Math.min(w,h)*1.47;
  ctx.fillStyle='#091019';ctx.beginPath();ctx.ellipse(x+w*.5,y+h*.68,w*.28,h*.13,0,0,Math.PI*2);ctx.fill();
  for(const f of projected){ctx.fillStyle=f.color;ctx.beginPath();f.v.forEach(([X,Y,Z],i)=>{const u=x+w/2+X*focal/Z,v=y+h*.50-Y*focal/Z;i?ctx.lineTo(u,v):ctx.moveTo(u,v);});ctx.closePath();ctx.fill();}
  ctx.restore();
 }
-const api={draw,faceCount:faces.length};
+const api={draw,faceCount:faces.length,viewTransform};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMSVehicle=api;
 })(globalThis);

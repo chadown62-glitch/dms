@@ -19,3 +19,33 @@ test('sound explicit opt-in, bounded volume, debounce, mute, no repeated same to
 test('direction mapping, vertical ambiguity, disagreement, closed, unknown',()=>{const base={headX:0,headY:.5,eyeX:0,eyeY:0};const left={...base,headX:-.15,eyeX:-.18};a.equal(directionalProxy(left,base,'away',1),'left');a.equal(directionalProxy(left,base,'away',-1),'right');a.equal(directionalProxy(left,base,'away',0),'unknown');a.equal(directionalProxy({...left,eyeY:.1},base,'away',1),'away');a.equal(directionalProxy({...left,eyeX:.18},base,'away',1),'away');a.equal(directionalProxy(left,base,'closed',1),'closed');a.equal(directionalProxy(left,base,'unknown',1),'unknown');});
 test('integrated 100 crossing campaign exact labels and bounded records',()=>{const sim=new DrivingSimulator(),s=start();sim.resume(0);let t=0,seen=new Set();for(let i=0;i<100;i++){const dir=sim.lane===2?'left':'right',good=i%2===0;for(let step=0;step<20;step++){t+=20;sim.advance(t);feed(s,good?dir:'forward',t,t);}a.ok(sim.request(dir));for(let step=0;step<60;step++){t+=20;sim.advance(t);feed(s,'forward',t,t);for(const e of sim.events.filter(e=>e.type==='crossing'&&!seen.has(e.id))){seen.add(e.id);a.equal(s.crossing(e,t).type,good?'directional_check_observed':'missed_directional_check');}}}a.equal(seen.size,100);a.equal(s.events.length,100);});
 test('pending maneuver check is read-only and expiry provisional; only crossing records result',()=>{const s=start();feed(s,'left',0,240);a.ok(s.check('left',240,240));a.equal(s.check('right',240,240),null);a.equal(s.events.length,0);feed(s,'forward',260,2300);a.equal(s.check('left',2300,2300),null);});
+test('original vehicle mesh elevated camera sees higher world points closer and higher',()=>{
+ const {viewTransform,faceCount}=require('../src/simulator_vehicle.js');
+ for(const yaw of [-.2,0,.2]){const floor=viewTransform([0,0,0],yaw),roof=viewTransform([0,1.54,0],yaw);a.ok(roof[1]>floor[1]);a.ok(roof[2]<floor[2]);a.ok(roof[2]>0);}
+ a.ok(faceCount>50&&faceCount<100);
+});
+test('100,000 seeded observations against independent directional evidence oracle',()=>{
+ const s=start();let seed=491823;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};
+ let t=0,last=null,run=0,qualified={left:null,right:null},count=0,passed=0,missed=0,zone='forward',epoch=1;
+ const zones=['left','right','forward','away','closed','unknown'];
+ for(let i=0;i<100000;i++){
+  const gap=rng()<.005?400:20;t+=gap;if(rng()<.07)zone=zones[Math.floor(rng()*zones.length)];
+  const epochChange=rng()<.002;if(epochChange)epoch++;
+  if(rng()<.006){a.equal(s.observe({source:'video',zone,tMs:t,calibrated:true,epoch},t),false);last=null;qualified={left:null,right:null};}
+  else{
+   const expectedValid=!last||(!epochChange&&gap<=350),accepted=s.observe({source:'synthetic',zone,tMs:t,calibrated:true,epoch},t);
+   a.equal(accepted,expectedValid);
+   if(!accepted){last=null;qualified={left:null,right:null};}
+   else{if(!last||last.zone!==zone)run=t;last={zone,t};
+    if(zone==='closed'||zone==='unknown')qualified={left:null,right:null};
+    else if((zone==='left'||zone==='right')&&t-run>=200)qualified[zone]=t;
+   }
+  }
+  if(rng()<.035){const dir=rng()<.5?'left':'right',expected=Boolean(last&&last.zone!=='closed'&&last.zone!=='unknown'&&qualified[dir]!==null&&t-qualified[dir]<=2000&&t-last.t<=350);
+   const result=s.crossing({type:'crossing',direction:dir,id:String(i),maneuverId:String(i),tMs:t,crossingEstimateMs:t},t);
+   a.equal(result.type==='directional_check_observed',expected,'oracle mismatch '+i);
+   count++;if(expected)passed++;else missed++;a.ok(s.events.length<=128);
+  }
+ }
+ a.deepEqual({count,passed,missed,logBound:s.events.length},{count:3542,passed:513,missed:3029,logBound:128});
+});
