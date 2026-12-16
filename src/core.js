@@ -205,6 +205,17 @@ function classify(f,base){
  return 'forward';
 }
 
+function directionalProxy(f,base,obs,orientation){
+ if(obs==='forward'||obs==='closed')return obs;
+ if(obs!=='away'||!f||!base||![1,-1].includes(orientation))return 'unknown';
+ const [hx,ex,hy,ey]=['headX','eyeX','headY','eyeY'].map(k=>f[k]-base[k]);
+ if(![hx,ex,hy,ey].every(Number.isFinite)||Math.abs(hy)>.075||Math.abs(ey)>.065)return 'away';
+ const head=Math.abs(hx)>.10?Math.sign(hx):0,eye=Math.abs(ex)>.15?Math.sign(ex):0;
+ if((head&&eye&&head!==eye)||(!head&&!eye))return 'away';
+ // Raw camera x must be mapped by a stationary left/right commissioning check.
+ return (head||eye)*orientation<0?'left':'right';
+}
+
 function observationReason(f,base,faceCount,obs){
  if(faceCount===0)return 'no_face';
  if(faceCount!==1)return 'multiple_faces';
@@ -312,5 +323,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,processingFresh,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,directionalProxy,observationReason,ObservationMetrics,processingFresh,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);

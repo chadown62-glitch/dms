@@ -98,9 +98,31 @@ function extendSimulator(m){
   for(const r of rows.filter(r=>['R25','R26'].includes(r[0]))){r[11]=join([plan,...f.paths]);r[14]=join([plan,...f.paths.filter(p=>p.startsWith('tests/')||p.startsWith('.github/'))]);r[15]=ev;r[18]+='; '+basis;}
   for(const r of sh('Jira Reverse').rows.filter(r=>['SCRUM-111','SCRUM-112','SCRUM-113','SCRUM-114','SCRUM-128','SCRUM-129'].includes(r[0]))){r[7]=join([plan,...f.paths]);r[8]=ev;r[9]='Partial implemented alpha; see Trace Links';r[10]='In progress; full acceptance open';}
  }
+ if(d.integrated){
+  const v=d.integrated,ev=v.evidence,basis=v.limit,register=sh('Artifact Register').rows;
+  const reqMap={
+   R25:['src/simulator_vehicle.js','src/simulator_ui.js','Simulator.html','docs/SIMULATOR_INTEGRATION.md'],
+   R26:['src/simulator_core.js','src/simulator_ui.js','src/app.js','docs/SIMULATOR_INTEGRATION.md'],
+   R27:['src/core.js','src/simulator_supervision.js','src/simulator_ui.js','src/app.js','docs/SIMULATOR_INTEGRATION.md'],
+   R28:['Simulator.html','src/simulator_ui.js','src/simulator_supervision.js','docs/SIMULATOR_INTEGRATION.md'],
+   R29:['src/app.js','DMS.html','src/simulator_ui.js','src/simulator_supervision.js','Launch_DMS.command','Launch_Simulator.command','docs/SIMULATOR_INTEGRATION.md']};
+  const verification=['tests/simulator_core.test.cjs','tests/simulator_supervision.test.cjs','tests/simulator_browser_test.py','.github/workflows/simulator.yml'];
+  const testsByReq={R25:['TC-24'],R26:['TC-25'],R27:['TC-26','TC-27'],R28:['TC-28'],R29:['TC-29']};
+  for(const p of v.paths)ok(register.some(a=>a[0]===p),'missing integrated artifact '+p);
+  const related=['SCRUM-111','SCRUM-112','SCRUM-113','SCRUM-114','SCRUM-115','SCRUM-116','SCRUM-117','SCRUM-118','SCRUM-119','SCRUM-120','SCRUM-121','SCRUM-128','SCRUM-129','SCRUM-130','SCRUM-131','SCRUM-132','SCRUM-133'];
+  sh('Evidence Register').rows.push([ev,'Integrated simulator local software campaign',v.reference,'docs/SIMULATOR_INTEGRATION.md; tests/simulator_supervision.test.cjs',v.result,basis,'R25 R26 R27 R28 R29','TC-24 TC-25 TC-26 TC-27 TC-28 TC-29',join(related)]);
+  for(const id of Object.keys(reqMap)){
+   const r=rows.find(x=>x[0]===id);r[11]=join([plan,...reqMap[id]]);r[14]=join([plan,...verification]);r[15]=join([...(id==='R25'||id==='R26'?['EV-SIM-ALPHA']:[]),ev]);r[13]=r[13].replaceAll(' — planned',' — partial software evidence');if(id==='R29')r[13]=r[13].replace('TC-30 / '+fmt('SCRUM-134')+' — partial software evidence','TC-30 / '+fmt('SCRUM-134')+' — not executed');r[18]+='; '+basis;
+   for(const p of reqMap[id]){const a=register.find(a=>a[0]===p);a[4]=join([...(String(a[4]).match(/R\d\d/g)??[]),id]);links.push([id,'implemented work product',p,'Implemented preview',basis]);}
+   links.push([id,'has partial evidence',ev,'Recorded / limited',basis]);
+   for(const tc of testsByReq[id]){links.push([tc,'has partial evidence',ev,'Recorded / limited',basis]);for(const p of verification)links.push([tc,'verification work product',p,'Partial',basis]);}
+  }
+  for(const r of sh('Jira Reverse').rows.filter(r=>related.includes(r[0]))){r[7]=join([plan,...v.paths]);r[8]=join([...(r[8]?[r[8]]:[]),ev]);r[9]='Integrated preview; see Trace Links';r[10]='Partial local software evidence; acceptance open';links.push([r[0],'has partial evidence',ev,'Recorded / limited',basis]);}
+  sh('V-cycle map').rows.push(['SWE.3–SWE.6 extension','Simulator implementation and deterministic local verification','SCRUM-111–121; SCRUM-128–133','Partial software evidence; physical validation and approval open']);
+ }
  const defs=[
  ['Simulator Requirements',['ID','Jira','Needs','Draft requirement','Software allocation','Architecture','Interfaces','Epics','Development','Implementation plan','Tests','Acceptance gap','Jira status'],[12,15,20,50,45,25,20,24,32,42,24,45,14],d.requirements.map(r=>[...r.slice(0,7),join(r[7]),join(r[8]),r[9],join(r[10]),r[11],status(r[1])])],
- ['Simulator Tests',['ID','Jira','Requirement IDs','Planned procedure / criteria','Jira status','Execution'],[12,15,24,70,14,24],d.tests.map(t=>[...t,status(t[1]),'Not executed'])]
+ ['Simulator Tests',['ID','Jira','Requirement IDs','Planned procedure / criteria','Jira status','Execution'],[12,15,24,70,14,24],d.tests.map(t=>[...t,status(t[1]),d.integrated&&t[0]!=='TC-30'?'Partial local software evidence':'Not executed'])]
  ];
  const names=new Set(defs.map(x=>x[0]));m.sheets=m.sheets.filter(s=>!names.has(s.name));for(const [name,headers,widths,rows] of defs)m.sheets.push({name,headers,widths,rows});return m;
 }

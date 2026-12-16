@@ -1,7 +1,7 @@
 {
   "schema": "dms-stage-tracker-1",
-  "asOf": "2026-12-15",
-  "sourceCommit": "ae20c8514e2703f3e3332052763e312e66ab3249",
+  "asOf": "2026-12-16",
+  "sourceCommit": "abc6d31f27c0b0a097dcad948df3cd4c073e0844",
   "sheets": [
     {
       "name": "Lifecycle Trace",
@@ -499,11 +499,11 @@
           "ARCH:SW-07; ARCH:SIM-03",
           "IF-05; IF-06; IF-07",
           "SCRUM-8; SCRUM-5; SCRUM-108",
-          "SCRUM-29 (Terminé); SCRUM-115 (À faire); SCRUM-116 (À faire)",
+          "SCRUM-29 (Terminé); SCRUM-115 (En cours); SCRUM-116 (En cours)",
           "Synthetic glance context only; no live driving context",
           "src/core.js",
           "SCRUM-55",
-          "TC-27 / SCRUM-131 (À faire) — planned; not baseline",
+          "TC-27 / SCRUM-131 (En cours) — planned; not baseline",
           "docs/SIMULATOR_EXTENSION_PLAN.md",
           "EV-OPEN",
           "G1 G4",
@@ -545,11 +545,11 @@
           "ARCH:SIM-04",
           "IF-08",
           "SCRUM-10; SCRUM-5; SCRUM-109",
-          "SCRUM-37 (Terminé); SCRUM-117 (À faire); SCRUM-118 (À faire); SCRUM-119 (À faire)",
+          "SCRUM-37 (Terminé); SCRUM-117 (En cours); SCRUM-118 (En cours); SCRUM-119 (En cours)",
           "Visual warnings only; audible warning not implemented",
           "src/template.html",
           "SCRUM-55",
-          "TC-28 / SCRUM-132 (À faire) — planned; not baseline",
+          "TC-28 / SCRUM-132 (En cours) — planned; not baseline",
           "docs/SIMULATOR_EXTENSION_PLAN.md",
           "EV-OPEN",
           "G1",
@@ -615,15 +615,15 @@
           "IF-11",
           "SCRUM-107; SCRUM-110",
           "SCRUM-111 (En cours); SCRUM-112 (En cours)",
-          "Planned scene renderer/cockpit",
-          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_core.js; src/simulator_ui.js; Simulator.html; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; docs/SIMULATOR_FOUNDATION.md",
+          "Three-lane renderer and software 3D original vehicle",
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_vehicle.js; src/simulator_ui.js; Simulator.html; docs/SIMULATOR_INTEGRATION.md",
           "SCRUM-121; SCRUM-122",
-          "TC-24 / SCRUM-128 (En cours) — planned",
-          "docs/SIMULATOR_EXTENSION_PLAN.md; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml",
-          "EV-SIM-ALPHA",
+          "TC-24 / SCRUM-128 (En cours) — partial software evidence",
+          "docs/SIMULATOR_EXTENSION_PLAN.md; tests/simulator_core.test.cjs; tests/simulator_supervision.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml",
+          "EV-SIM-ALPHA; EV-SIM-INT",
           "G1 G2 G3 G4 G5",
           "Proposed engineering / IVV roles",
-          "Draft, approval pending; Review 30-minute endurance, visual continuity and resource targets.; Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open",
+          "Draft, approval pending; Review 30-minute endurance, visual continuity and resource targets.; Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open; Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open.",
           "Extension risk review pending",
           "SCRUM-14; SCRUM-17; SCRUM-110"
         ],
@@ -638,15 +638,15 @@
           "IF-11 IF-12",
           "SCRUM-107; SCRUM-108; SCRUM-110",
           "SCRUM-113 (En cours); SCRUM-114 (En cours)",
-          "Planned vehicle simulation and maneuver adapter",
-          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_core.js; src/simulator_ui.js; Simulator.html; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; docs/SIMULATOR_FOUNDATION.md",
+          "Simulated vehicle, maneuver state and shared clock mapping",
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_core.js; src/simulator_ui.js; src/app.js; docs/SIMULATOR_INTEGRATION.md",
           "SCRUM-121; SCRUM-122",
-          "TC-25 / SCRUM-129 (En cours) — planned",
-          "docs/SIMULATOR_EXTENSION_PLAN.md; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml",
-          "EV-SIM-ALPHA",
+          "TC-25 / SCRUM-129 (En cours) — partial software evidence",
+          "docs/SIMULATOR_EXTENSION_PLAN.md; tests/simulator_core.test.cjs; tests/simulator_supervision.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml",
+          "EV-SIM-ALPHA; EV-SIM-INT",
           "G1 G2 G3 G4 G5",
           "Proposed engineering / IVV roles",
-          "Draft, approval pending; Correct event, direction and timing; no real speed input.; Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open",
+          "Draft, approval pending; Correct event, direction and timing; no real speed input.; Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open; Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open.",
           "Extension risk review pending",
           "SCRUM-14; SCRUM-17; SCRUM-110"
         ],
@@ -660,16 +660,16 @@
           "ARCH:SIM-02 ARCH:SIM-03",
           "IF-12 IF-13",
           "SCRUM-108; SCRUM-110",
-          "SCRUM-115 (À faire); SCRUM-116 (À faire)",
-          "Planned contextual gaze and lane-check decision",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "SCRUM-115 (En cours); SCRUM-116 (En cours)",
+          "Directional head/iris proxy, LaneSupervisor and directional check policy",
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/core.js; src/simulator_supervision.js; src/simulator_ui.js; src/app.js; docs/SIMULATOR_INTEGRATION.md",
           "SCRUM-121; SCRUM-122",
-          "TC-26 / SCRUM-130 (À faire) — planned; TC-27 / SCRUM-131 (À faire) — planned",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "Not executed",
+          "TC-26 / SCRUM-130 (En cours) — partial software evidence; TC-27 / SCRUM-131 (En cours) — partial software evidence",
+          "docs/SIMULATOR_EXTENSION_PLAN.md; tests/simulator_core.test.cjs; tests/simulator_supervision.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml",
+          "EV-SIM-INT",
           "G1 G2 G3 G4 G5",
           "Proposed engineering / IVV roles",
-          "Draft, approval pending; R19/R20 review, approved timing and independent labels; no blind-spot clearance guarantee.",
+          "Draft, approval pending; R19/R20 review, approved timing and independent labels; no blind-spot clearance guarantee.; Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open.",
           "Extension risk review pending",
           "SCRUM-14; SCRUM-17; SCRUM-110"
         ],
@@ -683,16 +683,16 @@
           "ARCH:SIM-04",
           "IF-13 IF-14",
           "SCRUM-109; SCRUM-110",
-          "SCRUM-117 (À faire); SCRUM-118 (À faire); SCRUM-119 (À faire)",
-          "Planned HMI and sound controller",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "SCRUM-117 (En cours); SCRUM-118 (En cours); SCRUM-119 (En cours)",
+          "Dashboard arbitration, opt-in Web Audio gain and debounce",
+          "docs/SIMULATOR_EXTENSION_PLAN.md; Simulator.html; src/simulator_ui.js; src/simulator_supervision.js; docs/SIMULATOR_INTEGRATION.md",
           "SCRUM-121; SCRUM-122",
-          "TC-28 / SCRUM-132 (À faire) — planned",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "Not executed",
+          "TC-28 / SCRUM-132 (En cours) — partial software evidence",
+          "docs/SIMULATOR_EXTENSION_PLAN.md; tests/simulator_core.test.cjs; tests/simulator_supervision.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml",
+          "EV-SIM-INT",
           "G1 G2 G3 G4 G5",
           "Proposed engineering / IVV roles",
-          "Draft, approval pending; R22 review, usability, nuisance and recovery.",
+          "Draft, approval pending; R22 review, usability, nuisance and recovery.; Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open.",
           "Extension risk review pending",
           "SCRUM-14; SCRUM-17; SCRUM-110"
         ],
@@ -706,16 +706,16 @@
           "ARCH:SIM-05",
           "IF-12 IF-13 IF-14",
           "SCRUM-110",
-          "SCRUM-120 (À faire); SCRUM-121 (À faire); SCRUM-122 (À faire)",
-          "Planned integration and independent IVV harness",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
+          "SCRUM-120 (En cours); SCRUM-121 (En cours); SCRUM-122 (À faire)",
+          "Same-origin source-tagged bridge, timestamp mapping, evidence export",
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/app.js; DMS.html; src/simulator_ui.js; src/simulator_supervision.js; Launch_DMS.command; Launch_Simulator.command; docs/SIMULATOR_INTEGRATION.md",
           "SCRUM-121; SCRUM-122",
-          "TC-29 / SCRUM-133 (À faire) — planned; TC-30 / SCRUM-134 (À faire) — planned",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "Not executed",
+          "TC-29 / SCRUM-133 (En cours) — partial software evidence; TC-30 / SCRUM-134 (À faire) — not executed",
+          "docs/SIMULATOR_EXTENSION_PLAN.md; tests/simulator_core.test.cjs; tests/simulator_supervision.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml",
+          "EV-SIM-INT",
           "G1 G2 G3 G4 G5",
           "Proposed engineering / IVV roles",
-          "Draft, approval pending; Independent stationary labels, physical correlation, RC1 regression.",
+          "Draft, approval pending; Independent stationary labels, physical correlation, RC1 regression.; Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open.",
           "Extension risk review pending",
           "SCRUM-14; SCRUM-17; SCRUM-110"
         ]
@@ -755,7 +755,7 @@
           "SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-106",
           "",
           "Shared lifecycle support",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           ".github/pull_request_template.md",
@@ -766,7 +766,7 @@
           "SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-106",
           "",
           "Shared lifecycle support",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           ".github/workflows/evidence-review.yml",
@@ -777,7 +777,7 @@
           "SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Verification automation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           ".github/workflows/labelled-evaluation.yml",
@@ -788,7 +788,7 @@
           "SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Verification automation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           ".github/workflows/pipeline-metrics.yml",
@@ -799,7 +799,7 @@
           "SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Verification automation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           ".github/workflows/real-inference-bench.yml",
@@ -810,7 +810,7 @@
           "SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Verification automation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           ".github/workflows/simulator.yml",
@@ -821,7 +821,7 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "TC-24; TC-25",
           "Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           ".github/workflows/stage-documentation.yml",
@@ -832,7 +832,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           ".github/workflows/verification.yml",
@@ -843,7 +843,7 @@
           "SCRUM-41; SCRUM-42",
           "",
           "Shared software verification",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           ".gitignore",
@@ -854,29 +854,40 @@
           "SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-106",
           "",
           "Shared lifecycle support",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "DMS.html",
           "Generated delivery",
           "SPL / SUP.8",
           "R01; R02; R03; R04; R05; R06; R07; R08; R09; R10; R11; R12; R13; R14; R15; R16; R17",
-          "",
+          "R29",
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "Launch_DMS.command",
           "Generated delivery",
           "SPL / SUP.8",
           "R01; R02; R03; R04; R05; R06; R07; R08; R09; R10; R11; R12; R13; R14; R15; R16; R17",
-          "",
+          "R29",
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
+        ],
+        [
+          "Launch_Simulator.command",
+          "Simulator integration preview",
+          "SWE.3 / SWE.4 / SWE.5 / SWE.6",
+          "R12; R19; R20; R22",
+          "R29",
+          "SCRUM-112; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133",
+          "",
+          "Implemented preview; deterministic local evidence, independent physical validation pending",
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "README.md",
@@ -887,18 +898,18 @@
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "Simulator.html",
           "Simulator alpha",
           "SWE.3 / SWE.4 / SWE.5",
           "R25; R26",
-          "R25; R26",
+          "R25; R26; R28",
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "",
           "Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "build.py",
@@ -909,7 +920,7 @@
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/ARCHITECTURE_SCOPE.md",
@@ -920,7 +931,7 @@
           "SCRUM-5; SCRUM-15; SCRUM-16; SCRUM-17",
           "TC-17",
           "Design / proposed allocation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/ASPICE_REQUIREMENTS_PLAN.md",
@@ -931,7 +942,7 @@
           "SCRUM-5; SCRUM-13; SCRUM-14; SCRUM-55",
           "",
           "Source / review",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/CALIBRATION_COMMISSIONING.md",
@@ -942,7 +953,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-45; SCRUM-51; SCRUM-52; SCRUM-83; SCRUM-90; SCRUM-91; SCRUM-92; SCRUM-93; SCRUM-103",
           "TC-21",
           "Protocol / operator evidence; incomplete validation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/CAMERA_BENCH_PROTOCOL.md",
@@ -953,7 +964,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-45; SCRUM-51; SCRUM-52; SCRUM-83; SCRUM-90; SCRUM-91; SCRUM-92; SCRUM-93; SCRUM-103",
           "TC-18; TC-19; TC-20; TC-21; TC-17",
           "Protocol / operator evidence; incomplete validation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/CAMERA_CONNECTION_RECORD.md",
@@ -964,7 +975,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-45; SCRUM-51; SCRUM-52; SCRUM-83; SCRUM-90; SCRUM-91; SCRUM-92; SCRUM-93; SCRUM-103",
           "TC-18",
           "Protocol / operator evidence; incomplete validation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/DECISION_LOG.md",
@@ -975,7 +986,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/DEEP_REGRESSION_AUDIT.md",
@@ -986,7 +997,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-41; SCRUM-42; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-80; SCRUM-93",
           "",
           "Automated verification; proposals not qualified",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/FACE_CONTINUITY.md",
@@ -997,7 +1008,7 @@
           "SCRUM-16; SCRUM-21; SCRUM-22; SCRUM-30; SCRUM-31; SCRUM-32",
           "",
           "Review; not approval",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/GEOMETRY_STRESS_TESTS.md",
@@ -1008,7 +1019,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-41; SCRUM-42; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-80; SCRUM-93",
           "",
           "Automated verification; proposals not qualified",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/INDEPENDENT_EVIDENCE_REVIEW.md",
@@ -1019,7 +1030,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/INTERNSHIP_DEMO.md",
@@ -1030,7 +1041,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-45; SCRUM-51; SCRUM-52; SCRUM-83; SCRUM-90; SCRUM-91; SCRUM-92; SCRUM-93; SCRUM-103",
           "",
           "Protocol / operator evidence; incomplete validation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/LABELLED_EVALUATION.md",
@@ -1041,7 +1052,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "TC-12",
           "Evaluation tooling; independent data missing",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/LIFECYCLE_TRACEABILITY.md",
@@ -1052,7 +1063,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/MAC_LAUNCH.md",
@@ -1063,7 +1074,7 @@
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/MAC_PHYSICAL_SMOKE_2026-12-15.md",
@@ -1074,7 +1085,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-45; SCRUM-51; SCRUM-52; SCRUM-83; SCRUM-90; SCRUM-91; SCRUM-92; SCRUM-93; SCRUM-103",
           "",
           "Protocol / operator evidence; incomplete validation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/OBSERVATION_QUALITY.md",
@@ -1085,7 +1096,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/PERFORMANCE_COMMISSIONING.md",
@@ -1096,7 +1107,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "TC-11",
           "Tooling, not target qualification",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/PHYSICAL_CORRELATION_GATE.md",
@@ -1107,7 +1118,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "TC-12",
           "Evaluation tooling; independent data missing",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/PRIVACY_DEPENDENCY_REVIEW.md",
@@ -1118,7 +1129,7 @@
           "SCRUM-46; SCRUM-47; SCRUM-81; SCRUM-94",
           "TC-22",
           "Review; approval open",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/PROPOSED_GAPS_REVIEW.md",
@@ -1129,7 +1140,7 @@
           "SCRUM-5; SCRUM-13; SCRUM-14; SCRUM-55",
           "",
           "Source / review",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/RC1_CLOSURE_DOSSIER.md",
@@ -1140,7 +1151,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/RC1_FAULT_POLICY_REVIEW.md",
@@ -1151,7 +1162,7 @@
           "SCRUM-16; SCRUM-21; SCRUM-22; SCRUM-30; SCRUM-31; SCRUM-32",
           "",
           "Review; not approval",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/REAL_INFERENCE_BENCH.md",
@@ -1162,7 +1173,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/RELEASE_CANDIDATE.md",
@@ -1173,7 +1184,7 @@
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/REQUIREMENTS.md",
@@ -1184,7 +1195,7 @@
           "SCRUM-5; SCRUM-13; SCRUM-14; SCRUM-55",
           "",
           "Source / review",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/SAFARI_CAMERA_CLOCK.md",
@@ -1195,7 +1206,7 @@
           "SCRUM-16; SCRUM-21; SCRUM-22; SCRUM-30; SCRUM-31; SCRUM-32",
           "",
           "Review; not approval",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/SIMULATOR_EXTENSION_PLAN.md",
@@ -1206,7 +1217,7 @@
           "SCRUM-107; SCRUM-108; SCRUM-109; SCRUM-110; SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-122; SCRUM-123; SCRUM-124; SCRUM-125; SCRUM-126; SCRUM-127; SCRUM-128; SCRUM-129; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133; SCRUM-134",
           "TC-24; TC-25; TC-26; TC-27; TC-28; TC-29; TC-30",
           "Shared planning only; not implementation or execution evidence",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/SIMULATOR_FOUNDATION.md",
@@ -1217,7 +1228,18 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "",
           "Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
+        ],
+        [
+          "docs/SIMULATOR_INTEGRATION.md",
+          "Simulator integration preview",
+          "SWE.3 / SWE.4 / SWE.5 / SWE.6",
+          "R12; R19; R20; R22",
+          "R25; R26; R27; R28; R29",
+          "SCRUM-112; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133",
+          "",
+          "Implemented preview; deterministic local evidence, independent physical validation pending",
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/TRACEABILITY.md",
@@ -1228,7 +1250,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/TRACKING_RELIABILITY_ITERATIONS.md",
@@ -1239,7 +1261,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/VERIFICATION_REVIEW_2026-12-14.md",
@@ -1250,7 +1272,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/stage/ARCHITECTURE.md",
@@ -1261,7 +1283,7 @@
           "SCRUM-5; SCRUM-15; SCRUM-16; SCRUM-17",
           "",
           "Design / proposed allocation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/stage/DMS_Suivi_Stage.xlsx",
@@ -1272,7 +1294,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/stage/README.md",
@@ -1283,7 +1305,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/stage/TRACEABILITE.md",
@@ -1294,7 +1316,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/stage/UML.md",
@@ -1305,7 +1327,7 @@
           "SCRUM-5; SCRUM-15; SCRUM-16; SCRUM-17",
           "",
           "Design / proposed allocation",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/stage/VERIFICATION_RESPONSIBILITIES.md",
@@ -1316,7 +1338,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/stage/lifecycle.cjs",
@@ -1327,7 +1349,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/stage/regenerate.cjs",
@@ -1338,7 +1360,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/stage/snapshot.json",
@@ -1349,7 +1371,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "docs/stage/tracker.test.cjs",
@@ -1360,7 +1382,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "requirements-dev.txt",
@@ -1371,29 +1393,29 @@
           "SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-106",
           "",
           "Shared lifecycle support",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "src/app.js",
           "Software source",
           "SWE.2 / SWE.3",
           "R01; R02; R03; R04; R05; R06; R07; R08; R09; R10; R11; R12; R13; R14; R15; R16; R17",
-          "R01; R05; R06; R09; R10; R16; R23; R24",
+          "R01; R05; R06; R09; R10; R16; R23; R24; R26; R27; R29",
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-30; SCRUM-32; SCRUM-37; SCRUM-38; SCRUM-39; SCRUM-40; SCRUM-43; SCRUM-46; SCRUM-47",
           "",
           "Source container; requirement-specific units in master; R17 absent",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "src/core.js",
           "Software source",
           "SWE.2 / SWE.3",
           "R01; R02; R03; R04; R05; R06; R07; R08; R09; R10; R11; R12; R13; R14; R15; R16; R17",
-          "R02; R03; R04; R05; R06; R07; R08; R11; R13; R14; R15; R18; R19; R20",
+          "R02; R03; R04; R05; R06; R07; R08; R11; R13; R14; R15; R18; R19; R20; R27",
           "SCRUM-22; SCRUM-24; SCRUM-25; SCRUM-26; SCRUM-28; SCRUM-29; SCRUM-30; SCRUM-31; SCRUM-32; SCRUM-33; SCRUM-34; SCRUM-35; SCRUM-43; SCRUM-44",
           "",
           "Source container; requirement-specific units in master; R17 absent",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "src/simulator_core.js",
@@ -1404,18 +1426,40 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "",
           "Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
+        ],
+        [
+          "src/simulator_supervision.js",
+          "Simulator integration preview",
+          "SWE.3 / SWE.4 / SWE.5 / SWE.6",
+          "R12; R19; R20; R22",
+          "R27; R28; R29",
+          "SCRUM-112; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133",
+          "",
+          "Implemented preview; deterministic local evidence, independent physical validation pending",
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "src/simulator_ui.js",
           "Simulator alpha",
           "SWE.3 / SWE.4 / SWE.5",
           "R25; R26",
-          "R25; R26",
+          "R25; R26; R27; R28; R29",
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "",
           "Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
+        ],
+        [
+          "src/simulator_vehicle.js",
+          "Simulator integration preview",
+          "SWE.3 / SWE.4 / SWE.5 / SWE.6",
+          "R12; R19; R20; R22",
+          "R25",
+          "SCRUM-112; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133",
+          "",
+          "Implemented preview; deterministic local evidence, independent physical validation pending",
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "src/template.html",
@@ -1426,7 +1470,7 @@
           "SCRUM-10; SCRUM-37; SCRUM-38; SCRUM-39; SCRUM-40; SCRUM-104",
           "",
           "Visual only for R22",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/browser_test.py",
@@ -1437,7 +1481,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-01; TC-09; TC-22; TC-10",
           "Integration; model mocked where documented",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/calibration_window.test.cjs",
@@ -1448,7 +1492,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-41; SCRUM-42; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-80; SCRUM-93",
           "TC-08; TC-21",
           "Automated verification; proposals not qualified",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/camera_preflight_test.py",
@@ -1459,7 +1503,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-23; TC-09",
           "Integration; model mocked where documented",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/core.test.cjs",
@@ -1470,7 +1514,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-74; SCRUM-75; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-85; SCRUM-86; SCRUM-87",
           "TC-02; TC-03; TC-04; TC-05; TC-06; TC-07",
           "Software verification",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/demo_browser_test.py",
@@ -1481,7 +1525,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-01; TC-10",
           "Integration; model mocked where documented",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/face_continuity.test.cjs",
@@ -1492,7 +1536,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-41; SCRUM-42; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-80; SCRUM-93",
           "TC-05; TC-06",
           "Automated verification; proposals not qualified",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/geometry_stress.test.cjs",
@@ -1503,7 +1547,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-41; SCRUM-42; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-80; SCRUM-93",
           "TC-04; TC-19; TC-05; TC-08",
           "Automated verification; proposals not qualified",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/mutation_test.py",
@@ -1514,7 +1558,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-74; SCRUM-75; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-85; SCRUM-86; SCRUM-87",
           "",
           "Software verification",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/observation_metrics.test.cjs",
@@ -1525,7 +1569,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Tooling, not target qualification",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/pipeline_metrics.test.cjs",
@@ -1536,7 +1580,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "TC-11",
           "Tooling, not target qualification",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/recorded_video_test.py",
@@ -1547,7 +1591,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-01",
           "Integration; model mocked where documented",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/simulator_browser_test.py",
@@ -1558,7 +1602,7 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "TC-24; TC-25",
           "Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/simulator_core.test.cjs",
@@ -1569,7 +1613,18 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "TC-24; TC-25",
           "Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
+        ],
+        [
+          "tests/simulator_supervision.test.cjs",
+          "Simulator integration preview",
+          "SWE.3 / SWE.4 / SWE.5 / SWE.6",
+          "R12; R19; R20; R22",
+          "",
+          "SCRUM-112; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133",
+          "",
+          "Implemented preview; deterministic local evidence, independent physical validation pending",
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/speed.test.cjs",
@@ -1580,7 +1635,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-74; SCRUM-75; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-85; SCRUM-86; SCRUM-87",
           "TC-02; TC-03; TC-13; TC-14; TC-15",
           "Software verification",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/speed_browser_test.py",
@@ -1591,7 +1646,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-10; TC-15; TC-16",
           "Integration; model mocked where documented",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tests/vision_adapter_test.py",
@@ -1602,7 +1657,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-05; TC-06; TC-20; TC-07; TC-08; TC-09",
           "Integration; model mocked where documented",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/check_multiface_control.cjs",
@@ -1613,7 +1668,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/check_multiface_control.test.cjs",
@@ -1624,7 +1679,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/check_occlusion_control.cjs",
@@ -1635,7 +1690,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "TC-20",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/compare_backends.py",
@@ -1646,7 +1701,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "TC-11",
           "Tooling, not target qualification",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/compare_input_profiles.py",
@@ -1657,7 +1712,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "TC-11",
           "Tooling, not target qualification",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/compare_input_profiles_test.py",
@@ -1668,7 +1723,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Tooling, not target qualification",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/compare_profile_stress.cjs",
@@ -1679,7 +1734,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/compare_profile_stress.test.cjs",
@@ -1690,7 +1745,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/correlation_gate.cjs",
@@ -1701,7 +1756,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "TC-12",
           "Evaluation tooling; independent data missing",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/correlation_gate.test.cjs",
@@ -1712,7 +1767,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "",
           "Evaluation tooling; independent data missing",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/decision_log.test.cjs",
@@ -1723,7 +1778,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-10; TC-16",
           "Integration; model mocked where documented",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/evidence_review.cjs",
@@ -1734,7 +1789,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/evidence_review.test.cjs",
@@ -1745,7 +1800,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/generate_multiface_control.py",
@@ -1756,7 +1811,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/generate_portrait_control.py",
@@ -1767,7 +1822,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/generate_portrait_stress.py",
@@ -1778,7 +1833,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/labelled_review.cjs",
@@ -1789,7 +1844,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "TC-12",
           "Evaluation tooling; independent data missing",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/labelled_review.example.json",
@@ -1800,7 +1855,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "",
           "Evaluation tooling; independent data missing",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/labelled_review.test.cjs",
@@ -1811,7 +1866,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "",
           "Evaluation tooling; independent data missing",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/real_video_bench.py",
@@ -1822,7 +1877,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "TC-18; TC-21",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/real_video_bench_test.py",
@@ -1833,7 +1888,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/score_video_trace.cjs",
@@ -1844,7 +1899,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "TC-12",
           "Evaluation tooling; independent data missing",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/score_video_trace.test.cjs",
@@ -1855,7 +1910,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "",
           "Evaluation tooling; independent data missing",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/summarize_portrait_stress.cjs",
@@ -1866,7 +1921,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ],
         [
           "tools/summarize_portrait_stress.test.cjs",
@@ -1877,7 +1932,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "ae20c8514e2703f3e3332052763e312e66ab3249"
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products"
         ]
       ]
     },
@@ -3291,7 +3346,7 @@
         [
           "SCRUM-107",
           "EP-09 — DMS 3D driving simulator",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "R25; R26",
@@ -3304,7 +3359,7 @@
         [
           "SCRUM-108",
           "EP-10 — Lane-change context and gaze supervision",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "R26; R27; R20",
@@ -3317,7 +3372,7 @@
         [
           "SCRUM-109",
           "EP-11 — Dashboard visual and audible alerts",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "R28; R22",
@@ -3330,7 +3385,7 @@
         [
           "SCRUM-110",
           "EP-12 — Simulator integration, IVV and release",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "R25; R26; R27; R28; R29",
@@ -3348,10 +3403,10 @@
           "SCRUM-107",
           "R25",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_core.js; src/simulator_ui.js; Simulator.html; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; docs/SIMULATOR_FOUNDATION.md",
-          "EV-SIM-ALPHA",
-          "Partial implemented alpha; see Trace Links",
-          "In progress; full acceptance open"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-ALPHA; EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-112",
@@ -3361,10 +3416,10 @@
           "SCRUM-107",
           "R25",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_core.js; src/simulator_ui.js; Simulator.html; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; docs/SIMULATOR_FOUNDATION.md",
-          "EV-SIM-ALPHA",
-          "Partial implemented alpha; see Trace Links",
-          "In progress; full acceptance open"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-ALPHA; EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-113",
@@ -3374,10 +3429,10 @@
           "SCRUM-107",
           "R26",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_core.js; src/simulator_ui.js; Simulator.html; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; docs/SIMULATOR_FOUNDATION.md",
-          "EV-SIM-ALPHA",
-          "Partial implemented alpha; see Trace Links",
-          "In progress; full acceptance open"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-ALPHA; EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-114",
@@ -3387,101 +3442,101 @@
           "SCRUM-108",
           "R26",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_core.js; src/simulator_ui.js; Simulator.html; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; docs/SIMULATOR_FOUNDATION.md",
-          "EV-SIM-ALPHA",
-          "Partial implemented alpha; see Trace Links",
-          "In progress; full acceptance open"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-ALPHA; EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-115",
           "US-10.2 — Directional gaze and mirror checks",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-108",
           "R27; R20",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-116",
           "US-10.3 — Context-aware lane-change warning policy",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-108",
           "R27; R20",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-117",
           "US-11.1 — Integrated digital dashboard",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-109",
           "R28; R22",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-118",
           "US-11.2 — Audible alerts and sound controls",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-109",
           "R28; R22",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-119",
           "US-11.3 — HMI escalation, recovery and accessibility",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-109",
           "R28; R22",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-120",
           "US-12.1 — Simulator and DMS integration/provenance",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "R29",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-121",
           "US-12.2 — Automated scenario and regression campaign",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "R25; R26; R27; R28; R29",
           "",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-122",
@@ -3569,10 +3624,10 @@
           "SCRUM-110",
           "R25",
           "TC-24",
-          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_core.js; src/simulator_ui.js; Simulator.html; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; docs/SIMULATOR_FOUNDATION.md",
-          "EV-SIM-ALPHA",
-          "Partial implemented alpha; see Trace Links",
-          "In progress; full acceptance open"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-ALPHA; EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-129",
@@ -3582,62 +3637,62 @@
           "SCRUM-110",
           "R26",
           "TC-25",
-          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_core.js; src/simulator_ui.js; Simulator.html; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; docs/SIMULATOR_FOUNDATION.md",
-          "EV-SIM-ALPHA",
-          "Partial implemented alpha; see Trace Links",
-          "In progress; full acceptance open"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-ALPHA; EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-130",
           "TC-26 — Correct-side check versus missed check",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "R27",
           "TC-26",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-131",
           "TC-27 — Maneuver context and legitimate glance policy",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "R20; R27",
           "TC-27",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-132",
           "TC-28 — Dashboard and sound priority/recovery",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "R22; R28",
           "TC-28",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-133",
           "TC-29 — Simulator/DMS integration, timing and export",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "R29",
           "TC-29",
-          "docs/SIMULATOR_EXTENSION_PLAN.md",
-          "",
-          "Planned scope / work item; see Trace Links",
-          "Planned — no acceptance"
+          "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
+          "EV-SIM-INT",
+          "Integrated preview; see Trace Links",
+          "Partial local software evidence; acceptance open"
         ],
         [
           "SCRUM-134",
@@ -3890,6 +3945,17 @@
           "R25 R26",
           "TC-24 TC-25",
           "SCRUM-111 SCRUM-112 SCRUM-113 SCRUM-114 SCRUM-128 SCRUM-129"
+        ],
+        [
+          "EV-SIM-INT",
+          "Integrated simulator local software campaign",
+          "Integrated preview source / PR #30",
+          "docs/SIMULATOR_INTEGRATION.md; tests/simulator_supervision.test.cjs",
+          "24/24 local native Node tests; 100 scripted crossings; localhost restricted route check passed",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open.",
+          "R25 R26 R27 R28 R29",
+          "TC-24 TC-25 TC-26 TC-27 TC-28 TC-29",
+          "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-128; SCRUM-129; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133"
         ]
       ]
     },
@@ -11938,6 +12004,538 @@
           "EV-SIM-ALPHA",
           "Recorded / limited",
           "Partial software execution only: native Node and Chromium PASS; physical endurance, camera synchronization and actual 3D geometry open"
+        ],
+        [
+          "R25",
+          "implemented work product",
+          "src/simulator_vehicle.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R25",
+          "implemented work product",
+          "src/simulator_ui.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R25",
+          "implemented work product",
+          "Simulator.html",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R25",
+          "implemented work product",
+          "docs/SIMULATOR_INTEGRATION.md",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R25",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-24",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-24",
+          "verification work product",
+          "tests/simulator_core.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-24",
+          "verification work product",
+          "tests/simulator_supervision.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-24",
+          "verification work product",
+          "tests/simulator_browser_test.py",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-24",
+          "verification work product",
+          ".github/workflows/simulator.yml",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R26",
+          "implemented work product",
+          "src/simulator_core.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R26",
+          "implemented work product",
+          "src/simulator_ui.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R26",
+          "implemented work product",
+          "src/app.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R26",
+          "implemented work product",
+          "docs/SIMULATOR_INTEGRATION.md",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R26",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-25",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-25",
+          "verification work product",
+          "tests/simulator_core.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-25",
+          "verification work product",
+          "tests/simulator_supervision.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-25",
+          "verification work product",
+          "tests/simulator_browser_test.py",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-25",
+          "verification work product",
+          ".github/workflows/simulator.yml",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R27",
+          "implemented work product",
+          "src/core.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R27",
+          "implemented work product",
+          "src/simulator_supervision.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R27",
+          "implemented work product",
+          "src/simulator_ui.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R27",
+          "implemented work product",
+          "src/app.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R27",
+          "implemented work product",
+          "docs/SIMULATOR_INTEGRATION.md",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R27",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-26",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-26",
+          "verification work product",
+          "tests/simulator_core.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-26",
+          "verification work product",
+          "tests/simulator_supervision.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-26",
+          "verification work product",
+          "tests/simulator_browser_test.py",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-26",
+          "verification work product",
+          ".github/workflows/simulator.yml",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-27",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-27",
+          "verification work product",
+          "tests/simulator_core.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-27",
+          "verification work product",
+          "tests/simulator_supervision.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-27",
+          "verification work product",
+          "tests/simulator_browser_test.py",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-27",
+          "verification work product",
+          ".github/workflows/simulator.yml",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R28",
+          "implemented work product",
+          "Simulator.html",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R28",
+          "implemented work product",
+          "src/simulator_ui.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R28",
+          "implemented work product",
+          "src/simulator_supervision.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R28",
+          "implemented work product",
+          "docs/SIMULATOR_INTEGRATION.md",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R28",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-28",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-28",
+          "verification work product",
+          "tests/simulator_core.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-28",
+          "verification work product",
+          "tests/simulator_supervision.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-28",
+          "verification work product",
+          "tests/simulator_browser_test.py",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-28",
+          "verification work product",
+          ".github/workflows/simulator.yml",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R29",
+          "implemented work product",
+          "src/app.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R29",
+          "implemented work product",
+          "DMS.html",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R29",
+          "implemented work product",
+          "src/simulator_ui.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R29",
+          "implemented work product",
+          "src/simulator_supervision.js",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R29",
+          "implemented work product",
+          "Launch_DMS.command",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R29",
+          "implemented work product",
+          "Launch_Simulator.command",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R29",
+          "implemented work product",
+          "docs/SIMULATOR_INTEGRATION.md",
+          "Implemented preview",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "R29",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-29",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-29",
+          "verification work product",
+          "tests/simulator_core.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-29",
+          "verification work product",
+          "tests/simulator_supervision.test.cjs",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-29",
+          "verification work product",
+          "tests/simulator_browser_test.py",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "TC-29",
+          "verification work product",
+          ".github/workflows/simulator.yml",
+          "Partial",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-111",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-112",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-113",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-114",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-115",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-116",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-117",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-118",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-119",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-120",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-121",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-128",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-129",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-130",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-131",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-132",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
+        ],
+        [
+          "SCRUM-133",
+          "has partial evidence",
+          "EV-SIM-INT",
+          "Recorded / limited",
+          "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open."
         ]
       ]
     },
@@ -12069,6 +12667,12 @@
           "Simulator planning / proposed design / planned verification",
           "SCRUM-107–134",
           "Draft; no code or test result"
+        ],
+        [
+          "SWE.3–SWE.6 extension",
+          "Simulator implementation and deterministic local verification",
+          "SCRUM-111–121; SCRUM-128–133",
+          "Partial software evidence; physical validation and approval open"
         ]
       ]
     },
@@ -12115,7 +12719,7 @@
           "En cours",
           {
             "f": "COUNTIF(Jira!C2:C135,\"En cours\")",
-            "v": 51
+            "v": 66
           },
           "Statut Jira."
         ],
@@ -12123,7 +12727,7 @@
           "À faire",
           {
             "f": "COUNTIF(Jira!C2:C135,\"À faire\")",
-            "v": 36
+            "v": 21
           },
           "Statut Jira."
         ],
@@ -12306,8 +12910,8 @@
         ],
         [
           "Simulator extension",
-          "28 new Jira items; 5 draft requirements; 7 planned tests",
-          "R25–R29; TC-24–TC-30; R20/R22 referenced, not duplicated."
+          "Integrated engineering preview",
+          "24 Node tests pass locally; CI and physical validation pending."
         ]
       ]
     },
@@ -13289,7 +13893,7 @@
         [
           "SCRUM-107",
           "EP-09 — DMS 3D driving simulator",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "",
@@ -13298,7 +13902,7 @@
         [
           "SCRUM-108",
           "EP-10 — Lane-change context and gaze supervision",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "",
@@ -13307,7 +13911,7 @@
         [
           "SCRUM-109",
           "EP-11 — Dashboard visual and audible alerts",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "",
@@ -13316,7 +13920,7 @@
         [
           "SCRUM-110",
           "EP-12 — Simulator integration, IVV and release",
-          "À faire",
+          "En cours",
           "DMS",
           "",
           "",
@@ -13361,65 +13965,65 @@
         [
           "SCRUM-115",
           "US-10.2 — Directional gaze and mirror checks",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-108",
           "",
-          "Simulator delivery task"
+          "Integrated prototype; local deterministic evidence; physical/CI acceptance pending"
         ],
         [
           "SCRUM-116",
           "US-10.3 — Context-aware lane-change warning policy",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-108",
           "",
-          "Simulator delivery task"
+          "Integrated prototype; local deterministic evidence; physical/CI acceptance pending"
         ],
         [
           "SCRUM-117",
           "US-11.1 — Integrated digital dashboard",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-109",
           "",
-          "Simulator delivery task"
+          "Integrated prototype; local deterministic evidence; physical/CI acceptance pending"
         ],
         [
           "SCRUM-118",
           "US-11.2 — Audible alerts and sound controls",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-109",
           "",
-          "Simulator delivery task"
+          "Integrated prototype; local deterministic evidence; physical/CI acceptance pending"
         ],
         [
           "SCRUM-119",
           "US-11.3 — HMI escalation, recovery and accessibility",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-109",
           "",
-          "Simulator delivery task"
+          "Integrated prototype; local deterministic evidence; physical/CI acceptance pending"
         ],
         [
           "SCRUM-120",
           "US-12.1 — Simulator and DMS integration/provenance",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "",
-          "Simulator delivery task"
+          "Integrated prototype; local deterministic evidence; physical/CI acceptance pending"
         ],
         [
           "SCRUM-121",
           "US-12.2 — Automated scenario and regression campaign",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "",
-          "Simulator delivery task"
+          "Integrated prototype; local deterministic evidence; physical/CI acceptance pending"
         ],
         [
           "SCRUM-122",
@@ -13496,38 +14100,38 @@
         [
           "SCRUM-130",
           "TC-26 — Correct-side check versus missed check",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "",
-          "Planned verification"
+          "Partial deterministic execution; browser/physical acceptance pending"
         ],
         [
           "SCRUM-131",
           "TC-27 — Maneuver context and legitimate glance policy",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "",
-          "Planned verification"
+          "Partial deterministic execution; browser/physical acceptance pending"
         ],
         [
           "SCRUM-132",
           "TC-28 — Dashboard and sound priority/recovery",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "",
-          "Planned verification"
+          "Partial deterministic execution; browser/physical acceptance pending"
         ],
         [
           "SCRUM-133",
           "TC-29 — Simulator/DMS integration, timing and export",
-          "À faire",
+          "En cours",
           "DMS",
           "SCRUM-110",
           "",
-          "Planned verification"
+          "Partial deterministic execution; browser/physical acceptance pending"
         ],
         [
           "SCRUM-134",
@@ -16455,6 +17059,13 @@
           "Candidat intégré vers main; CI finale en cours",
           "3eb140dee09e27706cfcc76c4ed7888c76d991a0",
           "https://github.com/chadown62-glitch/dms/pull/29"
+        ],
+        [
+          "PR #30",
+          "Integrated simulator preview",
+          "Draft; local software evidence, exact-head CI pending",
+          "abc6d31f27c0b0a097dcad948df3cd4c073e0844 (parent)",
+          "https://github.com/chadown62-glitch/dms/pull/30"
         ]
       ]
     },
@@ -16658,6 +17269,12 @@
           "Simulator extension backlog",
           "EP-09–12, 12 delivery tasks, R25–R29 and TC-24–30 created in Jira",
           "Planned only; original RC1 acceptance separate."
+        ],
+        [
+          "16/12/2026",
+          "Simulator integrated preview",
+          "24 native Node tests passed; original car mesh, lane supervision, dashboard and audio, camera bridge, restricted launcher",
+          "Browser CI and physical approval pending"
         ]
       ]
     },
@@ -17099,7 +17716,7 @@
           "IF-11",
           "SCRUM-107; SCRUM-110",
           "SCRUM-111; SCRUM-112",
-          "Planned scene renderer/cockpit",
+          "Three-lane renderer and software 3D original vehicle",
           "TC-24",
           "Review 30-minute endurance, visual continuity and resource targets.",
           "À faire"
@@ -17114,7 +17731,7 @@
           "IF-11 IF-12",
           "SCRUM-107; SCRUM-108; SCRUM-110",
           "SCRUM-113; SCRUM-114",
-          "Planned vehicle simulation and maneuver adapter",
+          "Simulated vehicle, maneuver state and shared clock mapping",
           "TC-25",
           "Correct event, direction and timing; no real speed input.",
           "À faire"
@@ -17129,7 +17746,7 @@
           "IF-12 IF-13",
           "SCRUM-108; SCRUM-110",
           "SCRUM-115; SCRUM-116",
-          "Planned contextual gaze and lane-check decision",
+          "Directional head/iris proxy, LaneSupervisor and directional check policy",
           "TC-26; TC-27",
           "R19/R20 review, approved timing and independent labels; no blind-spot clearance guarantee.",
           "À faire"
@@ -17144,7 +17761,7 @@
           "IF-13 IF-14",
           "SCRUM-109; SCRUM-110",
           "SCRUM-117; SCRUM-118; SCRUM-119",
-          "Planned HMI and sound controller",
+          "Dashboard arbitration, opt-in Web Audio gain and debounce",
           "TC-28",
           "R22 review, usability, nuisance and recovery.",
           "À faire"
@@ -17159,7 +17776,7 @@
           "IF-12 IF-13 IF-14",
           "SCRUM-110",
           "SCRUM-120; SCRUM-121; SCRUM-122",
-          "Planned integration and independent IVV harness",
+          "Same-origin source-tagged bridge, timestamp mapping, evidence export",
           "TC-29; TC-30",
           "Independent stationary labels, physical correlation, RC1 regression.",
           "À faire"
@@ -17191,7 +17808,7 @@
           "R25",
           "Draft verification case R25. Run 30 min simulated travel and resets; inspect three lanes and markings, segment recycling, object count/memory trend, visible cockpit and mirrors, frame cadence with DMS active. Expected bounded resources, no discontinuity, stable lane coordinates. Not executed; thresholds review pending.",
           "En cours",
-          "Not executed"
+          "Partial local software evidence"
         ],
         [
           "TC-25",
@@ -17199,39 +17816,39 @@
           "R26",
           "Draft verification R26. Script left/right crossings, no movement with indicator, canceled maneuver, boundary attempts, pause/reset, stale/backward clock. Expected one event per actual crossing, correct direction/lane, no duplicate event, explicit invalid context. Not executed.",
           "En cours",
-          "Not executed"
+          "Partial local software evidence"
         ],
         [
           "TC-26",
           "SCRUM-130",
           "R27",
           "Draft verification R27. Independently define timed gaze-zone sequences, left/right, correct-side fresh check, missing, wrong-side, stale and unknown. Expected only fresh verified correct side qualifies; warning on missing check at prescribed decision point. Proposed window/dwell and latency to approve before qualification. Not executed.",
-          "À faire",
-          "Not executed"
+          "En cours",
+          "Partial local software evidence"
         ],
         [
           "TC-27",
           "SCRUM-131",
           "R20 R27",
           "Draft verification R20/R27. Test bounded mirror check, sustained off-center, instrument glance, closure and tracking loss during lane change, canceled maneuver. Expected no suppression of critical/closure warning, context-based allowance limited to approved evidence and duration. No unlabelled physical accuracy claim. Not executed.",
-          "À faire",
-          "Not executed"
+          "En cours",
+          "Partial local software evidence"
         ],
         [
           "TC-28",
           "SCRUM-132",
           "R22 R28",
           "Draft verification R22/R28. Trigger visual directional warning, closure, distraction and fault; verify readable text/icon, priority, sound opt-in, mute, volume bounds, no repeated audio flood, reset/recovery and accessibility. Human-factor/audibility review separate. Not executed.",
-          "À faire",
-          "Not executed"
+          "En cours",
+          "Partial local software evidence"
         ],
         [
           "TC-29",
           "SCRUM-133",
           "R29",
           "Draft verification R29. Inject simulator context plus real/replay/synthetic observations independently, clock faults and reset; verify source tags, event IDs, timestamp mapping, retained alerts, no image/audio export and existing RC1 regressions. Not executed.",
-          "À faire",
-          "Not executed"
+          "En cours",
+          "Partial local software evidence"
         ],
         [
           "TC-30",
@@ -17245,7 +17862,7 @@
     }
   ],
   "lifecycle": {
-    "reference": "ae20c8514e2703f3e3332052763e312e66ab3249",
+    "reference": "abc6d31f27c0b0a097dcad948df3cd4c073e0844 + integrated preview work products",
     "paths": [
       ".gitattributes",
       ".github/pull_request_template.md",
@@ -17253,12 +17870,15 @@
       ".github/workflows/labelled-evaluation.yml",
       ".github/workflows/pipeline-metrics.yml",
       ".github/workflows/real-inference-bench.yml",
+      ".github/workflows/simulator.yml",
       ".github/workflows/stage-documentation.yml",
       ".github/workflows/verification.yml",
       ".gitignore",
       "DMS.html",
       "Launch_DMS.command",
+      "Launch_Simulator.command",
       "README.md",
+      "Simulator.html",
       "build.py",
       "docs/ARCHITECTURE_SCOPE.md",
       "docs/ASPICE_REQUIREMENTS_PLAN.md",
@@ -17287,6 +17907,8 @@
       "docs/REQUIREMENTS.md",
       "docs/SAFARI_CAMERA_CLOCK.md",
       "docs/SIMULATOR_EXTENSION_PLAN.md",
+      "docs/SIMULATOR_FOUNDATION.md",
+      "docs/SIMULATOR_INTEGRATION.md",
       "docs/TRACEABILITY.md",
       "docs/TRACKING_RELIABILITY_ITERATIONS.md",
       "docs/VERIFICATION_REVIEW_2026-12-14.md",
@@ -17303,6 +17925,10 @@
       "requirements-dev.txt",
       "src/app.js",
       "src/core.js",
+      "src/simulator_core.js",
+      "src/simulator_supervision.js",
+      "src/simulator_ui.js",
+      "src/simulator_vehicle.js",
       "src/template.html",
       "tests/browser_test.py",
       "tests/calibration_window.test.cjs",
@@ -17315,6 +17941,9 @@
       "tests/observation_metrics.test.cjs",
       "tests/pipeline_metrics.test.cjs",
       "tests/recorded_video_test.py",
+      "tests/simulator_browser_test.py",
+      "tests/simulator_core.test.cjs",
+      "tests/simulator_supervision.test.cjs",
       "tests/speed.test.cjs",
       "tests/speed_browser_test.py",
       "tests/vision_adapter_test.py",
@@ -17342,14 +17971,7 @@
       "tools/score_video_trace.cjs",
       "tools/score_video_trace.test.cjs",
       "tools/summarize_portrait_stress.cjs",
-      "tools/summarize_portrait_stress.test.cjs",
-      "src/simulator_core.js",
-      "src/simulator_ui.js",
-      "Simulator.html",
-      "tests/simulator_core.test.cjs",
-      "tests/simulator_browser_test.py",
-      ".github/workflows/simulator.yml",
-      "docs/SIMULATOR_FOUNDATION.md"
+      "tools/summarize_portrait_stress.test.cjs"
     ],
     "needs": [
       [
@@ -18058,6 +18680,20 @@
           ".github/workflows/simulator.yml",
           "docs/SIMULATOR_FOUNDATION.md"
         ]
+      },
+      {
+        "kind": "Simulator integration preview",
+        "phase": "SWE.3 / SWE.4 / SWE.5 / SWE.6",
+        "req": "R12 R19 R20 R22",
+        "jira": "SCRUM-112 SCRUM-115 SCRUM-116 SCRUM-117 SCRUM-118 SCRUM-119 SCRUM-120 SCRUM-121 SCRUM-130 SCRUM-131 SCRUM-132 SCRUM-133",
+        "relation": "Implemented preview; deterministic local evidence, independent physical validation pending",
+        "paths": [
+          "src/simulator_supervision.js",
+          "src/simulator_vehicle.js",
+          "tests/simulator_supervision.test.cjs",
+          "docs/SIMULATOR_INTEGRATION.md",
+          "Launch_Simulator.command"
+        ]
       }
     ],
     "shared": [
@@ -18362,7 +18998,7 @@
             "SCRUM-111",
             "SCRUM-112"
           ],
-          "Planned scene renderer/cockpit",
+          "Three-lane renderer and software 3D original vehicle",
           [
             "TC-24"
           ],
@@ -18385,7 +19021,7 @@
             "SCRUM-113",
             "SCRUM-114"
           ],
-          "Planned vehicle simulation and maneuver adapter",
+          "Simulated vehicle, maneuver state and shared clock mapping",
           [
             "TC-25"
           ],
@@ -18407,7 +19043,7 @@
             "SCRUM-115",
             "SCRUM-116"
           ],
-          "Planned contextual gaze and lane-check decision",
+          "Directional head/iris proxy, LaneSupervisor and directional check policy",
           [
             "TC-26",
             "TC-27"
@@ -18431,7 +19067,7 @@
             "SCRUM-118",
             "SCRUM-119"
           ],
-          "Planned HMI and sound controller",
+          "Dashboard arbitration, opt-in Web Audio gain and debounce",
           [
             "TC-28"
           ],
@@ -18453,7 +19089,7 @@
             "SCRUM-121",
             "SCRUM-122"
           ],
-          "Planned integration and independent IVV harness",
+          "Same-origin source-tagged bridge, timestamp mapping, evidence export",
           [
             "TC-29",
             "TC-30"
@@ -18546,6 +19182,29 @@
         ],
         "reference": "ae20c8514e2703f3e3332052763e312e66ab3249",
         "run": "https://github.com/chadown62-glitch/dms/actions/runs/49578355623"
+      },
+      "integrated": {
+        "evidence": "EV-SIM-INT",
+        "reference": "Integrated preview source / PR #30",
+        "result": "24/24 local native Node tests; 100 scripted crossings; localhost restricted route check passed",
+        "limit": "Partial software evidence only. Exact-head browser CI, physical camera/labels, 30 wall-clock minutes and supervisor policy approval open.",
+        "paths": [
+          "src/simulator_supervision.js",
+          "src/simulator_vehicle.js",
+          "tests/simulator_supervision.test.cjs",
+          "docs/SIMULATOR_INTEGRATION.md",
+          "Launch_Simulator.command",
+          "src/core.js",
+          "src/app.js",
+          "DMS.html",
+          "Simulator.html",
+          "src/simulator_ui.js",
+          "src/simulator_core.js",
+          "tests/simulator_core.test.cjs",
+          "tests/simulator_browser_test.py",
+          ".github/workflows/simulator.yml",
+          "Launch_DMS.command"
+        ]
       }
     }
   }

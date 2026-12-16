@@ -27,3 +27,15 @@ In an approved secure context, use **List cameras**, choose a device, then **Pro
 
 ### External runtime and consent
 See [privacy/dependency review](docs/PRIVACY_DEPENDENCY_REVIEW.md). Vendor documents local input processing and possible API metrics; live traffic and exact artifact licenses remain unverified. Withdraw consent by unchecking the checkbox to stop vision; in-flight downloads may finish.
+
+## Integrated simulator preview (SCRUM-111–121)
+For a stationary demo, double-click `Launch_Simulator.command` on macOS, or use
+`python3 -m http.server 8000 --bind 127.0.0.1` from the extracted project
+and open http://localhost:8000/Simulator.html. The Mac launcher serves only the allowlisted UI assets.
+The page starts paused, synthetic gaze selected and sound off. Select a gaze zone, start, then
+use left/right, up/down and Escape. To test real perception choose Live camera, use the embedded
+DMS controls to consent, start the camera, calibrate forward, and actively commission the raw left/right
+mapping while stationary. Select Local replay for local video. Do not mix simulated and camera evidence.
+The provisional 2 s / 200 ms policy checks directional proxies at lane crossing. It does not certify
+mirror-check accuracy or blind-spot clearance. Sound and real-camera behavior need physical acceptance.
+See [integration evidence and remaining gates](docs/SIMULATOR_INTEGRATION.md).

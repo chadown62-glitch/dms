@@ -1,4 +1,4 @@
-name: Simulator foundation verification
+name: Simulator verification
 on:
   push:
   pull_request:
@@ -13,7 +13,10 @@ jobs:
         with:
           node-version: '22'
       - run: node --check src/simulator_ui.js
-      - run: node --test tests/simulator_core.test.cjs
+      - run: node --check src/simulator_supervision.js
+      - run: node --check src/simulator_vehicle.js
+      - run: bash Launch_DMS.command --check
+      - run: node --test tests/simulator_core.test.cjs tests/simulator_supervision.test.cjs
   browser-smoke:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
