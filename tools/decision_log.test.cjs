@@ -10,8 +10,8 @@ function harness(){
  assert.ok(showSource&&setTextSource);
  const elements=new Map(),$=id=>{if(!elements.has(id))elements.set(id,{dataset:{},replaceChildren(){}});return elements.get(id)};
  const document={createElement:()=>({})};
- const runtime=new Function('$','document',`let mode='manual',prevState='',log=[];${setTextSource};${showSource};return {show,events:()=>log.slice().reverse(),setMode:m=>mode=m};`)($,document);
- return {...runtime,$};
+ const bridge=[];const runtime=new Function('$','document','simulatorPublish',`let mode='manual',prevState='',log=[];${setTextSource};${showSource};return {show,events:()=>log.slice().reverse(),setMode:m=>mode=m};`)($,document,(zone,r)=>bridge.push([zone,r.state]));
+ return {...runtime,$,bridge};
 }
 test('same state and speed but changed reason creates an event',()=>{
  const h=harness(),engine=new Engine();
@@ -22,6 +22,7 @@ test('same state and speed but changed reason creates an event',()=>{
  assert.equal(h.events().length,2);
  assert.equal(h.events()[1].reason,'Injected ambiguous geometry');
  assert.equal(h.$('reason').textContent,'Injected ambiguous geometry');
+ assert.deepEqual(h.bridge,[['unknown','UNKNOWN'],['unknown','UNKNOWN'],['unknown','UNKNOWN']]);
 });
 test('timer snapshots agree with engine and UI; unchanged timer alone is not a transition',()=>{
  const h=harness(),e=new Engine();let r;

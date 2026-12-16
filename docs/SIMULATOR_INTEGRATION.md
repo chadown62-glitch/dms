@@ -18,7 +18,7 @@ No default camera startup, frame or audio export, public-road claim, or mirror-c
 ## Local evidence and release gates
 The native Node run executed 24 tests (11 foundation + 13 supervision) with no failures, including 90,000 updates over 30 simulated minutes and 100 alternating correctly checked/missed crossings.
 This is logic evidence, not 30 minutes of wall-clock camera/render endurance. Browser CI must pass on the final head.
-The local environment lacks a runnable Chromium binary; browser tests are delegated to GitHub CI, not reported locally as passed.
+The local environment lacks a runnable Chromium binary; the candidate a79cb7d6 passed the deterministic and Chromium simulator jobs in GitHub run 49744932770. Local baseline + simulator regression: 138/138. The evidence-review harness initially failed because it did not provide the new bridge callback; the patched harness verifies invalidation and all 10 tests passed locally. The subsequent head must rerun CI. Browser bridge fixture tests are not actual camera acquisition.
 Existing baseline gates, approved real speed source, independently labelled recordings and actual Femto Bolt validation remain open.
 
 ## One stationary acceptance sequence

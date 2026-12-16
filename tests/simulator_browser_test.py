@@ -61,6 +61,35 @@ with sync_playwright() as p:
     page.locator("#right").click()
     page.clock.run_for(650)
     expect(page.locator("#warning")).to_contain_text("RIGHT check not verified")
+    # Same-origin bridge contract exercised using injected fixture messages, NOT a camera.
+    page.locator("#reset").click()
+    page.locator("#orientation").select_option("1")
+    page.locator("#start").click()
+    frame=page.frame_locator("#dmsFrame")
+    expect(frame.locator("#state")).to_be_visible()
+    def injection(zone, calibrated=True, offset=0, source="camera", epoch=99):
+        frame.locator("body").evaluate("""(el,o)=>{const parent=window.parent;parent.postMessage({
+          type:'dms-perception-v1',source:o.source,epoch:o.epoch,zone:o.zone,calibrated:o.calibrated,
+          tEpochMs:parent.performance.timeOrigin+parent.performance.now()+o.offset,
+          state:o.zone==='unknown'?'UNKNOWN':'MONITORING',activeWarning:null,buildFingerprint:'bridge-test-fixture'
+        },location.origin)}""",dict(zone=zone,calibrated=calibrated,offset=offset,source=source,epoch=epoch))
+    for _ in range(7):
+        injection("left")
+        page.clock.run_for(50)
+    expect(page.locator("#sourceStatus")).to_contain_text("gaze left")
+    page.locator("#left").click()
+    for _ in range(14):
+        injection("forward")
+        page.clock.run_for(50)
+    with page.expect_download() as bridged:
+        page.locator("#export").click()
+    bridge_data=json.loads(Path(bridged.value.path()).read_text())
+    assert bridge_data["perception"]=="camera"
+    assert bridge_data["supervision"]["events"][0]["type"]=="directional_check_observed",bridge_data
+    assert bridge_data["perceptionBridge"]["buildFingerprint"]=="bridge-test-fixture"
+    injection("right",offset=-1000)
+    page.clock.run_for(50)
+    expect(page.locator("#warning")).to_contain_text("UNAVAILABLE")
     page.locator("#perception").select_option("synthetic")
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
