@@ -2,22 +2,31 @@
 (function(){
 const $=id=>document.getElementById(id),sim=new DMSSimulator.DrivingSimulator(),cv=$('scene'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
 const keys=new Set();let lastEvents='',lastHud=0;
-const supervisor=new DMSSupervision.LaneSupervisor(), engine=new DMS.Engine(),soundPolicy=new DMSSupervision.SoundPolicy(),alertHistory=new DMSSupervision.AlertHistory();
-let lastResult=engine.output,source='synthetic',audioContext=null,masterGain=null,audioNodes=new Set(),audioKind=null,lastMessage=null,lastSpeedSent=0,processedCrossings=new Set(),syntheticLast=null,sourceEpoch=1,audioEvents=[],audioSerial=0;
+const commission=new DMSSupervision.DirectionCommissioning(), supervisor=new DMSSupervision.LaneSupervisor(), engine=new DMS.Engine(),soundPolicy=new DMSSupervision.SoundPolicy(),alertHistory=new DMSSupervision.AlertHistory();
+let lastResult=engine.output,source='synthetic',audioContext=null,masterGain=null,audioNodes=new Set(),audioKind=null,lastMessage=null,lastSpeedSent=0,processedCrossings=new Set(),syntheticLast=null,sourceEpoch=1,audioEvents=[],audioSerial=0,offlineResults=null;
 function setText(id,value){const el=$(id);if(el.textContent!==value)el.textContent=value;}
 function stopSound(){
  for(const o of audioNodes){try{o.stop();}catch{}}
  audioNodes.clear();audioKind=null;
 }
 function sendSpeed(s){const child=$('dmsFrame').contentWindow;if(child&&location.origin!=='null'&&source!=='synthetic')child.postMessage({type:'dms-simulator-speed-v1',active:!s.paused&&!s.fault,kmh:s.speedKmh},location.origin);}
-function resetPerception(){supervisor.reset(source);engine.reset();lastResult=engine.output;lastMessage=null;syntheticLast=null;sourceEpoch++;lastSpeedSent=0;}
+function resetPerception(){commission.reset();$('orientation').value='0';supervisor.reset(source);engine.reset();lastResult=engine.output;lastMessage=null;syntheticLast=null;sourceEpoch++;lastSpeedSent=0;}
 function volume(){return Math.max(0,Math.min(.2,Number($('volume').value)||0));}
 function applyVolume(){if(masterGain&&audioContext)masterGain.gain.setValueAtTime(volume(),audioContext.currentTime);setText('volumeValue',Math.round(volume()/.2*100)+'%');}
 function audioRecord(kind,key,stage,result,pattern){
  const e={id:++audioSerial,kind,key,stage,result,source,simElapsedMs:sim.elapsedMs,volume:pattern?.volume??volume(),toneCount:pattern?.tones?.length??0};
  audioEvents.push(e);if(audioEvents.length>128)audioEvents.shift();
 }
+$('offlineChecks').onclick=()=>{
+ if(!sim.paused)return;
+ offlineResults=DMSSupervision.runOfflineChecks();
+ const passed=offlineResults.filter(r=>r.passed).length;
+ setText('offlineResult',passed+' / '+offlineResults.length+' offline checks passed');
+ $('offlineDetails').hidden=false;
+ $('offlineDetails').replaceChildren(...offlineResults.map(r=>{const li=document.createElement('li');li.textContent=(r.passed?'PASS — ':'FAIL — ')+r.name;return li;}));
+};
 function audioControls(){
+ $('offlineChecks').disabled=!sim.paused;
  $('audioTest').disabled=!sim.paused||!$('audio').checked||volume()===0;
 
 }
@@ -93,16 +102,31 @@ $('dmsFrame').addEventListener('load',()=>{
   }else $('cameraHelp').textContent='Camera controls failed to load. Reopen using Launch_Simulator.command and check that all project files are present.';
  }catch{$('cameraHelp').textContent='Camera setup could not be opened. Use the localhost launcher.';}
 });
-$('orientation').onchange=()=>{supervisor.invalidate();lastMessage=null;};
+function syncCommission(now){
+ if(!commission.fresh(now)&&commission.session)commission.reset();
+ const c=commission.snapshot();
+ $('orientation').disabled=!commission.fresh(now);
+ if($('orientation').value!==String(c.mapping))$('orientation').value=String(c.mapping);
+ $('applyMapping').disabled=!commission.fresh(now)||!c.suggestion||c.mapping===c.suggestion;
+ setText('mappingStatus',!commission.fresh(now)?'Waiting for current forward calibration.':c.mapping?'Direction mapping selected for this calibration.':c.suggestion?'Paired sample suggestion available; confirm to use.':'Record left/right guided samples or manually confirm image direction.');
+}
+function selectMapping(value){
+ if(commission.select(value,performance.now())){supervisor.invalidate();lastMessage=null;}
+ syncCommission(performance.now());
+}
+$('orientation').onchange=()=>selectMapping(Number($('orientation').value));
+$('applyMapping').onclick=()=>selectMapping(commission.suggestion);
 window.addEventListener('message',event=>{
  if(source==='synthetic'||location.origin==='null'||event.origin!==location.origin||event.source!==$('dmsFrame').contentWindow||event.data?.type!=='dms-perception-v1')return;
  const d=event.data,now=performance.now(),t=d.tEpochMs-performance.timeOrigin;
- if(d.source!==source||!Number.isFinite(t)||t<0||t>now+5||now-t>350){supervisor.invalidate();lastMessage=null;return;}
- const mapping=Number($('orientation').value);
- const rawZone=d.zone;let zone=rawZone;
- if(['left','right'].includes(zone))zone=mapping===0?'away':mapping===1?zone:zone==='left'?'right':'left';
- const accepted=supervisor.observe({source,zone,tMs:t,calibrated:d.calibrated===true,epoch:d.epoch},now);
- lastMessage={tMs:t,accepted,source,zone,rawZone,calibrated:d.calibrated===true,epoch:d.epoch,buildFingerprint:d.buildFingerprint};
+ if(d.source!==source||!Number.isFinite(t)||t<0||t>now+5||now-t>350||!['left','right','forward','closed','away','unknown'].includes(d.zone)){supervisor.invalidate();commission.reset();lastMessage=null;syncCommission(now);return;}
+ const previousSession=commission.session;
+ const verified=commission.observe({source,epoch:d.epoch,calibrationId:d.calibrationId,calibrated:d.calibrated,tMs:t,directionSuggestion:d.directionSuggestion},now);
+ if(commission.session!==previousSession||!verified)supervisor.invalidate();
+ const rawZone=d.zone,zone=commission.map(rawZone,now);
+ const accepted=verified&&supervisor.observe({source,zone,tMs:t,calibrated:true,epoch:commission.session},now);
+ lastMessage={tMs:t,accepted,source,zone,rawZone,calibrated:verified,epoch:d.epoch,calibrationId:verified?d.calibrationId:null,buildFingerprint:d.buildFingerprint};
+ syncCommission(now);
  lastResult={state:d.state,activeWarning:d.activeWarning};
 });
 function process(s,t){
@@ -129,8 +153,9 @@ function showWarning(a,s,t){
  setText('alertLevel',severityText[a.severity]||a.severity);setText('alertAction',a.action);
  setText('monitorMode',source==='synthetic'?'SYNTHETIC · NO CAMERA':source==='camera'?'LIVE CAMERA PROXY':'LOCAL VIDEO REPLAY');
  const fresh=lastMessage?.accepted&&t-lastMessage.tMs<=350&&t>=lastMessage.tMs-5, z=source==='synthetic'?$('gaze').value:fresh?lastMessage.zone:'unknown';
+ if(source!=='synthetic')syncCommission(t);
  const label=source==='synthetic'?'SYNTHETIC TEST':source==='camera'?'LIVE CAMERA PROXY':'LOCAL VIDEO REPLAY';
- setText('sourceStatus',label+' · gaze '+z+' · provisional 2 s / 200 ms policy'+(source!=='synthetic'&&Number($('orientation').value)===0?' · direction mapping not commissioned':'')+(source!=='synthetic'&&(location.origin==='null'||!window.isSecureContext)?' · use localhost launcher':''));
+ setText('sourceStatus',label+' · gaze '+z+' · provisional 2 s / 200 ms policy'+(source!=='synthetic'&&commission.mapping===0?' · direction mapping not commissioned':'')+(source!=='synthetic'&&(location.origin==='null'||!window.isSecureContext)?' · use localhost launcher':''));
  setText('rawGaze',source==='synthetic'?'Not using camera':fresh?(lastMessage.rawZone||'unknown')+' (image coordinates)':'Waiting for calibrated observation');
  const valid=source==='synthetic'?z!=='unknown':fresh&&z!=='unknown';
  $('gazeCard').dataset.ready=String(Boolean(!s.paused&&valid));
@@ -188,7 +213,7 @@ function render(s,a){
 function hud(s){$('start').disabled=!s.paused;$('pause').disabled=s.paused;$('left').disabled=s.paused||!!s.maneuver||s.speedKmh<=0||s.lane===0;$('right').disabled=s.paused||!!s.maneuver||s.speedKmh<=0||s.lane===2;$('cancel').disabled=!s.maneuver||s.maneuver.crossed;$('speed').textContent=Math.round(s.speedKmh)+' km/h';$('lane').textContent=(s.lane+1)+' / 3';$('indicator').textContent=s.indicator||'—';$('maneuver').textContent=s.maneuver?s.maneuver.direction+' '+Math.round(s.maneuver.progress*100)+'%':'—';setText('status',s.fault?'Paused: '+s.fault+'; resume explicitly.':s.paused?'Paused — stationary prototype.':'Running — simulated vehicle context.');const k=s.events.map(e=>e.id).join(',');if(k!==lastEvents){lastEvents=k;$('events').replaceChildren(...s.events.slice(-10).reverse().map(e=>{const li=document.createElement('li');li.textContent=e.type+' · '+(e.direction||'')+' · '+(e.simElapsedMs/1000).toFixed(2)+' s';return li;}));}}
 function frame(t){const now=performance.now();const s=sim.advance(now,{accelerate:keys.has('ArrowUp'),brake:keys.has('ArrowDown')});const alert=process(s,now);render(s,alert);showWarning(alert,s,now);if(t-lastHud>100||s.paused){hud(s);lastHud=t;}requestAnimationFrame(frame);}
 $('start').onclick=()=>{if(sim.paused){stopSound();soundPolicy.reset();supervisor.invalidate();syntheticLast=null;sim.resume(performance.now());if($('audio').checked)setText('audioStatus','Sound enabled — automatic warning tones ready.');}};$('pause').onclick=()=>{keys.clear();sim.pause();sendSpeed(sim.snapshot());};$('reset').onclick=()=>{keys.clear();sim.reset();stopSound();soundPolicy.reset();resetPerception();alertHistory.reset();audioEvents=[];audioSerial=0;processedCrossings.clear();sendSpeed(sim.snapshot());};$('left').onclick=()=>sim.request('left');$('right').onclick=()=>sim.request('right');$('cancel').onclick=()=>sim.cancel();
-$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({schema:'dms-simulator-context-2',...sim.snapshot(),perception:source,supervision:supervisor.snapshot(),latestDmsState:lastResult,perceptionBridge:lastMessage,alertTimeline:alertHistory.snapshot(),audioEvidence:{enabled:$('audio').checked,events:audioEvents.slice(),limitations:'Tone scheduling only; audibility not measured. Test sounds are not real alerts.'},policyStatus:'provisional_stationary_only'},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='dms-simulator-context.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({schema:'dms-simulator-context-2',...sim.snapshot(),perception:source,supervision:supervisor.snapshot(),latestDmsState:lastResult,perceptionBridge:lastMessage,directionCommissioning:commission.snapshot(),offlineChecks:offlineResults,alertTimeline:alertHistory.snapshot(),audioEvidence:{enabled:$('audio').checked,events:audioEvents.slice(),limitations:'Tone scheduling only; audibility not measured. Test sounds are not real alerts.'},policyStatus:'provisional_stationary_only'},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='dms-simulator-context.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 window.addEventListener('keydown',e=>{if(e.target instanceof HTMLElement&&['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&e.key!=='Escape')return;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Escape'].includes(e.key))return;e.preventDefault();keys.add(e.key);if(e.repeat)return;if(e.key==='ArrowLeft')sim.request('left');if(e.key==='ArrowRight')sim.request('right');if(e.key==='Escape'){keys.clear();sim.pause();sendSpeed(sim.snapshot());}});
 window.addEventListener('keyup',e=>keys.delete(e.key));window.addEventListener('blur',()=>{keys.clear();sim.pause();sendSpeed(sim.snapshot());});document.addEventListener('visibilitychange',()=>{if(document.hidden){keys.clear();sim.pause();sendSpeed(sim.snapshot());}});
 render(sim.snapshot());hud(sim.snapshot());audioControls();requestAnimationFrame(frame);

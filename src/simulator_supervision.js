@@ -4,6 +4,27 @@
 const WINDOW_MS=2000,DWELL_MS=200,MAX_GAP_MS=350,MAX_WARNINGS=128;
 const sources=new Set(['synthetic','camera','video']);
 const zones=new Set(['left','right','forward','closed','away','unknown']);
+// Bind operator-selected raw image direction to one fresh, calibrated camera or
+// replay session. A new calibration never inherits previous direction credit.
+class DirectionCommissioning{
+ constructor(){this.reset();}
+ reset(){this.session=null;this.mapping=0;this.suggestion=0;this.last=null;}
+ observe(o,now){
+  if(!o||!['camera','video'].includes(o.source)||o.calibrated!==true||
+    !Number.isSafeInteger(o.epoch)||o.epoch<0||!Number.isSafeInteger(o.calibrationId)||o.calibrationId<=0||
+    !Number.isFinite(o.tMs)||!Number.isFinite(now)||o.tMs>now+5||now-o.tMs>MAX_GAP_MS){
+   this.reset();return false;
+  }
+  const key=o.source+':'+o.epoch+':'+o.calibrationId;
+  if(this.session!==key){this.reset();this.session=key;}
+  else if(this.last!==null&&(o.tMs<=this.last||o.tMs-this.last>MAX_GAP_MS)){this.reset();return false;}
+  this.last=o.tMs;this.suggestion=[-1,1].includes(o.directionSuggestion)?o.directionSuggestion:0;return true;
+ }
+ fresh(now){return !!this.session&&Number.isFinite(now)&&this.last!==null&&now-this.last<=MAX_GAP_MS&&this.last<=now+5;}
+ select(mapping,now){if(!this.fresh(now)||![-1,0,1].includes(mapping))return false;this.mapping=mapping;return true;}
+ map(zone,now){if(!['left','right'].includes(zone))return zone;return !this.fresh(now)||!this.mapping?'away':this.mapping===1?zone:zone==='left'?'right':'left';}
+ snapshot(){return {session:this.session,mapping:this.mapping,suggestion:this.suggestion,lastMs:this.last,groundTruth:false};}
+}
 class LaneSupervisor{
  constructor(){this.reset('synthetic');}
  reset(source){if(!sources.has(source))throw Error('Invalid source');this.source=source;this.last=null;this.runStart=null;this.lastCheck={left:[],right:[]};this.events=[];this.seen=new Set();this.alert=null;this.offset=null;this.recovery=null;}
@@ -106,6 +127,24 @@ class AlertHistory{
  }
  snapshot(){return this.items.map(e=>({...e}));}
 }
-const api={LaneSupervisor,selectAlert,pausedAlert,presentation,soundPattern,SoundPolicy,AlertHistory,WINDOW_MS,DWELL_MS,MAX_GAP_MS};
+// Small local self-check for a single demonstrator run; not a replacement for CI
+// or independently labelled camera/audio validation.
+function runOfflineChecks(){
+ const feed=(sup,zone,from,to)=>{for(let t=from;t<=to;t+=20)sup.observe({source:'synthetic',zone,tMs:t,calibrated:true,epoch:1},t);};
+ const crossing=(sup,side,t)=>sup.crossing({id:'offline-check',maneuverId:'offline-check',type:'crossing',direction:side,tMs:t},t)?.type;
+ const scenario=(zone,side,interrupt=null)=>{const sup=new LaneSupervisor();feed(sup,zone,0,240);if(interrupt)feed(sup,interrupt,260,280);else feed(sup,'forward',260,280);return crossing(sup,side,280);};
+ const checks=[
+  ['Fresh correct-side evidence',()=>scenario('left','left')==='directional_check_observed'],
+  ['Wrong-side check rejected',()=>scenario('right','left')==='missed_directional_check'],
+  ['Unknown clears previous direction',()=>scenario('left','left','unknown')==='missed_directional_check'],
+  ['Eye closure clears previous direction',()=>scenario('left','left','closed')==='missed_directional_check'],
+  ['Expired directional check rejected',()=>{const sup=new LaneSupervisor();feed(sup,'left',0,240);feed(sup,'forward',260,2300);return crossing(sup,'left',2300)==='missed_directional_check';}],
+  ['Critical alert overrides lane warning',()=>selectAlert({state:'CRITICAL'},{direction:'left'},true).key==='CRITICAL'],
+  ['Paused or muted sound not scheduled',()=>soundPattern(pausedAlert(),.1)===null&&new SoundPolicy().next({key:'CRITICAL'},0,false,.1)===null],
+  ['New calibration clears mapping',()=>{const c=new DirectionCommissioning(),o={source:'camera',epoch:1,calibrationId:1,calibrated:true,tMs:10};c.observe(o,10);c.select(1,10);c.observe({...o,calibrationId:2,tMs:20},20);return c.map('left',20)==='away';}]
+ ];
+ return checks.map(([name,run])=>{try{return {name,passed:run()===true};}catch{return {name,passed:false};}});
+}
+const api={DirectionCommissioning,LaneSupervisor,selectAlert,pausedAlert,presentation,soundPattern,SoundPolicy,AlertHistory,runOfflineChecks,WINDOW_MS,DWELL_MS,MAX_GAP_MS};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMSSupervision=api;
 })(globalThis);

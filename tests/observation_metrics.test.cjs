@@ -74,3 +74,16 @@ test('guided sample history is bounded and exported defensively',()=>{
  const tr=new GuidedObservationTrial();for(let i=0;i<30;i++){tr.start('down');tr.cancel('operator_cancelled');}
  const s=tr.snapshot();assert.equal(s.records.length,12);s.records[0].durationsMs.away=999;assert.deepEqual(tr.snapshot().records[0].durationsMs,{});
 });
+
+test('mapping suggestion requires two opposite complete self-reported samples from current calibration',()=>{
+ const {suggestDirectionMapping}=require('../src/core.js');
+ const row=(target,raw,id=2,ms=2500)=>({target,calibrationId:id,status:'completed',observedMs:3000,durationsMs:{[raw]:ms,unknown:3000-ms}});
+ const good=[row('left','right'),row('right','left')];
+ assert.equal(suggestDirectionMapping(good,2),-1);
+ assert.equal(suggestDirectionMapping([row('left','left'),row('right','right')],2),1);
+ assert.equal(suggestDirectionMapping(good,3),0);
+ assert.equal(suggestDirectionMapping([good[0],row('right','right')],2),0);
+ assert.equal(suggestDirectionMapping([good[0],row('right','left',2,2399)],2),0);
+ assert.equal(suggestDirectionMapping([...good,{...good[0],status:'aborted'}],2),0);
+ assert.equal(suggestDirectionMapping([good[0],{...good[1],durationsMs:{left:3000,unknown:100}}],2),0);
+});

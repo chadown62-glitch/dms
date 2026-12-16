@@ -82,3 +82,29 @@ test('bounded alert timeline logs transitions including pause, source and crossi
  a.equal(log.snapshot().length,128);a.equal(log.snapshot().at(-1).id,1005);
  log.reset();a.deepEqual(log.snapshot(),[]);
 });
+
+test('commissioning is bound to the exact camera session and calibration',()=>{
+ const {DirectionCommissioning}=require('../src/simulator_supervision.js');
+ const c=new DirectionCommissioning(),o={source:'camera',epoch:4,calibrationId:2,calibrated:true,tMs:100,directionSuggestion:-1};
+ a.equal(c.select(1,100),false);
+ a.equal(c.observe(o,100),true);a.equal(c.map('left',100),'away');
+ a.equal(c.suggestion,-1);a.equal(c.select(-1,100),true);a.equal(c.map('left',100),'right');
+ a.equal(c.observe({...o,tMs:130},130),true);a.equal(c.map('right',130),'left');
+ a.equal(c.observe({...o,tMs:160,calibrationId:3},160),true);a.equal(c.mapping,0);a.equal(c.map('right',160),'away');
+ a.equal(c.select(1,160),true);a.equal(c.observe({...o,tMs:190,calibrationId:3,epoch:5},190),true);a.equal(c.mapping,0);
+ a.equal(c.select(-1,190),true);a.equal(c.observe({...o,tMs:220,calibrated:false},220),false);a.equal(c.session,null);
+});
+test('stale or malformed commissioning observation never permits directional credit',()=>{
+ const {DirectionCommissioning}=require('../src/simulator_supervision.js');
+ const o={source:'video',epoch:1,calibrationId:1,calibrated:true,tMs:100};
+ for(const bad of [{calibrationId:null},{epoch:-1},{source:'synthetic'},{calibrated:false},{tMs:1000}]){
+  const c=new DirectionCommissioning();c.observe(o,100);c.select(1,100);a.equal(c.observe({...o,tMs:150,...bad},150),false);a.equal(c.map('left',150),'away');
+ }
+ const c=new DirectionCommissioning();c.observe(o,100);c.select(1,100);
+ a.equal(c.map('left',451),'away');a.equal(c.select(-1,451),false);a.equal(c.observe({...o,tMs:501},501),false);a.equal(c.mapping,0);
+});
+
+test('all eight stationary offline checks execute and pass without hardware',()=>{
+ const {runOfflineChecks}=require('../src/simulator_supervision.js');
+ const rows=runOfflineChecks();a.equal(rows.length,8);a.ok(rows.every(r=>r.passed));a.equal(new Set(rows.map(r=>r.name)).size,8);
+});

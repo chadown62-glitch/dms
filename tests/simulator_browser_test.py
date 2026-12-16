@@ -26,6 +26,8 @@ with sync_playwright() as p:
     expect(page.locator("#status")).to_contain_text("Paused")
     expect(page.locator("#cameraLaunch")).to_be_visible()
     expect(page.locator("#audioTest")).to_be_disabled()
+    page.locator("#offlineChecks").click()
+    expect(page.locator("#offlineResult")).to_have_text("8 / 8 offline checks passed")
     expect(page.locator("#left")).to_be_disabled()
     expect(page.locator("#alertPanel")).to_have_attribute("data-severity","paused")
     assert page.locator("#warning").bounding_box()["y"] < 300
@@ -66,6 +68,7 @@ with sync_playwright() as p:
     assert data["source"]=="simulated_vehicle" and data["perception"]=="synthetic"
     assert sum(e["type"]=="crossing" for e in data["events"])==2
     assert data["paused"]
+    assert len(data["offlineChecks"])==8 and all(x["passed"] for x in data["offlineChecks"])
     phases=[(e["key"],e["stage"]) for e in data["alertTimeline"]]
     assert ("LANE_right","preview") in phases and ("LANE_right","crossed") in phases, phases
     assert data["alertTimeline"][-1]["key"]=="PAUSED"
@@ -89,7 +92,7 @@ with sync_playwright() as p:
     expect(page.locator("#warning")).to_contain_text("RIGHT check not verified")
     # Same-origin bridge contract exercised using injected fixture messages, NOT a camera.
     page.locator("#reset").click()
-    page.locator("#orientation").select_option("1")
+    expect(page.locator("#orientation")).to_be_disabled()
     page.locator("#start").click()
     frame=page.frame_locator("#dmsFrame")
     expect(frame.locator("#state")).to_be_visible()
@@ -101,12 +104,17 @@ with sync_playwright() as p:
     page.screenshot(path="artifacts/simulator-camera-layout.png",full_page=True)
     assert frame.locator("#live").bounding_box()["y"] < 700, frame.locator("#live").bounding_box()
     expect(page.locator("#cameraHelp")).to_contain_text("Start camera")
-    def injection(zone, calibrated=True, offset=0, source="camera", epoch=99):
+    def injection(zone, calibrated=True, offset=0, source="camera", epoch=99, calibration_id=1, suggestion=0):
         frame.locator("body").evaluate("""(el,o)=>{const parent=window.parent;parent.postMessage({
-          type:'dms-perception-v1',source:o.source,epoch:o.epoch,zone:o.zone,calibrated:o.calibrated,
+          type:'dms-perception-v1',source:o.source,epoch:o.epoch,zone:o.zone,calibrated:o.calibrated,calibrationId:o.calibration_id,directionSuggestion:o.suggestion,
           tEpochMs:parent.performance.timeOrigin+parent.performance.now()+o.offset,
           state:o.zone==='unknown'?'UNKNOWN':'MONITORING',activeWarning:null,buildFingerprint:'bridge-test-fixture'
-        },location.origin)}""",dict(zone=zone,calibrated=calibrated,offset=offset,source=source,epoch=epoch))
+        },location.origin)}""",dict(zone=zone,calibrated=calibrated,offset=offset,source=source,epoch=epoch,calibration_id=calibration_id,suggestion=suggestion))
+    injection("forward",suggestion=1)
+    page.clock.run_for(50)
+    expect(page.locator("#applyMapping")).to_be_enabled()
+    page.locator("#applyMapping").click()
+    expect(page.locator("#orientation")).to_have_value("1")
     for _ in range(7):
         injection("left")
         page.clock.run_for(50)
@@ -122,6 +130,18 @@ with sync_playwright() as p:
     assert bridge_data["perception"]=="camera"
     assert bridge_data["supervision"]["events"][0]["type"]=="directional_check_observed",bridge_data
     assert bridge_data["perceptionBridge"]["buildFingerprint"]=="bridge-test-fixture"
+    # New calibration and loss invalidate mapping; no inherited directional credit.
+    injection("right",calibration_id=2,suggestion=-1)
+    page.clock.run_for(50)
+    expect(page.locator("#orientation")).to_have_value("0")
+    expect(page.locator("#sourceStatus")).to_contain_text("gaze away")
+    expect(page.locator("#applyMapping")).to_be_enabled()
+    page.locator("#applyMapping").click()
+    expect(page.locator("#orientation")).to_have_value("-1")
+    injection("right",calibrated=False,calibration_id=2)
+    page.clock.run_for(50)
+    expect(page.locator("#orientation")).to_have_value("0")
+    expect(page.locator("#orientation")).to_be_disabled()
     injection("right",offset=-1000)
     page.clock.run_for(50)
     expect(page.locator("#warning")).to_contain_text("UNAVAILABLE")

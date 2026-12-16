@@ -250,15 +250,15 @@ const TRIAL_TARGETS=['forward','left','right','down','closed'];
 const TRIAL_ZONES=['forward','left','right','away','closed','unknown'];
 class GuidedObservationTrial {
  constructor(){this.active=null;this.records=[];}
- start(target){
+ start(target,calibrationId=null){
   if(this.active||!TRIAL_TARGETS.includes(target))return false;
-  this.active={target,first:null,last:null,previous:null,durationsMs:{},reasonDurationMs:{},observedMs:0};
+  this.active={target,calibrationId,first:null,last:null,previous:null,durationsMs:{},reasonDurationMs:{},observedMs:0};
   return true;
  }
  finish(status,reason=null){
   if(!this.active)return false;
   const a=this.active;
-  this.records.push({target:a.target,status,reason,observedMs:a.observedMs,durationsMs:{...a.durationsMs},reasonDurationMs:{...a.reasonDurationMs}});
+  this.records.push({target:a.target,calibrationId:a.calibrationId,status,reason,observedMs:a.observedMs,durationsMs:{...a.durationsMs},reasonDurationMs:{...a.reasonDurationMs}});
   this.records=this.records.slice(-12);this.active=null;return true;
  }
  cancel(reason='operator_cancelled'){return this.finish('aborted',reason);}
@@ -277,7 +277,21 @@ class GuidedObservationTrial {
   if(t-a.first>=4000)this.finish('completed');
   return true;
  }
- snapshot(){const a=this.active;return {schema:'guided-observation-1',groundTruth:false,orientation:'raw camera image direction, not mapped driver direction',settlingMs:1000,sampleMs:3000,active:a?{target:a.target,elapsedMs:a.first===null?0:a.last-a.first,observedMs:a.observedMs}:null,records:this.records.map(r=>({...r,durationsMs:{...r.durationsMs},reasonDurationMs:{...r.reasonDurationMs}}))};}
+ snapshot(){const a=this.active;return {schema:'guided-observation-1',groundTruth:false,orientation:'raw camera image direction, not mapped driver direction',settlingMs:1000,sampleMs:3000,active:a?{target:a.target,calibrationId:a.calibrationId,elapsedMs:a.first===null?0:a.last-a.first,observedMs:a.observedMs}:null,records:this.records.map(r=>({...r,durationsMs:{...r.durationsMs},reasonDurationMs:{...r.reasonDurationMs}}))};}
+}
+// Only a candidate image orientation, based on self-reported stationary samples.
+// No automatic mapping or independent accuracy claim.
+function suggestDirectionMapping(records,calibrationId){
+ if(!Array.isArray(records)||!Number.isSafeInteger(calibrationId)||calibrationId<=0)return 0;
+ const dominant=target=>{
+  const r=records.findLast(x=>x.target===target&&x.calibrationId===calibrationId);
+  if(!r||r.status!=='completed'||r.observedMs!==3000)return null;
+  const d=r.durationsMs||{},total=Object.values(d).reduce((a,b)=>a+b,0);
+  if(total!==3000||Object.values(d).some(x=>!Number.isFinite(x)||x<0))return null;
+  return d.left>=2400?'left':d.right>=2400?'right':null;
+ };
+ const l=dominant('left'),r=dominant('right');
+ return !l||!r||l===r?0:l==='left'?1:-1;
 }
 class ObservationMetrics {
  constructor(){this.frames=0;this.reasons={};this.observations={};this.durationMs={};this.reasonDurationMs={};this.qualityDetails={};this.detailDurationMs={};this.calibratedMs=0;this.calibratedUnknownMs=0;this.uncalibratedMs=0;this.interruptions={};this.unobservedGapMs=0;this.last=null;this.previous=null;}
@@ -372,5 +386,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,directionalProxy,observationReason,observationDetail,GuidedObservationTrial,ObservationMetrics,processingFresh,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,directionalProxy,observationReason,observationDetail,GuidedObservationTrial,suggestDirectionMapping,ObservationMetrics,processingFresh,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);
