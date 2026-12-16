@@ -28,3 +28,10 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python -m playwright install --with-deps chromium
       - run: python tests/simulator_browser_test.py
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator-warning-preview
+          path: artifacts/simulator-warning-preview.png
+          if-no-files-found: warn

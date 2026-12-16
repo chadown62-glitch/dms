@@ -28,3 +28,10 @@ Existing baseline gates, approved real speed source, independently labelled reco
 4. Choose Live camera, consent to download, select camera, start, forward calibrate. Establish raw direction mapping with observed left and right head/gaze movement before testing.
 5. Collect independent event labels for both sides, correct/missed/wrong/stale/unknown and closures. Record host, camera, codec/clock, FPS and callback p95, false warnings/hour, availability and event metrics.
 6. Stop or disconnect camera and confirm no valid directional check; respect explicit consent and keep any raw recordings private. Export logs and inspect source and event IDs. No public-road use.
+
+## Exact-code candidate ddc4f52 — CI and disposition
+- GitHub simulator run 49745214175: deterministic and Chromium PASS, including injected same-origin camera fixture.
+- DMS verification run 49745214172: Ubuntu, macOS, Windows, browser and mutation verification PASS.
+- Evidence review 49745214062, labelled evaluation 49745214171, pipeline metrics 49745214169 and stage documentation 49745214026: PASS.
+- Real inference bench 49745214167: backend comparison failed in experimental AUTO/GPU (2/3 static portrait controls; median 3.57 FPS and 228.85 ms p95 on successful controls); CPU passed 3/3 controls (median 14.78 FPS, 38.9 ms callback p95). Do not represent the partial report as a target-camera benchmark, full CI pass or approved requirement. Keep CPU as reference and retain this failure.
+- SCRUM-113 (controls) and SCRUM-117 (dashboard software) moved to Done with exact-code simulator CI evidence. Draft R25–R29, physical TC-30 and remaining acceptance gates remain open.
