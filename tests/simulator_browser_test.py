@@ -188,15 +188,20 @@ with sync_playwright() as p:
     page.locator("#start").click()
     page.locator("#scene").focus()
     page.keyboard.down("ArrowUp")
-    page.clock.run_for(45000)
+    page.clock.run_for(30000)
+    # Wait specifically for the visible train-pass phase, rather than taking a late airborne screenshot.
+    for _ in range(450):
+        if "Passing the simulated train" in page.locator("#status").inner_text():
+            break
+        page.clock.run_for(100)
     expect(page.locator("#speed")).to_have_text("500 / 500 km/h")
     expect(page.locator("#viewToggle")).to_have_attribute("aria-pressed","true")
-    expect(page.locator("#status")).to_contain_text("simulation")
+    expect(page.locator("#status")).to_contain_text("Passing the simulated train")
     with page.expect_download() as stunt_start:
         page.locator("#export").click()
     stunt_data=json.loads(Path(stunt_start.value.path()).read_text())
     assert stunt_data["speedKmh"]==500
-    assert stunt_data["stuntSequence"]["phase"] in ("train_approach","train_overtake","drift","wings_deploy","takeoff","airborne"),stunt_data["stuntSequence"]
+    assert stunt_data["stuntSequence"]["phase"]=="train_overtake",stunt_data["stuntSequence"]
     assert sum(e["type"]=="stunt_sequence_started" for e in stunt_data["events"])==1
     assert sum(e["type"]=="train_overtaken" for e in stunt_data["events"])==1
     page.screenshot(path="artifacts/simulator-third-person-train.png",full_page=True)
