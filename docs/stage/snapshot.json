@@ -1,7 +1,7 @@
 {
   "schema": "dms-stage-tracker-1",
   "asOf": "2026-12-16",
-  "sourceCommit": "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d",
+  "sourceCommit": "11d8788004c56281d36a9179e4d70ac90746fd23",
   "sheets": [
     {
       "name": "Lifecycle Trace",
@@ -68,7 +68,7 @@
           "SCRUM-41; SCRUM-45",
           "TC-01 / SCRUM-73 (Terminé); TC-18 / SCRUM-90 (En cours); TC-23 / SCRUM-102 (Terminé)",
           "tests/browser_test.py; tests/recorded_video_test.py; tests/demo_browser_test.py; docs/CAMERA_BENCH_PROTOCOL.md; docs/CAMERA_CONNECTION_RECORD.md; tools/real_video_bench.py; tests/camera_preflight_test.py",
-          "EV-001; EV-RC1-CI; EV-RC1-LAB; EV-MAC-SMOKE; EV-MAC-RC1-06; EV-OPEN",
+          "EV-001; EV-RC1-CI; EV-RC1-LAB; EV-MAC-SMOKE; EV-MAC-RC1-06; EV-MAC-RC1-07; EV-OPEN",
           "G1 G2 G3",
           "Integration / bench operator",
           "Approbation non établie; Full RGB compatibility and approved source timing open",
@@ -160,7 +160,7 @@
           "SCRUM-41; SCRUM-42",
           "TC-05 / SCRUM-77 (Terminé)",
           "tests/core.test.cjs; tests/geometry_stress.test.cjs; tests/vision_adapter_test.py; tests/face_continuity.test.cjs",
-          "EV-001; EV-RC1-CI; EV-RC1-LAB; EV-LAB-480; EV-MAC-SMOKE; EV-MAC-RC1-06; EV-OPEN",
+          "EV-001; EV-RC1-CI; EV-RC1-LAB; EV-LAB-480; EV-MAC-SMOKE; EV-MAC-RC1-06; EV-MAC-RC1-07; EV-TRACK-DIAG; EV-OPEN",
           "G1 G2 G3",
           "Fault IVV",
           "Approbation non établie; Fault-policy review; real ambiguity and false-forward checks",
@@ -229,7 +229,7 @@
           "SCRUM-41; SCRUM-45",
           "TC-08 / SCRUM-80 (Terminé); TC-21 / SCRUM-93 (En cours)",
           "tests/calibration_window.test.cjs; tests/geometry_stress.test.cjs; tests/vision_adapter_test.py; docs/CALIBRATION_COMMISSIONING.md; docs/CAMERA_BENCH_PROTOCOL.md; tools/real_video_bench.py",
-          "EV-001; EV-RC1-CI; EV-RC1-LAB; EV-LAB-480; EV-MAC-SMOKE; EV-MAC-RC1-06; EV-OPEN",
+          "EV-001; EV-RC1-CI; EV-RC1-LAB; EV-LAB-480; EV-MAC-SMOKE; EV-MAC-RC1-06; EV-MAC-RC1-07; EV-TRACK-DIAG; EV-OPEN",
           "G1 G2 G3 G4",
           "Perception IVV / bench operator",
           "Approbation non établie; Wrong-reference, eyewear, seating and independent calibration checks",
@@ -275,7 +275,7 @@
           "SCRUM-41",
           "TC-10 / SCRUM-82 (Terminé)",
           "tests/browser_test.py; tests/demo_browser_test.py; tests/speed_browser_test.py; tools/decision_log.test.cjs",
-          "EV-001; EV-RC1-CI; EV-OPEN",
+          "EV-001; EV-RC1-CI; EV-TRACK-DIAG; EV-OPEN",
           "G1 G2 G5",
           "HMI IVV",
           "Approbation non établie; Target HMI usability and release approval",
@@ -298,7 +298,7 @@
           "SCRUM-43; SCRUM-45",
           "TC-11 / SCRUM-83 (En cours)",
           "tests/pipeline_metrics.test.cjs; tools/compare_backends.py; tools/compare_input_profiles.py; docs/PERFORMANCE_COMMISSIONING.md",
-          "EV-001; EV-RC1-CI; EV-RC1-LAB; EV-LAB-480; EV-MAC-RC1-06; EV-OPEN",
+          "EV-001; EV-RC1-CI; EV-RC1-LAB; EV-LAB-480; EV-MAC-RC1-06; EV-MAC-RC1-07; EV-TRACK-DIAG; EV-OPEN",
           "G1 G2 G3",
           "Bench performance IVV",
           "Approbation non établie; Physical throughput and capture-to-result benchmark; proposed target not met in #6",
@@ -321,7 +321,7 @@
           "SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54",
           "TC-12 / SCRUM-84 (À faire)",
           "tools/labelled_review.cjs; tools/score_video_trace.cjs; tools/correlation_gate.cjs; docs/LABELLED_EVALUATION.md; docs/PHYSICAL_CORRELATION_GATE.md",
-          "EV-001; EV-RC1-CI; EV-RC1-LAB; EV-LAB-480; EV-MAC-RC1-06; EV-OPEN",
+          "EV-001; EV-RC1-CI; EV-RC1-LAB; EV-LAB-480; EV-MAC-RC1-06; EV-MAC-RC1-07; EV-TRACK-DIAG; EV-OPEN",
           "G1 G2 G3 G4",
           "Independent perception IVV",
           "Approbation non établie; Authorized independent held-out dataset and physical/replay correlation",
@@ -482,7 +482,7 @@
           "SCRUM-55",
           "No formal TC — proposal",
           "",
-          "EV-OPEN",
+          "EV-TRACK-DIAG; EV-OPEN",
           "G1 G4",
           "Superviseur (revue proposée)",
           "Proposition, non approuvée; Define gaze zones and independent labels; proposal only",
@@ -597,7 +597,7 @@
           "SCRUM-55",
           "No formal TC — proposal",
           "",
-          "EV-MAC-RC1-06; EV-OPEN",
+          "EV-MAC-RC1-06; EV-MAC-RC1-07; EV-OPEN",
           "G1 G3",
           "Superviseur (revue proposée)",
           "Proposition, non approuvée; Qualify exact host, camera, firmware, timing and supported modes",
@@ -755,7 +755,7 @@
           "SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-106",
           "",
           "Shared lifecycle support",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           ".github/pull_request_template.md",
@@ -766,7 +766,7 @@
           "SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-106",
           "",
           "Shared lifecycle support",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           ".github/workflows/evidence-review.yml",
@@ -777,7 +777,7 @@
           "SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Verification automation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           ".github/workflows/labelled-evaluation.yml",
@@ -788,7 +788,7 @@
           "SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Verification automation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           ".github/workflows/pipeline-metrics.yml",
@@ -799,7 +799,7 @@
           "SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Verification automation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           ".github/workflows/real-inference-bench.yml",
@@ -810,7 +810,7 @@
           "SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Verification automation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           ".github/workflows/simulator.yml",
@@ -821,7 +821,7 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "TC-24; TC-25",
           "Foundation-stage evidence only: native Node and Chromium PASS; physical endurance and camera synchronization open; actual 3D geometry was not present at foundation stage",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           ".github/workflows/stage-documentation.yml",
@@ -832,7 +832,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           ".github/workflows/verification.yml",
@@ -843,7 +843,7 @@
           "SCRUM-41; SCRUM-42",
           "",
           "Shared software verification",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           ".gitignore",
@@ -854,7 +854,7 @@
           "SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-106",
           "",
           "Shared lifecycle support",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "DMS.html",
@@ -865,7 +865,7 @@
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "Launch_DMS.command",
@@ -876,7 +876,7 @@
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "Launch_Simulator.command",
@@ -887,7 +887,7 @@
           "SCRUM-112; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133",
           "",
           "Implemented preview; deterministic local evidence, independent physical validation pending",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "README.md",
@@ -898,7 +898,7 @@
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "Simulator.html",
@@ -909,7 +909,7 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "",
           "Foundation-stage evidence only: native Node and Chromium PASS; physical endurance and camera synchronization open; actual 3D geometry was not present at foundation stage",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "build.py",
@@ -920,7 +920,7 @@
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/ARCHITECTURE_SCOPE.md",
@@ -931,7 +931,7 @@
           "SCRUM-5; SCRUM-15; SCRUM-16; SCRUM-17",
           "TC-17",
           "Design / proposed allocation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/ASPICE_REQUIREMENTS_PLAN.md",
@@ -942,7 +942,7 @@
           "SCRUM-5; SCRUM-13; SCRUM-14; SCRUM-55",
           "",
           "Source / review",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/CALIBRATION_COMMISSIONING.md",
@@ -953,7 +953,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-45; SCRUM-51; SCRUM-52; SCRUM-83; SCRUM-90; SCRUM-91; SCRUM-92; SCRUM-93; SCRUM-103",
           "TC-21",
           "Protocol / operator evidence; incomplete validation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/CAMERA_BENCH_PROTOCOL.md",
@@ -964,7 +964,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-45; SCRUM-51; SCRUM-52; SCRUM-83; SCRUM-90; SCRUM-91; SCRUM-92; SCRUM-93; SCRUM-103",
           "TC-18; TC-19; TC-20; TC-21; TC-17",
           "Protocol / operator evidence; incomplete validation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/CAMERA_CONNECTION_RECORD.md",
@@ -975,7 +975,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-45; SCRUM-51; SCRUM-52; SCRUM-83; SCRUM-90; SCRUM-91; SCRUM-92; SCRUM-93; SCRUM-103",
           "TC-18",
           "Protocol / operator evidence; incomplete validation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/DECISION_LOG.md",
@@ -986,7 +986,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/DEEP_REGRESSION_AUDIT.md",
@@ -997,7 +997,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-41; SCRUM-42; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-80; SCRUM-93",
           "",
           "Automated verification; proposals not qualified",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/FACE_CONTINUITY.md",
@@ -1008,7 +1008,7 @@
           "SCRUM-16; SCRUM-21; SCRUM-22; SCRUM-30; SCRUM-31; SCRUM-32",
           "",
           "Review; not approval",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/GEOMETRY_STRESS_TESTS.md",
@@ -1019,7 +1019,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-41; SCRUM-42; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-80; SCRUM-93",
           "",
           "Automated verification; proposals not qualified",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/INDEPENDENT_EVIDENCE_REVIEW.md",
@@ -1030,7 +1030,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/INTERNSHIP_DEMO.md",
@@ -1041,7 +1041,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-45; SCRUM-51; SCRUM-52; SCRUM-83; SCRUM-90; SCRUM-91; SCRUM-92; SCRUM-93; SCRUM-103",
           "",
           "Protocol / operator evidence; incomplete validation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/LABELLED_EVALUATION.md",
@@ -1052,7 +1052,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "TC-12",
           "Evaluation tooling; independent data missing",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/LIFECYCLE_TRACEABILITY.md",
@@ -1063,7 +1063,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/MAC_LAUNCH.md",
@@ -1074,7 +1074,7 @@
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/MAC_PHYSICAL_SMOKE_2026-12-15.md",
@@ -1085,7 +1085,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-45; SCRUM-51; SCRUM-52; SCRUM-83; SCRUM-90; SCRUM-91; SCRUM-92; SCRUM-93; SCRUM-103",
           "",
           "Protocol / operator evidence; incomplete validation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/OBSERVATION_QUALITY.md",
@@ -1096,7 +1096,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/PERFORMANCE_COMMISSIONING.md",
@@ -1107,7 +1107,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "TC-11",
           "Tooling, not target qualification",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/PHYSICAL_CORRELATION_GATE.md",
@@ -1118,7 +1118,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "TC-12",
           "Evaluation tooling; independent data missing",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/PRIVACY_DEPENDENCY_REVIEW.md",
@@ -1129,7 +1129,7 @@
           "SCRUM-46; SCRUM-47; SCRUM-81; SCRUM-94",
           "TC-22",
           "Review; approval open",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/PROPOSED_GAPS_REVIEW.md",
@@ -1140,7 +1140,7 @@
           "SCRUM-5; SCRUM-13; SCRUM-14; SCRUM-55",
           "",
           "Source / review",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/RC1_CLOSURE_DOSSIER.md",
@@ -1151,7 +1151,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/RC1_FAULT_POLICY_REVIEW.md",
@@ -1162,7 +1162,7 @@
           "SCRUM-16; SCRUM-21; SCRUM-22; SCRUM-30; SCRUM-31; SCRUM-32",
           "",
           "Review; not approval",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/REAL_INFERENCE_BENCH.md",
@@ -1173,7 +1173,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/RELEASE_CANDIDATE.md",
@@ -1184,7 +1184,7 @@
           "SCRUM-48; SCRUM-49; SCRUM-50",
           "",
           "Build/delivery scope; not proof",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/REQUIREMENTS.md",
@@ -1195,7 +1195,7 @@
           "SCRUM-5; SCRUM-13; SCRUM-14; SCRUM-55",
           "",
           "Source / review",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/SAFARI_CAMERA_CLOCK.md",
@@ -1206,7 +1206,7 @@
           "SCRUM-16; SCRUM-21; SCRUM-22; SCRUM-30; SCRUM-31; SCRUM-32",
           "",
           "Review; not approval",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/SIMULATOR_EXTENSION_PLAN.md",
@@ -1217,7 +1217,7 @@
           "SCRUM-107; SCRUM-108; SCRUM-109; SCRUM-110; SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-122; SCRUM-123; SCRUM-124; SCRUM-125; SCRUM-126; SCRUM-127; SCRUM-128; SCRUM-129; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133; SCRUM-134",
           "TC-24; TC-25; TC-26; TC-27; TC-28; TC-29; TC-30",
           "Shared planning only; not implementation or execution evidence",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/SIMULATOR_FOUNDATION.md",
@@ -1228,7 +1228,7 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "",
           "Foundation-stage evidence only: native Node and Chromium PASS; physical endurance and camera synchronization open; actual 3D geometry was not present at foundation stage",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/SIMULATOR_INTEGRATION.md",
@@ -1239,7 +1239,7 @@
           "SCRUM-112; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133",
           "",
           "Implemented preview; deterministic local evidence, independent physical validation pending",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/TRACEABILITY.md",
@@ -1250,7 +1250,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/TRACKING_RELIABILITY_ITERATIONS.md",
@@ -1261,7 +1261,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/VERIFICATION_REVIEW_2026-12-14.md",
@@ -1272,7 +1272,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/stage/ARCHITECTURE.md",
@@ -1283,7 +1283,7 @@
           "SCRUM-5; SCRUM-15; SCRUM-16; SCRUM-17",
           "",
           "Design / proposed allocation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/stage/DMS_Suivi_Stage.xlsx",
@@ -1294,7 +1294,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/stage/README.md",
@@ -1305,7 +1305,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/stage/TRACEABILITE.md",
@@ -1316,7 +1316,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/stage/UML.md",
@@ -1327,7 +1327,7 @@
           "SCRUM-5; SCRUM-15; SCRUM-16; SCRUM-17",
           "",
           "Design / proposed allocation",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/stage/VERIFICATION_RESPONSIBILITIES.md",
@@ -1338,7 +1338,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/stage/lifecycle.cjs",
@@ -1349,7 +1349,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/stage/regenerate.cjs",
@@ -1360,7 +1360,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/stage/snapshot.json",
@@ -1371,7 +1371,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "docs/stage/tracker.test.cjs",
@@ -1382,7 +1382,7 @@
           "SCRUM-5; SCRUM-14; SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-55; SCRUM-106",
           "",
           "Shared lifecycle work product",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "requirements-dev.txt",
@@ -1393,7 +1393,7 @@
           "SCRUM-17; SCRUM-48; SCRUM-49; SCRUM-106",
           "",
           "Shared lifecycle support",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "src/app.js",
@@ -1404,7 +1404,7 @@
           "SCRUM-18; SCRUM-19; SCRUM-20; SCRUM-21; SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-30; SCRUM-32; SCRUM-37; SCRUM-38; SCRUM-39; SCRUM-40; SCRUM-43; SCRUM-46; SCRUM-47",
           "",
           "Source container; requirement-specific units in master; R17 absent",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "src/core.js",
@@ -1415,7 +1415,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-25; SCRUM-26; SCRUM-28; SCRUM-29; SCRUM-30; SCRUM-31; SCRUM-32; SCRUM-33; SCRUM-34; SCRUM-35; SCRUM-43; SCRUM-44",
           "",
           "Source container; requirement-specific units in master; R17 absent",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "src/simulator_core.js",
@@ -1426,7 +1426,7 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "",
           "Foundation-stage evidence only: native Node and Chromium PASS; physical endurance and camera synchronization open; actual 3D geometry was not present at foundation stage",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "src/simulator_supervision.js",
@@ -1437,7 +1437,7 @@
           "SCRUM-112; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133",
           "",
           "Implemented preview; deterministic local evidence, independent physical validation pending",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "src/simulator_ui.js",
@@ -1448,7 +1448,7 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "",
           "Foundation-stage evidence only: native Node and Chromium PASS; physical endurance and camera synchronization open; actual 3D geometry was not present at foundation stage",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "src/simulator_vehicle.js",
@@ -1459,7 +1459,7 @@
           "SCRUM-112; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133",
           "",
           "Implemented preview; deterministic local evidence, independent physical validation pending",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "src/template.html",
@@ -1470,7 +1470,7 @@
           "SCRUM-10; SCRUM-37; SCRUM-38; SCRUM-39; SCRUM-40; SCRUM-104",
           "",
           "Visual only for R22",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/browser_test.py",
@@ -1481,7 +1481,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-01; TC-09; TC-22; TC-10",
           "Integration; model mocked where documented",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/calibration_window.test.cjs",
@@ -1492,7 +1492,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-41; SCRUM-42; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-80; SCRUM-93",
           "TC-08; TC-21",
           "Automated verification; proposals not qualified",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/camera_preflight_test.py",
@@ -1503,7 +1503,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-23; TC-09",
           "Integration; model mocked where documented",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/core.test.cjs",
@@ -1514,7 +1514,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-74; SCRUM-75; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-85; SCRUM-86; SCRUM-87",
           "TC-02; TC-03; TC-04; TC-05; TC-06; TC-07",
           "Software verification",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/demo_browser_test.py",
@@ -1525,7 +1525,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-01; TC-10",
           "Integration; model mocked where documented",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/face_continuity.test.cjs",
@@ -1536,7 +1536,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-41; SCRUM-42; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-80; SCRUM-93",
           "TC-05; TC-06",
           "Automated verification; proposals not qualified",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/geometry_stress.test.cjs",
@@ -1547,7 +1547,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-26; SCRUM-41; SCRUM-42; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-80; SCRUM-93",
           "TC-04; TC-19; TC-05; TC-08",
           "Automated verification; proposals not qualified",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/mutation_test.py",
@@ -1558,7 +1558,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-74; SCRUM-75; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-85; SCRUM-86; SCRUM-87",
           "",
           "Software verification",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/observation_metrics.test.cjs",
@@ -1569,7 +1569,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Tooling, not target qualification",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/pipeline_metrics.test.cjs",
@@ -1580,7 +1580,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "TC-11",
           "Tooling, not target qualification",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/recorded_video_test.py",
@@ -1591,7 +1591,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-01",
           "Integration; model mocked where documented",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/simulator_browser_test.py",
@@ -1602,7 +1602,7 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "TC-24; TC-25",
           "Foundation-stage evidence only: native Node and Chromium PASS; physical endurance and camera synchronization open; actual 3D geometry was not present at foundation stage",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/simulator_core.test.cjs",
@@ -1613,7 +1613,7 @@
           "SCRUM-111; SCRUM-112; SCRUM-113; SCRUM-114; SCRUM-128; SCRUM-129",
           "TC-24; TC-25",
           "Foundation-stage evidence only: native Node and Chromium PASS; physical endurance and camera synchronization open; actual 3D geometry was not present at foundation stage",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/simulator_supervision.test.cjs",
@@ -1624,7 +1624,7 @@
           "SCRUM-112; SCRUM-115; SCRUM-116; SCRUM-117; SCRUM-118; SCRUM-119; SCRUM-120; SCRUM-121; SCRUM-130; SCRUM-131; SCRUM-132; SCRUM-133",
           "",
           "Implemented preview; deterministic local evidence, independent physical validation pending",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/speed.test.cjs",
@@ -1635,7 +1635,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-74; SCRUM-75; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-85; SCRUM-86; SCRUM-87",
           "TC-02; TC-03; TC-13; TC-14; TC-15",
           "Software verification",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/speed_browser_test.py",
@@ -1646,7 +1646,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-10; TC-15; TC-16",
           "Integration; model mocked where documented",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tests/vision_adapter_test.py",
@@ -1657,7 +1657,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-05; TC-06; TC-20; TC-07; TC-08; TC-09",
           "Integration; model mocked where documented",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/check_multiface_control.cjs",
@@ -1668,7 +1668,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/check_multiface_control.test.cjs",
@@ -1679,7 +1679,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/check_occlusion_control.cjs",
@@ -1690,7 +1690,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "TC-20",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/compare_backends.py",
@@ -1701,7 +1701,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "TC-11",
           "Tooling, not target qualification",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/compare_input_profiles.py",
@@ -1712,7 +1712,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "TC-11",
           "Tooling, not target qualification",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/compare_input_profiles_test.py",
@@ -1723,7 +1723,7 @@
           "SCRUM-22; SCRUM-43; SCRUM-44; SCRUM-83; SCRUM-84",
           "",
           "Tooling, not target qualification",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/compare_profile_stress.cjs",
@@ -1734,7 +1734,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/compare_profile_stress.test.cjs",
@@ -1745,7 +1745,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/correlation_gate.cjs",
@@ -1756,7 +1756,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "TC-12",
           "Evaluation tooling; independent data missing",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/correlation_gate.test.cjs",
@@ -1767,7 +1767,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "",
           "Evaluation tooling; independent data missing",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/decision_log.test.cjs",
@@ -1778,7 +1778,7 @@
           "SCRUM-41; SCRUM-42; SCRUM-73; SCRUM-76; SCRUM-77; SCRUM-78; SCRUM-79; SCRUM-80; SCRUM-81; SCRUM-82; SCRUM-85; SCRUM-86; SCRUM-87; SCRUM-88; SCRUM-102",
           "TC-10; TC-16",
           "Integration; model mocked where documented",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/evidence_review.cjs",
@@ -1789,7 +1789,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/evidence_review.test.cjs",
@@ -1800,7 +1800,7 @@
           "SCRUM-41; SCRUM-44; SCRUM-45; SCRUM-105; SCRUM-106",
           "",
           "Evidence tooling / review",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/generate_multiface_control.py",
@@ -1811,7 +1811,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/generate_portrait_control.py",
@@ -1822,7 +1822,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/generate_portrait_stress.py",
@@ -1833,7 +1833,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/labelled_review.cjs",
@@ -1844,7 +1844,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "TC-12",
           "Evaluation tooling; independent data missing",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/labelled_review.example.json",
@@ -1855,7 +1855,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "",
           "Evaluation tooling; independent data missing",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/labelled_review.test.cjs",
@@ -1866,7 +1866,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "",
           "Evaluation tooling; independent data missing",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/real_video_bench.py",
@@ -1877,7 +1877,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "TC-18; TC-21",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/real_video_bench_test.py",
@@ -1888,7 +1888,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/score_video_trace.cjs",
@@ -1899,7 +1899,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "TC-12",
           "Evaluation tooling; independent data missing",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/score_video_trace.test.cjs",
@@ -1910,7 +1910,7 @@
           "SCRUM-44; SCRUM-53; SCRUM-54; SCRUM-84; SCRUM-105",
           "",
           "Evaluation tooling; independent data missing",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/summarize_portrait_stress.cjs",
@@ -1921,7 +1921,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ],
         [
           "tools/summarize_portrait_stress.test.cjs",
@@ -1932,7 +1932,7 @@
           "SCRUM-22; SCRUM-24; SCRUM-43; SCRUM-44; SCRUM-45; SCRUM-53; SCRUM-54; SCRUM-83; SCRUM-84; SCRUM-90; SCRUM-93",
           "",
           "Controlled synthetic stimulus / actual inference",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker"
+          "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker"
         ]
       ]
     },
@@ -2247,7 +2247,7 @@
           "R04; R08",
           "",
           "docs/DEEP_REGRESSION_AUDIT.md; docs/FACE_CONTINUITY.md; docs/GEOMETRY_STRESS_TESTS.md; docs/PERFORMANCE_COMMISSIONING.md; docs/RC1_FAULT_POLICY_REVIEW.md; docs/REAL_INFERENCE_BENCH.md; docs/SAFARI_CAMERA_CLOCK.md; docs/TRACKING_RELIABILITY_ITERATIONS.md; src/app.js; src/core.js; tests/calibration_window.test.cjs; tests/face_continuity.test.cjs; tests/geometry_stress.test.cjs; tests/observation_metrics.test.cjs; tests/pipeline_metrics.test.cjs; tools/check_multiface_control.cjs; tools/check_multiface_control.test.cjs; tools/check_occlusion_control.cjs; tools/compare_backends.py; tools/compare_input_profiles.py; tools/compare_input_profiles_test.py; tools/compare_profile_stress.cjs; tools/compare_profile_stress.test.cjs; tools/generate_multiface_control.py; tools/generate_portrait_control.py; tools/generate_portrait_stress.py; tools/real_video_bench.py; tools/real_video_bench_test.py; tools/summarize_portrait_stress.cjs; tools/summarize_portrait_stress.test.cjs",
-          "EV-RC1-LAB; EV-LAB-480; EV-MAC-RC1-06",
+          "EV-RC1-LAB; EV-LAB-480; EV-MAC-RC1-06; EV-MAC-RC1-07; EV-TRACK-DIAG",
           "source work item; evidence relates to; delivery item",
           "Mapped; not accepted by linkage"
         ],
@@ -2273,8 +2273,8 @@
           "R08; R19",
           "",
           "docs/DEEP_REGRESSION_AUDIT.md; docs/GEOMETRY_STRESS_TESTS.md; docs/REAL_INFERENCE_BENCH.md; docs/TRACKING_RELIABILITY_ITERATIONS.md; src/app.js; src/core.js; tests/calibration_window.test.cjs; tests/face_continuity.test.cjs; tests/geometry_stress.test.cjs; tools/check_multiface_control.cjs; tools/check_multiface_control.test.cjs; tools/check_occlusion_control.cjs; tools/compare_profile_stress.cjs; tools/compare_profile_stress.test.cjs; tools/generate_multiface_control.py; tools/generate_portrait_control.py; tools/generate_portrait_stress.py; tools/real_video_bench.py; tools/real_video_bench_test.py; tools/summarize_portrait_stress.cjs; tools/summarize_portrait_stress.test.cjs",
-          "",
-          "source work item; delivery item",
+          "EV-MAC-RC1-07; EV-TRACK-DIAG",
+          "source work item; evidence relates to; delivery item",
           "Mapped; not accepted by linkage"
         ],
         [
@@ -2520,7 +2520,7 @@
           "R11",
           "",
           ".github/workflows/evidence-review.yml; .github/workflows/labelled-evaluation.yml; .github/workflows/pipeline-metrics.yml; .github/workflows/real-inference-bench.yml; docs/PERFORMANCE_COMMISSIONING.md; docs/REAL_INFERENCE_BENCH.md; docs/TRACKING_RELIABILITY_ITERATIONS.md; src/app.js; src/core.js; tests/observation_metrics.test.cjs; tests/pipeline_metrics.test.cjs; tools/check_multiface_control.cjs; tools/check_multiface_control.test.cjs; tools/check_occlusion_control.cjs; tools/compare_backends.py; tools/compare_input_profiles.py; tools/compare_input_profiles_test.py; tools/compare_profile_stress.cjs; tools/compare_profile_stress.test.cjs; tools/generate_multiface_control.py; tools/generate_portrait_control.py; tools/generate_portrait_stress.py; tools/real_video_bench.py; tools/real_video_bench_test.py; tools/summarize_portrait_stress.cjs; tools/summarize_portrait_stress.test.cjs",
-          "EV-RC1-LAB; EV-LAB-480; EV-MAC-RC1-06",
+          "EV-RC1-LAB; EV-LAB-480; EV-MAC-RC1-06; EV-MAC-RC1-07; EV-TRACK-DIAG",
           "source work item; evidence relates to; delivery item; verification item",
           "Mapped; not accepted by linkage"
         ],
@@ -2533,7 +2533,7 @@
           "R04; R12",
           "",
           ".github/workflows/evidence-review.yml; .github/workflows/labelled-evaluation.yml; .github/workflows/pipeline-metrics.yml; .github/workflows/real-inference-bench.yml; docs/DECISION_LOG.md; docs/INDEPENDENT_EVIDENCE_REVIEW.md; docs/LABELLED_EVALUATION.md; docs/OBSERVATION_QUALITY.md; docs/PERFORMANCE_COMMISSIONING.md; docs/PHYSICAL_CORRELATION_GATE.md; docs/REAL_INFERENCE_BENCH.md; docs/TRACKING_RELIABILITY_ITERATIONS.md; docs/VERIFICATION_REVIEW_2026-12-14.md; src/core.js; tests/observation_metrics.test.cjs; tests/pipeline_metrics.test.cjs; tools/check_multiface_control.cjs; tools/check_multiface_control.test.cjs; tools/check_occlusion_control.cjs; tools/compare_backends.py; tools/compare_input_profiles.py; tools/compare_input_profiles_test.py; tools/compare_profile_stress.cjs; tools/compare_profile_stress.test.cjs; tools/correlation_gate.cjs; tools/correlation_gate.test.cjs; tools/evidence_review.cjs; tools/evidence_review.test.cjs; tools/generate_multiface_control.py; tools/generate_portrait_control.py; tools/generate_portrait_stress.py; tools/labelled_review.cjs; tools/labelled_review.example.json; tools/labelled_review.test.cjs; tools/real_video_bench.py; tools/real_video_bench_test.py; tools/score_video_trace.cjs; tools/score_video_trace.test.cjs; tools/summarize_portrait_stress.cjs; tools/summarize_portrait_stress.test.cjs",
-          "EV-RC1-LAB",
+          "EV-RC1-LAB; EV-MAC-RC1-07; EV-TRACK-DIAG",
           "source work item; evidence relates to; verification item; delivery item",
           "Mapped; not accepted by linkage"
         ],
@@ -2546,7 +2546,7 @@
           "R01; R06; R08; R11; R12; R17",
           "",
           "docs/CALIBRATION_COMMISSIONING.md; docs/CAMERA_BENCH_PROTOCOL.md; docs/CAMERA_CONNECTION_RECORD.md; docs/DECISION_LOG.md; docs/INDEPENDENT_EVIDENCE_REVIEW.md; docs/INTERNSHIP_DEMO.md; docs/MAC_PHYSICAL_SMOKE_2026-12-15.md; docs/OBSERVATION_QUALITY.md; docs/REAL_INFERENCE_BENCH.md; docs/TRACKING_RELIABILITY_ITERATIONS.md; docs/VERIFICATION_REVIEW_2026-12-14.md; tools/check_multiface_control.cjs; tools/check_multiface_control.test.cjs; tools/check_occlusion_control.cjs; tools/compare_profile_stress.cjs; tools/compare_profile_stress.test.cjs; tools/evidence_review.cjs; tools/evidence_review.test.cjs; tools/generate_multiface_control.py; tools/generate_portrait_control.py; tools/generate_portrait_stress.py; tools/real_video_bench.py; tools/real_video_bench_test.py; tools/summarize_portrait_stress.cjs; tools/summarize_portrait_stress.test.cjs",
-          "EV-RC1-LAB; EV-LAB-480; EV-MAC-SMOKE; EV-MAC-RC1-06; EV-OPEN",
+          "EV-RC1-LAB; EV-LAB-480; EV-MAC-SMOKE; EV-MAC-RC1-06; EV-MAC-RC1-07; EV-TRACK-DIAG; EV-OPEN",
           "source work item; evidence relates to; verification item",
           "Mapped; not accepted by linkage"
         ],
@@ -2650,7 +2650,7 @@
           "R12",
           "",
           "docs/LABELLED_EVALUATION.md; docs/PHYSICAL_CORRELATION_GATE.md; docs/REAL_INFERENCE_BENCH.md; docs/TRACKING_RELIABILITY_ITERATIONS.md; tools/check_multiface_control.cjs; tools/check_multiface_control.test.cjs; tools/check_occlusion_control.cjs; tools/compare_profile_stress.cjs; tools/compare_profile_stress.test.cjs; tools/correlation_gate.cjs; tools/correlation_gate.test.cjs; tools/generate_multiface_control.py; tools/generate_portrait_control.py; tools/generate_portrait_stress.py; tools/labelled_review.cjs; tools/labelled_review.example.json; tools/labelled_review.test.cjs; tools/real_video_bench.py; tools/real_video_bench_test.py; tools/score_video_trace.cjs; tools/score_video_trace.test.cjs; tools/summarize_portrait_stress.cjs; tools/summarize_portrait_stress.test.cjs",
-          "EV-RC1-LAB",
+          "EV-RC1-LAB; EV-MAC-RC1-07; EV-TRACK-DIAG",
           "evidence relates to; verification item",
           "Mapped; not accepted by linkage"
         ],
@@ -2663,7 +2663,7 @@
           "R12",
           "",
           "docs/LABELLED_EVALUATION.md; docs/PHYSICAL_CORRELATION_GATE.md; docs/REAL_INFERENCE_BENCH.md; docs/TRACKING_RELIABILITY_ITERATIONS.md; tools/check_multiface_control.cjs; tools/check_multiface_control.test.cjs; tools/check_occlusion_control.cjs; tools/compare_profile_stress.cjs; tools/compare_profile_stress.test.cjs; tools/correlation_gate.cjs; tools/correlation_gate.test.cjs; tools/generate_multiface_control.py; tools/generate_portrait_control.py; tools/generate_portrait_stress.py; tools/labelled_review.cjs; tools/labelled_review.example.json; tools/labelled_review.test.cjs; tools/real_video_bench.py; tools/real_video_bench_test.py; tools/score_video_trace.cjs; tools/score_video_trace.test.cjs; tools/summarize_portrait_stress.cjs; tools/summarize_portrait_stress.test.cjs",
-          "EV-RC1-LAB",
+          "EV-RC1-LAB; EV-MAC-RC1-07; EV-TRACK-DIAG",
           "evidence relates to; verification item",
           "Mapped; not accepted by linkage"
         ],
@@ -3170,7 +3170,7 @@
           "R08",
           "TC-21",
           "docs/CALIBRATION_COMMISSIONING.md; docs/CAMERA_BENCH_PROTOCOL.md; docs/CAMERA_CONNECTION_RECORD.md; docs/DEEP_REGRESSION_AUDIT.md; docs/GEOMETRY_STRESS_TESTS.md; docs/INTERNSHIP_DEMO.md; docs/MAC_PHYSICAL_SMOKE_2026-12-15.md; docs/REAL_INFERENCE_BENCH.md; docs/TRACKING_RELIABILITY_ITERATIONS.md; tests/calibration_window.test.cjs; tests/face_continuity.test.cjs; tests/geometry_stress.test.cjs; tools/check_multiface_control.cjs; tools/check_multiface_control.test.cjs; tools/check_occlusion_control.cjs; tools/compare_profile_stress.cjs; tools/compare_profile_stress.test.cjs; tools/generate_multiface_control.py; tools/generate_portrait_control.py; tools/generate_portrait_stress.py; tools/real_video_bench.py; tools/real_video_bench_test.py; tools/summarize_portrait_stress.cjs; tools/summarize_portrait_stress.test.cjs",
-          "EV-MAC-SMOKE; EV-MAC-RC1-06",
+          "EV-MAC-SMOKE; EV-MAC-RC1-06; EV-MAC-RC1-07",
           "evidence relates to; tracked by",
           "Mapped; not accepted by linkage"
         ],
@@ -3456,7 +3456,7 @@
           "R27; R20",
           "",
           "docs/SIMULATOR_EXTENSION_PLAN.md; src/simulator_supervision.js; src/simulator_vehicle.js; tests/simulator_supervision.test.cjs; docs/SIMULATOR_INTEGRATION.md; Launch_Simulator.command; src/core.js; src/app.js; DMS.html; Simulator.html; src/simulator_ui.js; src/simulator_core.js; tests/simulator_core.test.cjs; tests/simulator_browser_test.py; .github/workflows/simulator.yml; Launch_DMS.command",
-          "EV-SIM-INT",
+          "EV-TRACK-DIAG; EV-SIM-INT",
           "Integrated preview; see Trace Links",
           "Partial local software evidence; acceptance open"
         ],
@@ -3923,6 +3923,28 @@
           "R09",
           "TC-09 TC-22",
           "SCRUM-46 SCRUM-47 SCRUM-94"
+        ],
+        [
+          "EV-MAC-RC1-07",
+          "Stationary operator RC1 export #7 — aggregate",
+          "Fingerprint b45ed695f91f99af3309aa897065ec7bc942471c",
+          "docs/OBSERVATION_QUALITY.md",
+          "2565 frames; 25.39 FPS; p95 35 ms; 33.868/92.478 calibrated UNKNOWN s (36.6%); 19.282 s eye visibility, 14.553 s ambiguous gaze, 0.033 s geometry",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim",
+          "R01 R05 R08 R11 R12 R24",
+          "TC-05 TC-08 TC-11 TC-12 TC-18 TC-21",
+          "SCRUM-22 SCRUM-24 SCRUM-43 SCRUM-44 SCRUM-45 SCRUM-53 SCRUM-54 SCRUM-93"
+        ],
+        [
+          "EV-TRACK-DIAG",
+          "Tracking uncertainty diagnostics and guided stationary samples",
+          "11d8788004c56281d36a9179e4d70ac90746fd23",
+          "docs/OBSERVATION_QUALITY.md; https://github.com/chadown62-glitch/dms/actions/runs/49771275588; https://github.com/chadown62-glitch/dms/actions/runs/49771270909",
+          "201/201 local tests; simulator CI PASS; Ubuntu and Windows DMS core PASS; detail attribution and guided sample tests; partial DMS CI pending",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open",
+          "R05 R08 R10 R11 R12 R19",
+          "TC-05 TC-08 TC-10 TC-11 TC-12 TC-21",
+          "SCRUM-22 SCRUM-24 SCRUM-43 SCRUM-44 SCRUM-45 SCRUM-53 SCRUM-54 SCRUM-115"
         ],
         [
           "EV-OPEN",
@@ -7153,6 +7175,286 @@
           "EV-PRIVACY",
           "Recorded / limited",
           "Live runtime traffic, terms and privacy approval open"
+        ],
+        [
+          "R01",
+          "has evidence record",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "R05",
+          "has evidence record",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "R08",
+          "has evidence record",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "R11",
+          "has evidence record",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "R12",
+          "has evidence record",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "R24",
+          "has evidence record",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "TC-05",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "TC-08",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "TC-11",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "TC-12",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "TC-18",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "TC-21",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "SCRUM-22",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "SCRUM-24",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "SCRUM-43",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "SCRUM-44",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "SCRUM-45",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "SCRUM-53",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "SCRUM-54",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "SCRUM-93",
+          "evidence relates to",
+          "EV-MAC-RC1-07",
+          "Recorded / limited",
+          "Mixed self-directed observations; no independent labels, capture latency or accuracy claim"
+        ],
+        [
+          "R05",
+          "has evidence record",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "R08",
+          "has evidence record",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "R10",
+          "has evidence record",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "R11",
+          "has evidence record",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "R12",
+          "has evidence record",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "R19",
+          "has evidence record",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "TC-05",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "TC-08",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "TC-10",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "TC-11",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "TC-12",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "TC-21",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "SCRUM-22",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "SCRUM-24",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "SCRUM-43",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "SCRUM-44",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "SCRUM-45",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "SCRUM-53",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "SCRUM-54",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
+        ],
+        [
+          "SCRUM-115",
+          "evidence relates to",
+          "EV-TRACK-DIAG",
+          "Recorded / limited",
+          "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open"
         ],
         [
           "R01",
@@ -17062,9 +17364,9 @@
         ],
         [
           "PR #30",
-          "Integrated simulator: camera access, alert HMI, distinct audio, evidence export",
-          "Draft; 6 workflows PASS; real inference bench pending",
-          "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d",
+          "Integrated simulator: tracking uncertainty, guided samples, alert HMI",
+          "Draft; simulator + 4 auxiliary workflows PASS; DMS/real inference pending",
+          "11d8788004c56281d36a9179e4d70ac90746fd23",
           "https://github.com/chadown62-glitch/dms/pull/30"
         ]
       ]
@@ -17305,6 +17607,12 @@
           "Alert HMI / audio refinement",
           "97691fb: 30/30 local simulator tests; simulator 49768578497 and DMS 49768578371 PASS; screenshots reviewed. Distinct phases/tones, actionable dashboard, camera mapping, bounded evidence.",
           "TC-28/29 partial software evidence only; TC-30 not executed, user/speaker validation and requirement approvals open."
+        ],
+        [
+          "16/12/2026",
+          "Tracking quality triage",
+          "11d8788: 201/201 native tests, simulator CI 49771275588 PASS; categorized uncertainty and guided stationary sample export; full spatial continuity guard",
+          "Earlier camera log: 36.6% calibrated UNKNOWN, 99.9% visibility/transition reasons. No new physical accuracy claim. DMS full CI and actual camera comparison open."
         ]
       ]
     },
@@ -17695,6 +18003,14 @@
           "Distinct phase patterns and action text; mapping moved beside driving dashboard; limit intermittent fault tones",
           "30/30 local; 49768578497 browser PASS and reviewed screenshots",
           "Software corrected; human factors/acoustic acceptance open"
+        ],
+        [
+          "D19",
+          "Cheeks alone could retain geometry-only grace without complete spatial signature",
+          "Prolonged continuity when whole face geometry became unavailable",
+          "Require full spatial signature for observation and longer grace; preserve 350 ms face-loss bound",
+          "201/201 native; simulator 49771275588 PASS; DMS core Ubuntu/Windows PASS",
+          "Software candidate; physical validation open"
         ]
       ]
     },
@@ -17940,7 +18256,7 @@
     }
   ],
   "lifecycle": {
-    "reference": "97691fb57ddd82e9cee5350a0ef1c7d62ffb099d (verified alert HMI software candidate) + synced tracker",
+    "reference": "11d8788004c56281d36a9179e4d70ac90746fd23 (tracking diagnostics candidate) + synced tracker",
     "paths": [
       ".gitattributes",
       ".github/pull_request_template.md",
@@ -18933,6 +19249,28 @@
         "R09",
         "TC-09 TC-22",
         "SCRUM-46 SCRUM-47 SCRUM-94"
+      ],
+      [
+        "EV-MAC-RC1-07",
+        "Stationary operator RC1 export #7 — aggregate",
+        "Fingerprint b45ed695f91f99af3309aa897065ec7bc942471c",
+        "docs/OBSERVATION_QUALITY.md",
+        "2565 frames; 25.39 FPS; p95 35 ms; 33.868/92.478 calibrated UNKNOWN s (36.6%); 19.282 s eye visibility, 14.553 s ambiguous gaze, 0.033 s geometry",
+        "Mixed self-directed observations; no independent labels, capture latency or accuracy claim",
+        "R01 R05 R08 R11 R12 R24",
+        "TC-05 TC-08 TC-11 TC-12 TC-18 TC-21",
+        "SCRUM-22 SCRUM-24 SCRUM-43 SCRUM-44 SCRUM-45 SCRUM-53 SCRUM-54 SCRUM-93"
+      ],
+      [
+        "EV-TRACK-DIAG",
+        "Tracking uncertainty diagnostics and guided stationary samples",
+        "11d8788004c56281d36a9179e4d70ac90746fd23",
+        "docs/OBSERVATION_QUALITY.md; https://github.com/chadown62-glitch/dms/actions/runs/49771275588; https://github.com/chadown62-glitch/dms/actions/runs/49771270909",
+        "201/201 local tests; simulator CI PASS; Ubuntu and Windows DMS core PASS; detail attribution and guided sample tests; partial DMS CI pending",
+        "No accuracy improvement established; physical comparison, independent labels, machine-specific performance and approvals open",
+        "R05 R08 R10 R11 R12 R19",
+        "TC-05 TC-08 TC-10 TC-11 TC-12 TC-21",
+        "SCRUM-22 SCRUM-24 SCRUM-43 SCRUM-44 SCRUM-45 SCRUM-53 SCRUM-54 SCRUM-115"
       ],
       [
         "EV-OPEN",
