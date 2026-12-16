@@ -41,3 +41,36 @@ test('calibration invalidation on observed face loss does not hide UNKNOWN time'
  assert.equal(s.uncalibratedMs,100);assert.equal(s.unobservedGapMs,0);
  assert.equal(s.interruptions.prolonged_face_loss,1);
 });
+
+const {observationDetail,GuidedObservationTrial,directionalProxy}=require('../src/core.js');
+test('eye visibility and transition causes are partitioned without changing decisions',()=>{
+ const cases=[
+ [{...b,openA:.10},'eye_visibility','aperture_a_low'],
+ [{...b,openB:.10},'eye_visibility','aperture_b_low'],
+ [{...b,openA:.12,openB:.12},'eye_visibility','both_apertures_low'],
+ [{...b,headX:.085},'ambiguous_gaze','head_x_transition'],
+ [{...b,headY:.61},'ambiguous_gaze','head_y_transition'],
+ [{...b,eyeX:.12},'ambiguous_gaze','eye_x_transition'],
+ [{...b,eyeY:.056},'ambiguous_gaze','eye_y_transition'],
+ [{...b,headX:.085,eyeX:.12},'ambiguous_gaze','multiple_transition_axes']
+ ];
+ for(const [f,r,d] of cases){const obs=classify(f,b);assert.equal(obs,'unknown');assert.equal(observationReason(f,b,1,obs),r);assert.equal(observationDetail(f,b,r),d);assert.equal(directionalProxy(f,b,obs,1),'unknown');}
+ assert.equal(observationDetail(b,b,'forward'),'forward');
+});
+test('detail counters retain reason totals and conserve observed time',()=>{
+ const m=new ObservationMetrics();m.record(0,'unknown','eye_visibility',true,'aperture_a_low');m.record(100,'unknown','eye_visibility',true,'aperture_b_low');m.record(200,'forward','forward',true,'forward');m.record(300,'forward','forward',true,'forward');const s=m.snapshot();assert.equal(s.reasonDurationMs.eye_visibility,200);assert.deepEqual(s.detailDurationMs,{aperture_a_low:100,aperture_b_low:100,forward:100});assert.equal(s.calibratedUnknownFraction,2/3);assert.equal(s.qualityDetails.aperture_a_low,1);s.detailDurationMs.forward=999;assert.equal(m.snapshot().detailDurationMs.forward,100);
+});
+test('guided sample excludes settling and accounts for unknown without claiming ground truth',()=>{
+ const tr=new GuidedObservationTrial();assert.equal(tr.start('left'),true);assert.equal(tr.start('right'),false);
+ for(let t=0;t<=4200;t+=120)tr.record(t,t<1000?'forward':t<2500?'left':'unknown',t<2500?'off_center':'eye_visibility',true);
+ const s=tr.snapshot(),r=s.records[0];assert.equal(s.groundTruth,false);assert.equal(r.status,'completed');assert.equal(r.observedMs,3000);assert.equal(Object.values(r.durationsMs).reduce((a,b)=>a+b,0),3000);assert.ok(r.durationsMs.unknown>0);assert.ok(r.durationsMs.left>0);assert.equal(s.active,null);
+});
+test('guided sample aborts rather than filling gaps or using an uncalibrated interval',()=>{
+ const tr=new GuidedObservationTrial();assert.equal(tr.start('invalid'),false);tr.start('forward');tr.record(0,'forward','forward',true);tr.record(400,'forward','forward',true);assert.equal(tr.snapshot().records[0].reason,'frame_discontinuity');assert.equal(tr.snapshot().records[0].observedMs,0);
+ tr.start('closed');tr.record(10,'closed','both_eyes_closed',false);assert.equal(tr.snapshot().records[1].reason,'calibration_invalid');
+ tr.start('right');tr.record(0,'right','off_center',true);tr.record(0,'right','off_center',true);assert.equal(tr.snapshot().records[2].reason,'frame_discontinuity');
+});
+test('guided sample history is bounded and exported defensively',()=>{
+ const tr=new GuidedObservationTrial();for(let i=0;i<30;i++){tr.start('down');tr.cancel('operator_cancelled');}
+ const s=tr.snapshot();assert.equal(s.records.length,12);s.records[0].durationsMs.away=999;assert.deepEqual(tr.snapshot().records[0].durationsMs,{});
+});

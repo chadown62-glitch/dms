@@ -73,3 +73,12 @@ test('geometry-only return at consistent position retains the calibrated referen
  c.update(0,true,true,a);c.update(100,false,true,a);
  assert.equal(c.update(200,true,true,b),false);
 });
+
+test('cheeks alone cannot extend geometry-only calibration grace',()=>{
+ const l=spatial(.1,.4);l[10]={x:.25,y:NaN};
+ assert.equal(hasSpatialFace(l),false);
+ const c=new FaceContinuity();const a={x:.25,y:.5,w:.3,h:.6};
+ c.update(0,true,true,a);assert.equal(c.update(100,false,hasSpatialFace(l),null),false);
+ assert.equal(c.update(450,false,hasSpatialFace(l),null),true);
+ assert.equal(c.reason,'prolonged_face_loss');
+});
