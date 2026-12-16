@@ -51,3 +51,7 @@ The original procedural cockpit includes speed indicator, illustrative mirrors, 
 ### Simulated speed, stunt sequence and camera view
 
 The stationary simulator starts at 50 km/h. Hold **↑** to accelerate toward a simulated 500 km/h limit and **↓** to brake. Power tapers with speed, aerodynamic drag slows coasting, braking strengthens at speed, and lane changes take longer as speed rises. At 500 km/h, the resettable cinematic passes a stylized train, drifts, deploys visual wings and takes off into a persistent airborne scene. Use the **Third-person view** button or press **V** to switch between cockpit and third-person views; the stunt automatically switches to third-person and Reset returns to cockpit view. All vehicle, speed and flight effects are illustrative stationary-simulation data only, not a physical driving or flight model.
+
+
+### Garage and car customization
+Open **Garage** in the simulator menu to select a coupe, hypercar, grand tourer or rally body and customize paint, wheel color/design, ride height, rear aero, livery and underbody glow. Changes preview live, carry into the third-person driving scene, and save in this browser on this device. **Reset build** restores the default. These are original lightweight procedural visual presets, not licensed car models or mechanical setup claims.

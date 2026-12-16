@@ -111,3 +111,9 @@ The original perception source dropdown was below the road and the real camera c
 - Added a cockpit / third-person view toggle button and V shortcut. The stunt automatically enters third-person for visibility; resetting returns the camera to cockpit.
 - This is an illustrative stationary-game animation only. Wings are visual, with no aerodynamic, flight, vehicle-control or real train interaction model. No DMS camera policy changes.
 - Added deterministic phase, uniqueness and reset coverage plus browser checks for the view toggle, top-speed trigger, train pass and persistent airborne state.
+
+
+## Garage customization
+- Added a Garage menu and interactive preview with four procedural body presets, paint and wheel colors, multi-spoke/aero/rally wheel styles, ride-height adjustment, rear spoiler/track wing, stripe liveries and underbody lighting.
+- Build settings persist in local browser storage, restore across reloads, can be reset, and feed the third-person rendered vehicle. No external models or assets were added.
+- Browser checks cover each control, persistence state, preview rendering and reset. Presets are visual only and do not claim changes to vehicle handling or real automotive fitment.

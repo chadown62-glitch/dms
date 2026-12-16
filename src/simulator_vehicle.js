@@ -16,7 +16,10 @@ for(const x of [-.99,.99])for(const z of [-1.34,1.34]){
  faces.push({v:b,color:'#15191d'},{v:inner,color:'#84959c'});
 }
 for(const x of [-.65,.65]){faces.push({v:[[x-.20,.66,2.174],[x+.20,.66,2.174],[x+.20,.81,2.174],[x-.20,.81,2.174]],color:'#b52e32'});}
-function viewTransform([px,py,pz],yaw=0){
+const PAINT_COLORS=new Set(['#2e4759','#59788b','#47687b','#7595a5','#54798c','#95b3c2','#51798e','#b4cbd2','#91aebb','#bccdd1']);
+const BODY_SHAPES={coupe:[1,1,1],hypercar:[.96,.88,.86],grandTourer:[1.04,1.12,1.04],rally:[1.06,1.02,1.12]};
+function viewTransform([px,py,pz],yaw=0,options={}){
+ const shape=BODY_SHAPES[options.car]||BODY_SHAPES.coupe;px*=shape[0];py=py*shape[2]+(Number(options.rideHeight)||0);pz*=shape[1];
  const a=-.75+yaw,b=.52,c=Math.cos(a),s=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
  const X=px*c-pz*s,Z=px*s+pz*c,Y=py-.68;
  // Elevated rear-quarter camera: higher world points are closer, not farther.
@@ -25,11 +28,17 @@ function viewTransform([px,py,pz],yaw=0){
 function draw(ctx,x,y,w,h,yaw=0,options={}){
  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();if(options.background!==false){ctx.fillStyle='#122333';ctx.fillRect(x,y,w,h);}
  // Rotate actual world-space mesh; transform to elevated camera space.
- const transform=v=>viewTransform(v,yaw);
- const projected=faces.map(f=>{const v=f.v.map(transform);return {v,color:f.color,depth:v.reduce((n,p)=>n+p[2],0)/v.length};}).sort((a,b)=>b.depth-a.depth);
+ const transform=v=>viewTransform(v,yaw,options);
+ const paint=options.paint||'#91aebb';
+ const projected=faces.map(f=>{const v=f.v.map(transform),color=PAINT_COLORS.has(f.color)?paint:f.color;return {v,color,depth:v.reduce((n,p)=>n+p[2],0)/v.length};}).sort((a,b)=>b.depth-a.depth);
  const focal=Math.min(w,h)*1.47;
  ctx.fillStyle='#091019';ctx.beginPath();ctx.ellipse(x+w*.5,y+h*.68,w*.28,h*.13,0,0,Math.PI*2);ctx.fill();
  for(const f of projected){ctx.fillStyle=f.color;ctx.beginPath();f.v.forEach(([X,Y,Z],i)=>{const u=x+w/2+X*focal/Z,v=y+h*.50-Y*focal/Z;i?ctx.lineTo(u,v):ctx.moveTo(u,v);});ctx.closePath();ctx.fill();}
+ const wheel=options.wheelColor||'#dce7e9',spokes=options.wheelStyle==='rally'?5:options.wheelStyle==='aero'?3:8;
+ for(const wx of [-.99,.99])for(const wz of [-1.34,1.34]){const [X,Y,Z]=transform([wx,.36,wz]),cx=x+w/2+X*focal/Z,cy=y+h*.5-Y*focal/Z,r=Math.max(2,.16*focal/Z);ctx.fillStyle='#11191d';ctx.beginPath();ctx.arc(cx,cy,r*1.25,0,Math.PI*2);ctx.fill();ctx.strokeStyle=wheel;ctx.lineWidth=Math.max(1,r*.14);ctx.beginPath();ctx.arc(cx,cy,r*.76,0,Math.PI*2);ctx.stroke();for(let i=0;i<spokes;i++){const t=i*2*Math.PI/spokes;stroke(ctx,cx,cy,cx+Math.cos(t)*r*.66,cy+Math.sin(t)*r*.66,wheel,Math.max(.7,r*.1));}}
+ if(options.livery&&options.livery!=='none'){const livery=options.livery==='racing'?'#f7f4e9':options.livery==='electric'?'#39edcf':'#f1bc53';for(const dx of [-.22,.22]){const p1=transform([dx,.99,-1.7]),p2=transform([dx,.99,-.2]);stroke(ctx,x+w/2+p1[0]*focal/p1[2],y+h*.5-p1[1]*focal/p1[2],x+w/2+p2[0]*focal/p2[2],y+h*.5-p2[1]*focal/p2[2],livery,Math.max(1,w*.012));}}
+ if(Number(options.spoiler)>0){const lift=.1+Number(options.spoiler)*.11,a=transform([-.72,.9+lift,2.0]),b=transform([.72,.9+lift,2.0]);stroke(ctx,x+w/2+a[0]*focal/a[2],y+h*.5-a[1]*focal/a[2],x+w/2+b[0]*focal/b[2],y+h*.5-b[1]*focal/b[2],options.trim||'#1b242c',Math.max(2,w*.025));}
+ if(options.neon&&options.neon!=='none'){const colors={cyan:'#48e9dc',violet:'#b576ff',amber:'#ffc35b'};ctx.globalAlpha=.38;ctx.fillStyle=colors[options.neon]||colors.cyan;ctx.beginPath();ctx.ellipse(x+w*.5,y+h*.70,w*.25,h*.09,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
  ctx.restore();
 }
 // Stationary simulation visualization. Visual geometry never feeds the DMS or lane policy.
@@ -158,7 +167,7 @@ function createScene(ctx,createCanvas){
  const landscape=layer(VW,VH,makeLandscape),cockpit=layer(VW,VH,makeCockpit);
  const trees=[0,1].map(i=>layer(96,116,c=>makeTree(c,i)));
  const vehicles=[-.2,0,.2].map(yaw=>layer(103,77,c=>draw(c,0,0,103,77,yaw)));
- function drawScene(s,a,quality='balanced',viewMode='cockpit'){
+ function drawScene(s,a,quality='balanced',viewMode='cockpit',style={}){
   const q=profile(quality),cameraX=s.x*3.6,phase=s.roadPhaseM,pr=(x,z)=>projectRoad(x,z,cameraX),z0=NEAR,z1=FAR;
   ctx.save();ctx.setTransform(q.width/VW,0,0,q.height/VH,0,0);ctx.drawImage(landscape,0,0);
   const strip=(left,right,fill)=>poly(ctx,[pr(left,z1),pr(right,z1),pr(right,z0),pr(left,z0)],fill);
@@ -207,7 +216,7 @@ function createScene(ctx,createCanvas){
    const drifting=stuntPhase==='drift'?Math.sin(stunt.elapsedMs/85)*.30:stuntPhase==='takeoff'?.18:0;
    const y=347-takeoff*158,scale=1-takeoff*.28,cx=480,cy=y+48*scale;
    ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.translate(-cx,-cy);
-   draw(ctx,cx-105,y,210,157,drifting,{background:false});
+   draw(ctx,cx-105,y,210,157,drifting,{...style,background:false});
    if(stuntPhase==='wings_deploy'||stuntPhase==='takeoff'||stuntPhase==='airborne'){
     const wingProgress=stuntPhase==='wings_deploy'?Math.min(1,(stunt.elapsedMs-4200)/1400):1;
     drawWings(ctx,cx,cy+18,wingProgress);
@@ -229,6 +238,6 @@ function createScene(ctx,createCanvas){
  }
  return {draw:drawScene,cacheCount:7,width:VW,height:VH};
 }
-const api={draw,faceCount:faces.length,viewTransform,createScene,RenderBudget,profile,resolveQuality,projectRoad,recycledDepths,NEAR,FAR};
+const api={draw,drawVehicle:(ctx,x,y,w,h,style={})=>draw(ctx,x,y,w,h,-.75,{...style,background:true}),faceCount:faces.length,viewTransform,createScene,RenderBudget,profile,resolveQuality,projectRoad,recycledDepths,NEAR,FAR};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMSVehicle=api;
 })(globalThis);

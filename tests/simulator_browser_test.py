@@ -178,6 +178,22 @@ with sync_playwright() as p:
     expect(page.locator("#syntheticControls")).to_be_visible()
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator('.header-nav a[href="#garagePanel"]').click()
+    expect(page.locator("#garagePreview")).to_be_visible()
+    page.locator("#garage-car").select_option("rally")
+    page.locator("#garage-paint").fill("#dc3455")
+    page.locator("#garage-wheelStyle").select_option("rally")
+    page.locator("#garage-rideHeight").fill("0.25")
+    page.locator("#garage-spoiler").select_option("2")
+    page.locator("#garage-livery").select_option("electric")
+    page.locator("#garage-neon").select_option("violet")
+    garage_data=page.evaluate("JSON.parse(localStorage.getItem('dms-garage-settings-v1'))")
+    assert garage_data["car"]=="rally" and garage_data["paint"]=="#dc3455"
+    assert garage_data["spoiler"]=="2" and garage_data["neon"]=="violet"
+    assert page.evaluate("Array.from(document.querySelector('#garagePreview').getContext('2d').getImageData(0,0,480,300).data).some(v => v > 0)")
+    page.locator("#garageReset").click()
+    expect(page.locator("#garage-car")).to_have_value("coupe")
+    page.locator('.header-nav a[href="#drivePanel"]').click()
     page.screenshot(path="artifacts/simulator-mobile.png",full_page=True)
     # Verify the view toggle, 500 km/h limit and full train/drift/flight cinematic.
     page.locator("#viewToggle").click()
