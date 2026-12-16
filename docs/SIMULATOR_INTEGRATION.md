@@ -98,3 +98,8 @@ The original perception source dropdown was below the road and the real camera c
 - At the first simulated arrival at 400 km/h, one session-scoped, 6.2-second aircraft overtake starts. It moves through approach, overtaking and receding phases, then appears smaller in the right illustrative mirror. Reset permits a new run. Overtake events are exported additively in the existing simulator context schema.
 - The speed gauge and HUD show the 400 km/h ceiling. During the sequence, the HUD and scene label it as simulation. The DMS speed bridge receives the existing simulated speed value; no real road-speed claim is made.
 - Added deterministic checks for tapered acceleration, drag, braking, ceiling, maneuver duration, crossing timing, cinematic phase/event uniqueness and reset. Browser smoke now exercises holding throttle through 400 km/h and verifies the aircraft pass and exported events. Local browser binary unavailable; exact-head Chromium workflow required before closing.
+
+
+### Exact-head verification — fb0dae6 (16 Dec 2026)
+- Simulator verification [49813496014](https://github.com/chadown62-glitch/dms/actions/runs/49813496014) passed deterministic and Chromium jobs. Browser coverage held throttle through 400 km/h, verified the aircraft pass phase and event export, then verified the completed pass and exactly one pass event. Native core/supervision suite passed 40/40 locally.
+- Physical Femto Bolt commissioning, actual road-speed input, vehicle dynamics, human-factors review and real aircraft-relative performance remain outside this stationary illustrative simulation and are not claimed as validated.
