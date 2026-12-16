@@ -47,3 +47,7 @@ Launch the simulator with `bash Launch_Simulator.command`. In **Stationary valid
 The original procedural cockpit includes speed indicator, illustrative mirrors, steering wheel, lane display and a small cached mesh view. Road markings, shoulders, guardrail, posts and Mediterranean-inspired terrain recycle over the existing 1,200 m phase; there are no external scene assets or new rendering dependencies.
 
 **Graphics → Auto (camera friendly)** is the default: 960 × 540 at a 30 FPS visual cap in synthetic mode, and 768 × 432 at a 20 FPS visual cap for camera or video replay. Balanced and Eco can also be chosen manually. This changes only the simulator visualization, not the camera inference resolution, observation cadence, speed policy or alert thresholds. A paused, unchanged scene is not redrawn. The visual mirrors are illustrative and cannot establish actual blind-spot clearance.
+
+### Simulated speed and aircraft overtake
+
+The stationary simulator starts at 50 km/h. Hold **↑** to accelerate toward a simulated 400 km/h limit and **↓** to brake. Power tapers with speed, aerodynamic drag slows coasting, braking strengthens at speed, and lane changes take longer as speed rises. Reaching 400 km/h starts a short aircraft overtake animation; the aircraft then recedes into the right mirror. Reset starts a fresh run. The speed and aircraft scene are illustrative simulation data only.

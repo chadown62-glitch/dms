@@ -53,6 +53,9 @@ function rounded(c,x,y,w,h,r,fill){path(c,fill,p=>{p.moveTo(x+r,y);p.lineTo(x+w-
 function ellipse(c,x,y,rx,ry,fill){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill();}
 function grad(c,x,y,X,Y,stops){const g=c.createLinearGradient(x,y,X,Y);for(const [v,color] of stops)g.addColorStop(v,color);return g;}
 function txt(c,s,x,y,size,color,align='center',weight=600){c.fillStyle=color;c.font=`${weight} ${size}px Arial, Helvetica, sans-serif`;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(s,x,y);}
+function drawAircraft(c,x,y,scale,color='#e7f2eb'){
+ c.save();c.translate(x,y);c.scale(scale,scale);c.fillStyle='#213944';c.beginPath();c.moveTo(-33,0);c.lineTo(-15,-3);c.lineTo(-8,-11);c.lineTo(-3,-11);c.lineTo(-6,-3);c.lineTo(22,-1.5);c.lineTo(33,0);c.lineTo(22,1.5);c.lineTo(-6,3);c.lineTo(-3,11);c.lineTo(-8,11);c.lineTo(-15,3);c.lineTo(-28,6);c.lineTo(-33,5);c.lineTo(-30,1);c.closePath();c.fill();c.strokeStyle='#ffffffaa';c.lineWidth=1.1;c.stroke();c.restore();
+}
 function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 function makeTree(c,variant){
  // Small cached sprites: shaded umbrella pines and cypresses, drawn far-to-near.
@@ -180,10 +183,26 @@ function createScene(ctx,createCanvas){
   const left=s.indicator==='left',right=s.indicator==='right';
   // Dynamic mirror indicator is intentionally an alert cue, not a sensor interpretation.
   for(const [x,side,active] of [[18,'L',left],[792,'R',right]]){const dashPhase=phase%12;for(let i=0;i<3;i++){const u=(i*4+dashPhase)%12/12,y=287+u*u*40;stroke(ctx,x+75,y,x+75,y+2+u*5,'#ecebe0',1+u*.6);}rounded(ctx,x+9,278,22,18,6,active?'#ba9c52':'#233943');txt(ctx,side,x+20,291,11,active?'#17232a':'#d7e5df');if(active){stroke(ctx,x+16,331,x+132,331,'#f4cc71',3);}}
+  // Aircraft overtaking sequence is a purely illustrative, bounded vector animation.
+  const flight=s.aircraftPass;
+  if(flight){
+   if(flight.phase==='approach'||flight.phase==='overtaking'||flight.phase==='receding'){
+    const p=Math.min(1,flight.elapsedMs/6200);let ax,ay,as;
+    if(p<.37){const q=p/.37;ax=592+198*q;ay=137-25*q;as=.22+.48*q;}
+    else if(p<.73){const q=(p-.37)/.36;ax=790+38*q;ay=112+15*q;as=.70+.12*q;}
+    else{const q=(p-.73)/.27;ax=828+90*q;ay=127+12*q;as=.82-.35*q;}
+    for(let i=0;i<7;i++){const u=(i*37+Math.floor(flight.elapsedMs/90)*13)%VW;stroke(ctx,u,35+(i%4)*22,u-10-(i%3)*7,34+(i%4)*22,'#f1f7f359',.8);}
+    if(ax<830)drawAircraft(ctx,ax,ay,as);
+    if(flight.phase!=='approach'){rounded(ctx,347,120,266,25,7,'#10232bd9');txt(ctx,'OVERTAKING AIRCRAFT  |  SIMULATION',480,137,10,'#e3f2ef');}
+   }else{
+    drawAircraft(ctx,864,303,.16,'#f4f3e7');
+    rounded(ctx,335,120,290,25,7,'#14352fd9');txt(ctx,'AIRCRAFT PASSED  |  SIMULATION',480,137,11,'#a8f4dc');
+   }
+  }
   // Large speed digits with a single bounded progress arc and readable digital indicators.
   txt(ctx,String(Math.round(s.speedKmh)),249,416,42,'#f1f8f6');txt(ctx,'km/h',249,430,11,'#b6cbcc');
   ctx.strokeStyle='#3d535a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*1.94);ctx.stroke();
-  ctx.strokeStyle='#77e0bd';ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*(1.06+.88*s.speedKmh/130));ctx.stroke();
+  ctx.strokeStyle=s.speedKmh>=400?'#f0cf75':'#77e0bd';ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*(1.06+.88*s.speedKmh/400));ctx.stroke();
   txt(ctx,'◀',144,416,17,left?'#83e3a8':'#456461');txt(ctx,'▶',354,416,17,right?'#83e3a8':'#456461');
   txt(ctx,'SIMULATED VEHICLE',500,395,11,'#84aab5','left');txt(ctx,s.paused?'PAUSED':'DRIVE',706,395,11,s.paused?'#c3c4b8':'#7de3bd','right');
   for(let i=0;i<3;i++){rounded(ctx,511+i*59,407,51,36,6,i===s.lane?'#2b8e82':'#263943');txt(ctx,String(i+1),536+i*59,431,16,i===s.lane?'#effaf5':'#82999f');}

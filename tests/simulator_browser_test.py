@@ -179,6 +179,29 @@ with sync_playwright() as p:
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path="artifacts/simulator-mobile.png",full_page=True)
+    # Reach 400 km/h with the simulation throttle and verify the aircraft cinematic events.
+    page.locator("#reset").click()
+    page.locator("#start").click()
+    page.locator("#scene").focus()
+    page.keyboard.down("ArrowUp")
+    page.clock.run_for(30000)
+    page.keyboard.up("ArrowUp")
+    expect(page.locator("#speed")).to_have_text("400 / 400 km/h")
+    expect(page.locator("#status")).to_contain_text("Overtaking aircraft in the simulation")
+    with page.expect_download() as aircraft_start:
+        page.locator("#export").click()
+    pass_data=json.loads(Path(aircraft_start.value.path()).read_text())
+    assert pass_data["speedKmh"]==400
+    assert pass_data["aircraftPass"]["phase"] in ("overtaking","receding"),pass_data["aircraftPass"]
+    assert sum(e["type"]=="aircraft_overtake_started" for e in pass_data["events"])==1
+    page.screenshot(path="artifacts/simulator-aircraft-overtake.png",full_page=True)
+    page.clock.run_for(4000)
+    expect(page.locator("#status")).to_contain_text("Aircraft passed at simulated 400 km/h")
+    with page.expect_download() as aircraft_passed:
+        page.locator("#export").click()
+    passed_data=json.loads(Path(aircraft_passed.value.path()).read_text())
+    assert passed_data["aircraftPass"]["phase"]=="passed"
+    assert sum(e["type"]=="aircraft_overtake_passed" for e in passed_data["events"])==1
     assert not errors,errors
     assert not unexpected,unexpected
     # Real browser camera API exercised against Chromium's emulated video device.
@@ -220,4 +243,4 @@ with sync_playwright() as p:
     expect(probe.locator("#cameraControls")).to_be_hidden()
     assert not unexpected,unexpected
     browser.close()
-    print("PASS: rendering, simulated left/right check, missing camera fail-closed, export, reset and responsive layout")
+    print("PASS: rendering, 400 km/h physics, aircraft cinematic, camera safety logic and responsive layout")
