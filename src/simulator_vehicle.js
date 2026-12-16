@@ -181,7 +181,7 @@ function createScene(ctx,createCanvas){
   // Dynamic mirror indicator is intentionally an alert cue, not a sensor interpretation.
   for(const [x,side,active] of [[18,'L',left],[792,'R',right]]){const dashPhase=phase%12;for(let i=0;i<3;i++){const u=(i*4+dashPhase)%12/12,y=287+u*u*40;stroke(ctx,x+75,y,x+75,y+2+u*5,'#ecebe0',1+u*.6);}rounded(ctx,x+9,278,22,18,6,active?'#ba9c52':'#233943');txt(ctx,side,x+20,291,11,active?'#17232a':'#d7e5df');if(active){stroke(ctx,x+16,331,x+132,331,'#f4cc71',3);}}
   // Large speed digits with a single bounded progress arc and readable digital indicators.
-  txt(ctx,String(Math.round(s.speedKmh)),249,422,42,'#f1f8f6');txt(ctx,'km/h',249,438,11,'#b6cbcc');
+  txt(ctx,String(Math.round(s.speedKmh)),249,416,42,'#f1f8f6');txt(ctx,'km/h',249,430,11,'#b6cbcc');
   ctx.strokeStyle='#3d535a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*1.94);ctx.stroke();
   ctx.strokeStyle='#77e0bd';ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*(1.06+.88*s.speedKmh/130));ctx.stroke();
   txt(ctx,'◀',144,416,17,left?'#83e3a8':'#456461');txt(ctx,'▶',354,416,17,right?'#83e3a8':'#456461');
