@@ -99,7 +99,7 @@ with sync_playwright() as p:
     assert [e["type"] for e in data["supervision"]["events"]]==["directional_check_observed","missed_directional_check"],data["supervision"]["events"]
     page.locator("#reset").click()
     expect(page.locator("#lane")).to_have_text("2 / 3")
-    expect(page.locator("#speed")).to_have_text("50 km/h")
+    expect(page.locator("#speed")).to_have_text("50 / 400 km/h")
     # Invalid/missing camera bridge cannot qualify a check; no external model requested.
     page.locator("#cameraLaunch").click()
     expect(page.locator("#perception")).to_have_value("camera")
