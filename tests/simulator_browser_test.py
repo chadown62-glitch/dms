@@ -185,7 +185,6 @@ with sync_playwright() as p:
     page.locator("#scene").focus()
     page.keyboard.down("ArrowUp")
     page.clock.run_for(30000)
-    page.keyboard.up("ArrowUp")
     expect(page.locator("#speed")).to_have_text("400 / 400 km/h")
     expect(page.locator("#status")).to_contain_text("Overtaking aircraft in the simulation")
     with page.expect_download() as aircraft_start:
@@ -195,6 +194,7 @@ with sync_playwright() as p:
     assert pass_data["aircraftPass"]["phase"] in ("overtaking","receding"),pass_data["aircraftPass"]
     assert sum(e["type"]=="aircraft_overtake_started" for e in pass_data["events"])==1
     page.screenshot(path="artifacts/simulator-aircraft-overtake.png",full_page=True)
+    page.keyboard.up("ArrowUp")
     page.clock.run_for(4000)
     expect(page.locator("#status")).to_contain_text("Aircraft passed at simulated 400 km/h")
     with page.expect_download() as aircraft_passed:
