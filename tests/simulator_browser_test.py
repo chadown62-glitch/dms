@@ -41,6 +41,7 @@ with sync_playwright() as p:
     page.locator("#audio").check()
     expect(page.locator("#audio")).to_be_checked()
     page.locator("#audio").uncheck()
+    page.locator("#scene").focus()
     page.clock.run_for(1080)
     expect(page.locator("#lane")).to_have_text("2 / 3")
     page.keyboard.down("ArrowUp")
@@ -62,6 +63,8 @@ with sync_playwright() as p:
     expect(page.locator("#speed")).to_have_text("50 km/h")
     # Invalid/missing camera bridge cannot qualify a check; no external model requested.
     page.locator("#perception").select_option("camera")
+    expect(page.locator("#syntheticControls")).to_be_hidden()
+    expect(page.locator("#cameraControls")).to_be_visible()
     page.locator("#start").click()
     page.clock.run_for(200)
     expect(page.locator("#warning")).to_contain_text("UNAVAILABLE")
@@ -98,6 +101,8 @@ with sync_playwright() as p:
     page.clock.run_for(50)
     expect(page.locator("#warning")).to_contain_text("UNAVAILABLE")
     page.locator("#perception").select_option("synthetic")
+    expect(page.locator("#cameraControls")).to_be_hidden()
+    expect(page.locator("#syntheticControls")).to_be_visible()
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors,errors
