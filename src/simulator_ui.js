@@ -2,6 +2,13 @@
 (function(){
 const $=id=>document.getElementById(id),sim=new DMSSimulator.DrivingSimulator(),cv=$('scene'),ctx=cv.getContext('2d');
 const keys=new Set();let lastEvents='',lastHud=0;
+function updateMenu(){
+ const destination=location.hash||'#drivePanel';
+ for(const item of document.querySelectorAll('.header-nav a[href^="#"]')){
+  if(item.getAttribute('href')===destination)item.setAttribute('aria-current','location');else item.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('hashchange',updateMenu);updateMenu();
 const commission=new DMSSupervision.DirectionCommissioning(), supervisor=new DMSSupervision.LaneSupervisor(), engine=new DMS.Engine(),soundPolicy=new DMSSupervision.SoundPolicy(),alertHistory=new DMSSupervision.AlertHistory();
 let lastResult=engine.output,source='synthetic',audioContext=null,masterGain=null,audioNodes=new Set(),audioKind=null,lastMessage=null,lastSpeedSent=0,processedCrossings=new Set(),syntheticLast=null,sourceEpoch=1,audioEvents=[],audioSerial=0,offlineResults=null;
 function setText(id,value){const el=$(id);if(el.textContent!==value)el.textContent=value;}

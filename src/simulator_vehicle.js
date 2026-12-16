@@ -63,48 +63,87 @@ function makeTree(c,variant){
   for(let i=0;i<44;i++){const x=10+rr()*76,y=15+rr()*50;if(((x-48)/41)**2+((y-39)/27)**2>1)continue;ellipse(c,x,y,2+rr()*5,1.5+rr()*5,i%3===0?'#92a56866':i%3===1?'#294b3466':'#5f845766');}}
 }
 function makeLandscape(c){
- box(c,0,0,VW,VH,grad(c,0,0,0,210,[[0,'#6296bd'],[.55,'#a8c9db'],[1,'#e1e4d7']]));
- // Airy cloud shapes, ridgelines and vegetation are static layers, built once.
+ // Build all terrain materials once. Fine procedural strokes do not run on the camera clock.
  const rr=rng(741);
- for(let j=0;j<7;j++){const x=rr()*VW,y=21+rr()*78;for(let i=0;i<5;i++){const X=x+i*15,Y=y+rr()*8,rx=25+rr()*30,ry=5+rr()*9;c.save();c.translate(X,Y);c.scale(1,ry/rx);const cloud=c.createRadialGradient(0,0,rx*.08,0,0,rx);cloud.addColorStop(0,'#fffcef55');cloud.addColorStop(1,'#fffcef00');ellipse(c,0,0,rx,rx,cloud);c.restore();}}
- function ridge(points,fill){path(c,fill,p=>{p.moveTo(-20,205);p.lineTo(...points[0]);for(let i=1;i<points.length;i++){const [x,y]=points[i],prev=points[i-1];p.quadraticCurveTo((prev[0]+x)/2,prev[1],x,y);}p.lineTo(980,205);});}
- ridge([[-20,143],[58,101],[130,119],[205,78],[288,112],[358,94],[430,137],[526,119],[620,73],[711,113],[780,86],[850,124],[980,89]],'#96acb3');
- ridge([[-20,151],[70,121],[153,151],[258,108],[335,150],[420,132],[480,159],[571,125],[651,144],[746,104],[840,140],[980,113]],'#718e88');
- ridge([[-20,168],[77,139],[168,168],[257,148],[335,172],[440,151],[480,174],[582,156],[680,166],[790,141],[882,148],[980,166]],'#527766');
- box(c,0,HORIZON,VW,VH-HORIZON,grad(c,0,HORIZON,0,VH,[[0,'#98a781'],[.25,'#879765'],[.7,'#667d48'],[1,'#3f5b39']]));
- // Static ground variation: fine muted patches remain behind all moving objects.
- for(let i=0;i<420;i++){const y=178+rr()*150,x=rr()*VW,scale=(y-HORIZON)/130;ellipse(c,x,y,1+scale*(3+rr()*9),.5+scale*(.8+rr()*2),i%3===0?'#344d3030':i%3===1?'#a1a5783b':'#c3b78526');}
- // Terraced scrub and small groves on hillsides beside (never across) the road.
- for(let i=0;i<130;i++){const x=rr()*VW,y=153+rr()*32;if(x>435&&x<525)continue;const h=2+rr()*9;ellipse(c,x,y,2+h*.55,h*.5,i%3===0?'#6d895e':i%3===1?'#466c52':'#557c54');}
- // Small distant ochre buildings suggest a Mediterranean hillside without textures.
- for(const [x,y,w,h] of [[125,155,17,9],[145,160,20,11],[164,157,12,8],[803,153,16,10],[822,160,20,10]]){box(c,x,y,w,h,'#dbcfac');box(c,x+w*.8,y,w*.2,h,'#a8a48c');poly(c,[[x-2,y],[x+w/2,y-5],[x+w+2,y]],'#a76b51');box(c,x+w*.55,y+4,3,4,'#7b8276');}
+ box(c,0,0,VW,VH,grad(c,0,0,0,224,[[0,'#4686b4'],[.46,'#83b1d0'],[.76,'#b1d0de'],[1,'#e1e4d7']]));
+ const sun=c.createRadialGradient(170,32,1,170,32,200);sun.addColorStop(0,'#fff6d265');sun.addColorStop(1,'#fff6d200');box(c,0,0,VW,220,sun);
+ for(let j=0;j<9;j++){const x=rr()*VW,y=18+rr()*86;for(let i=0;i<8;i++){const X=x+i*15,Y=y+rr()*11,rx=22+rr()*38,ry=3+rr()*11;c.save();c.translate(X,Y);c.scale(1,ry/rx);const cloud=c.createRadialGradient(0,0,rx*.04,0,0,rx);cloud.addColorStop(0,'#fffcef78');cloud.addColorStop(.7,'#fffcef26');cloud.addColorStop(1,'#fffcef00');ellipse(c,0,0,rx,rx,cloud);c.restore();}}
+ // Fine ridge control points and shaded rock faces create atmosphere and believable relief.
+ function ridge(points,top,bottom,facets,seed){
+  const r=rng(seed),shape=p=>{p.moveTo(-20,211);for(const q of points)p.lineTo(...q);p.lineTo(980,211);};
+  path(c,grad(c,0,64,0,211,[[0,top],[1,bottom]]),shape);
+  c.save();c.beginPath();shape(c);c.closePath();c.clip();
+  for(let i=1;i<points.length-1;i++){const [x,y]=points[i],w=15+r()*65;poly(c,[[x,y],[x+w,y+15+r()*19],[x+w*1.6,198],[x+w*.15,198]],facets[i%facets.length]);}
+  for(let i=0;i<190;i++){const x=r()*VW,y=82+r()*110;stroke(c,x,y,x+2+r()*13,y+1+r()*6,i%3?'#344d4920':'#e0e0cf2b',.5+r());}
+  c.restore();
+ }
+ ridge([[-20,143],[39,119],[82,103],[126,128],[172,110],[205,78],[230,92],[252,88],[288,112],[327,106],[358,94],[388,118],[430,137],[488,126],[526,119],[577,96],[620,73],[635,82],[665,98],[711,113],[748,99],[780,86],[816,111],[850,124],[905,101],[980,89]],'#92aeb7','#a1b9bc',['#d2d6d22c','#54778d35'],19);
+ ridge([[-20,155],[30,137],[70,121],[116,139],[153,151],[200,130],[258,108],[283,124],[335,150],[372,140],[420,132],[480,159],[521,142],[571,125],[610,136],[651,144],[699,117],[746,104],[777,117],[840,140],[915,123],[980,113]],'#678b88','#839d90',['#c1c9a83b','#3e656545'],23);
+ ridge([[-20,168],[25,155],[77,139],[111,153],[168,168],[211,159],[257,148],[294,160],[335,172],[382,159],[440,151],[480,174],[530,166],[582,156],[645,164],[680,166],[730,155],[790,141],[827,148],[882,148],[928,155],[980,166]],'#527d66','#718c66',['#304f3c55','#a3ac6750'],29);
+ box(c,0,HORIZON,VW,VH-HORIZON,grad(c,0,HORIZON,0,VH,[[0,'#9aa379'],[.12,'#8c9969'],[.42,'#79864f'],[.77,'#596d3e'],[1,'#344e33']]));
+ // Meadows, terraces and straw-colored paths are baked into the static canvas.
+ for(const side of [-1,1])for(let i=0;i<5;i++){const x=480+side*(85+i*105),y=180+i*5;path(c,i%2?'#b9ad7160':'#596e4750',p=>{p.moveTo(x,y);p.lineTo(x+side*100,y-1);p.lineTo(x+side*165,y+14+i*5);p.lineTo(x+side*25,y+9+i*3);});}
+ for(let i=0;i<1850;i++){const y=178+rr()*207,x=rr()*VW,scale=(y-HORIZON)/180;ellipse(c,x,y,.6+scale*(1+rr()*8),.3+scale*(.4+rr()*2),['#324b2c2d','#c5b8783b','#b0aa6f35','#e0ce9b24','#4f693a38'][i%5]);}
+ for(let i=0;i<280;i++){const x=rr()*VW,y=146+rr()*43;if(x>435&&x<525)continue;const h=1+rr()*7;ellipse(c,x,y,1+h*.85,h*.3,i%3===0?'#889969':i%3===1?'#42694a':'#5f8050');}
+ // Village clusters: shaded stone facades, roof planes, windows, shutters and cypress outlines.
+ function house(x,y,w,h){
+  box(c,x,y,w,h,'#decba5');poly(c,[[x+w,y],[x+w*.74,y-4],[x+w*.74,y+h],[x+w,y+h]],'#ac9f85');
+  poly(c,[[x-2,y],[x+w*.46,y-h*.47],[x+w+2,y]],'#a5684d');poly(c,[[x+w*.46,y-h*.47],[x+w+2,y],[x+w*.72,y]],'#824d3c');
+  for(let i=0;i<2;i++){box(c,x+w*(.19+i*.40),y+h*.30,w*.13,h*.29,'#536862');box(c,x+w*(.16+i*.40),y+h*.30,w*.035,h*.29,'#82917b');}
+  box(c,x+w*.44,y+h*.63,w*.13,h*.37,'#8a826b');
+ }
+ for(const v of [[100,156,18,10],[123,152,20,12],[145,160,20,11],[166,154,14,9],[185,160,12,8],[768,155,17,10],[791,160,13,9],[811,149,20,12],[833,157,24,12],[858,160,14,9]])house(...v);
+ for(const [x,y,h] of [[91,166,14],[178,166,15],[758,166,18],[874,167,16]]){box(c,x,y-4,2,5,'#62553e');path(c,'#35583e',p=>{p.moveTo(x+1,y-h);p.quadraticCurveTo(x-6,y-2,x+1,y);p.quadraticCurveTo(x+7,y-2,x+1,y-h);});}
 }
 function makeCockpit(c){
- // Windscreen header / A pillars and a layered, original left-hand-drive dashboard.
- const dark=grad(c,0,0,0,370,[[0,'#17242b'],[.6,'#283840'],[1,'#111a20']]);
- poly(c,[[0,0],[960,0],[960,12],[0,12]],'#19252d');
- path(c,dark,p=>{p.moveTo(0,0);p.lineTo(42,0);p.lineTo(139,340);p.lineTo(108,383);p.lineTo(0,351);});
- path(c,dark,p=>{p.moveTo(918,0);p.lineTo(960,0);p.lineTo(960,351);p.lineTo(852,383);p.lineTo(821,340);});
- stroke(c,39,8,133,344,'#64727b',2);stroke(c,921,8,827,344,'#64727b',2);
- // Bonnet seen through windscreen; narrow enough that road stays legible.
- path(c,grad(c,0,319,0,391,[[0,'#748b92'],[.24,'#425c65'],[.65,'#30434c'],[1,'#192a35']]),p=>{p.moveTo(90,372);p.quadraticCurveTo(233,337,328,336);p.quadraticCurveTo(480,327,632,336);p.quadraticCurveTo(764,340,870,372);p.lineTo(960,400);p.lineTo(0,400);});
- stroke(c,329,339,235,361,'#96a5a9',1);stroke(c,631,339,725,361,'#96a5a9',1);
- path(c,grad(c,0,355,0,494,[[0,'#3f4b52'],[.18,'#27353e'],[.43,'#19252c'],[1,'#0e181e']]),p=>{p.moveTo(0,373);p.bezierCurveTo(164,347,252,363,383,364);p.bezierCurveTo(590,362,765,350,960,373);p.lineTo(960,540);p.lineTo(0,540);});
- path(c,'#131f27',p=>{p.moveTo(0,407);p.quadraticCurveTo(250,384,445,401);p.quadraticCurveTo(700,386,960,405);p.lineTo(960,540);p.lineTo(0,540);});
- c.strokeStyle='#7e9699';c.lineWidth=2;c.beginPath();c.moveTo(0,405);c.quadraticCurveTo(250,382,445,399);c.quadraticCurveTo(700,384,960,403);c.stroke();
- // Cluster bezel and dashboard trims; center console is a genuine dynamic display.
- path(c,'#070d12',p=>{p.moveTo(100,467);p.quadraticCurveTo(89,371,164,365);p.lineTo(341,365);p.quadraticCurveTo(412,371,398,467);});
- rounded(c,114,381,272,81,12,'#273740');rounded(c,120,386,260,72,8,'#0a141b');
- for(const x of [50,424,882]){rounded(c,x-32,402,64,28,8,'#394950');rounded(c,x-28,406,56,20,5,'#0b151b');for(let i=0;i<3;i++)stroke(c,x-22,410+i*5,x+22,410+i*5,'#5e6f73',1);}
- rounded(c,478,378,250,116,12,'#455860');rounded(c,483,383,240,106,8,'#0b1a22');
- rounded(c,745,419,111,85,10,'#35474e');rounded(c,749,423,103,77,7,'#10232d');
- for(let i=0;i<10;i++)stroke(c,490+i*22,505,500+i*22,505,'#78898d',2);
- // Rear-view mirror and side housings. Mirror views are illustrative, not clearance evidence.
- rounded(c,405,15,150,46,13,'#15242c');rounded(c,409,19,142,38,11,'#627c89');poly(c,[[410,57],[550,57],[504,36],[456,36]],'#3b494d');stroke(c,480,37,480,56,'#dedfd8',1);
- for(const x of [18,792]){rounded(c,x,268,150,70,19,'#101d23');rounded(c,x+5,273,140,60,15,'#536c78');box(c,x+11,286,128,45,'#7d9185');poly(c,[[x+11,331],[x+139,331],[x+93,286],[x+57,286]],'#454e50');stroke(c,x+57,287,x+11,331,'#c9d1c5',1);stroke(c,x+93,287,x+139,331,'#c9d1c5',1);}
- // Sculpted rim, spokes, and satin hub. The upper rim starts below the large speed digits.
- c.strokeStyle='#070d11';c.lineWidth=23;c.beginPath();c.ellipse(249,526,103,71,0,0,Math.PI*2);c.stroke();c.strokeStyle='#39474d';c.lineWidth=12;c.beginPath();c.ellipse(249,526,103,71,0,Math.PI,2*Math.PI);c.stroke();c.strokeStyle='#829093';c.lineWidth=1.3;c.beginPath();c.ellipse(249,526,112,79,0,Math.PI+.2,2*Math.PI-.2);c.stroke();
- poly(c,[[145,508],[207,511],[230,539],[150,527]],'#344149');poly(c,[[353,508],[291,511],[268,539],[348,527]],'#344149');rounded(c,205,507,88,52,21,grad(c,205,507,295,556,[[0,'#35444c'],[1,'#111b21']]));rounded(c,232,519,34,6,3,'#acb8b8');
+ // Windscreen and tactile materials: satin trim, leather grain, layered instrument hood.
+ const dark=grad(c,0,0,0,370,[[0,'#212a2e'],[.32,'#303b3f'],[.72,'#233038'],[1,'#141c22']]);
+ box(c,0,0,960,12,'#20272c');
+ path(c,dark,p=>{p.moveTo(0,0);p.lineTo(35,0);p.lineTo(119,335);p.lineTo(101,381);p.lineTo(0,349);});
+ path(c,dark,p=>{p.moveTo(925,0);p.lineTo(960,0);p.lineTo(960,349);p.lineTo(859,381);p.lineTo(841,335);});
+ stroke(c,35,7,115,336,'#778183',1.8);stroke(c,925,7,845,336,'#778183',1.8);
+ stroke(c,7,20,80,330,'#152126',2);stroke(c,953,20,880,330,'#152126',2);
+ // Top edge of a metallic bonnet with sculpted creases, windscreen reflections and wipers.
+ path(c,grad(c,0,324,0,394,[[0,'#879ca4'],[.23,'#536c75'],[.48,'#3f5964'],[1,'#1b303a']]),p=>{p.moveTo(77,371);p.bezierCurveTo(235,335,342,334,480,334);p.bezierCurveTo(618,334,725,335,883,371);p.lineTo(960,401);p.lineTo(0,401);});
+ path(c,'#c7dce015',p=>{p.moveTo(314,339);p.quadraticCurveTo(480,327,646,339);p.lineTo(729,354);p.quadraticCurveTo(480,343,231,354);});
+ stroke(c,348,339,235,361,'#b7c9cd',1);stroke(c,612,339,725,361,'#b7c9cd',1);
+ stroke(c,66,369,390,350,'#172a32',3);stroke(c,66,370,390,351,'#6b7b7f',1);
+ stroke(c,896,369,564,350,'#172a32',3);stroke(c,896,370,564,351,'#6b7b7f',1);
+ const dashShape=p=>{p.moveTo(0,368);p.bezierCurveTo(158,345,260,353,383,360);p.bezierCurveTo(590,359,771,345,960,368);p.lineTo(960,540);p.lineTo(0,540);};
+ path(c,grad(c,0,350,0,504,[[0,'#526065'],[.12,'#38474f'],[.28,'#26343b'],[.58,'#18262d'],[1,'#10181d']]),dashShape);
+ // Fine grain and seams are clipped to cached dash materials; no per-frame texture cost.
+ c.save();c.beginPath();dashShape(c);c.closePath();c.clip();
+ const r=rng(50872);
+ for(let i=0;i<4100;i++){const x=r()*VW,y=351+r()*190;box(c,x,y,.55+r()*1.5,.4+r()*.5,i%2?'#d8dcdd0b':'#0000001a');}
+ c.restore();
+ const trimShape=p=>{p.moveTo(0,408);p.quadraticCurveTo(250,383,445,401);p.quadraticCurveTo(700,386,960,403);p.lineTo(960,438);p.quadraticCurveTo(720,415,445,433);p.quadraticCurveTo(250,420,0,445);};
+ path(c,grad(c,0,393,0,445,[[0,'#85918f'],[.10,'#4e6465'],[.22,'#363f42'],[.7,'#17282d'],[1,'#31454a']]),trimShape);
+ for(let i=0;i<100;i++){const x=i*9.7,y=400-8*Math.sin(x/960*Math.PI);stroke(c,x,y,x+4,y-.3,'#a8b7b54a',.8);}
+ c.strokeStyle='#a5b1ad';c.lineWidth=1.5;c.beginPath();c.moveTo(0,409);c.quadraticCurveTo(250,384,445,402);c.quadraticCurveTo(700,387,960,404);c.stroke();
+ // Contoured instrument binnacle with twin dial bezels and sunken glass.
+ path(c,grad(c,0,348,0,451,[[0,'#424d53'],[.2,'#202a30'],[1,'#080e13']]),p=>{p.moveTo(96,467);p.bezierCurveTo(87,399,116,353,170,350);p.lineTo(327,350);p.bezierCurveTo(380,350,410,394,400,467);});
+ rounded(c,109,365,280,94,15,'#56666d');rounded(c,112,368,274,88,13,'#17272d');rounded(c,117,373,264,78,10,grad(c,0,373,0,451,[[0,'#192a35'],[.5,'#07131d'],[1,'#101e25']]));
+ // Passenger and center vents with a satin lip and individual louvers.
+ for(const [x,w] of [[49,62],[438,67],[886,84]]){rounded(c,x-w/2,401,w,32,8,'#11191d');rounded(c,x-w/2+2,403,w-4,28,6,'#526267');rounded(c,x-w/2+5,406,w-10,23,4,'#101a1f');for(let i=0;i<4;i++){stroke(c,x-w/2+10,409+i*5,x+w/2-10,409+i*5,'#718087',1);stroke(c,x-w/2+10,410+i*5,x+w/2-10,410+i*5,'#1b282d',1);}rounded(c,x-4,410,8,13,2,'#8b9b9e');}
+ // Floating infotainment frame and central console, lit warm metallic controls.
+ rounded(c,475,369,252,131,12,'#080f15');rounded(c,479,373,244,123,10,'#728287');rounded(c,482,376,238,117,8,grad(c,0,376,0,493,[[0,'#182e38'],[.2,'#10252e'],[1,'#08171f']]));
+ rounded(c,739,414,119,89,10,'#182429');rounded(c,742,417,113,83,8,'#576971');rounded(c,747,422,105,78,6,'#10232d');
+ rounded(c,478,505,248,32,7,'#070e12');for(let i=0;i<7;i++){const x=487+i*34;rounded(c,x,510,29,18,4,grad(c,0,510,0,528,[[0,'#526367'],[1,'#233237']]));stroke(c,x+8,517,x+21,517,i===3?'#df9f78':'#b0c1be',1);}
+ // Rear-view and side mirrors use explicitly illustrative views, not actual clearance.
+ rounded(c,403,15,154,47,13,'#080f13');rounded(c,406,18,148,42,11,'#52646b');rounded(c,411,22,138,34,8,'#7f9da8');
+ poly(c,[[412,56],[548,56],[504,36],[456,36]],'#3b494d');stroke(c,480,37,480,56,'#dedfd8',1);stroke(c,417,24,540,24,'#c2d0d44d',1);
+ for(const x of [18,792]){rounded(c,x,267,150,71,18,'#0c161b');rounded(c,x+3,270,144,65,16,'#58686d');rounded(c,x+7,274,136,57,12,'#5d8291');box(c,x+11,286,128,45,'#8d9d7c');poly(c,[[x+11,331],[x+139,331],[x+93,286],[x+57,286]],'#454e50');stroke(c,x+57,287,x+11,331,'#c9d1c5',1);stroke(c,x+93,287,x+139,331,'#c9d1c5',1);stroke(c,x+13,276,x+130,276,'#d7e5df80',1);}
+ // Realistic-size leather steering rim: lower part extends naturally beyond the field of view.
+ const cx=249,cy=507;
+ c.strokeStyle='#05090d';c.lineWidth=26;c.beginPath();c.ellipse(cx,cy,106,65,0,0,Math.PI*2);c.stroke();
+ c.strokeStyle=grad(c,0,438,0,540,[[0,'#6a7274'],[.23,'#38464c'],[.53,'#242f35'],[1,'#141e22']]);c.lineWidth=20;c.beginPath();c.ellipse(cx,cy,106,65,0,0,Math.PI*2);c.stroke();
+ c.strokeStyle='#9ca7a5';c.lineWidth=1.5;c.beginPath();c.ellipse(cx,cy,115,73,0,Math.PI+.18,2*Math.PI-.18);c.stroke();
+ for(let i=0;i<35;i++){const a=Math.PI+.2+i*(Math.PI-.4)/34;const x=cx+99*Math.cos(a),y=cy+58*Math.sin(a);stroke(c,x,y,x+4*Math.cos(a),y+3*Math.sin(a),'#bdad9470',.85);}
+ poly(c,[[144,486],[203,492],[230,521],[154,508]],'#131e23');poly(c,[[354,486],[295,492],[268,521],[344,508]],'#131e23');
+ poly(c,[[148,488],[202,494],[220,514],[158,505]],'#4e5e62');poly(c,[[350,488],[296,494],[278,514],[340,505]],'#4e5e62');
+ for(const x of [172,320]){rounded(c,x-15,493,30,13,3,'#19262d');stroke(c,x-8,499,x+8,499,'#b3c5c6',1);}
+ rounded(c,201,487,96,60,23,grad(c,201,487,295,546,[[0,'#657178'],[.25,'#36464e'],[1,'#152127']]));
+ rounded(c,208,495,82,44,17,'#24343b');rounded(c,237,506,24,12,5,'#aebfbe');txt(c,'DMS',249,515,8,'#263b3d');
 }
 function createScene(ctx,createCanvas){
  // Exactly two full-size raster layers, two tiny tree sprites and three mesh thumbnails.
@@ -118,17 +157,21 @@ function createScene(ctx,createCanvas){
   const strip=(left,right,fill)=>poly(ctx,[pr(left,z1),pr(right,z1),pr(right,z0),pr(left,z0)],fill);
   const patch=(left,right,near,far,fill)=>poly(ctx,[pr(left,far),pr(right,far),pr(right,near),pr(left,near)],fill);
   // Paved shoulders with ochre verge and edge line; fog gives depth to the asphalt.
-  strip(-7.7,7.7,'#b3aa8b');strip(-6.9,6.9,'#737c78');strip(-ROAD_HALF,ROAD_HALF,grad(ctx,0,HORIZON,0,410,[[0,'#848b86'],[.18,'#646b68'],[1,'#373f42']]));
+  strip(-8.1,8.1,'#b1a582');strip(-7.15,7.15,'#666e70');strip(-6.15,6.15,'#777e7a');
+  strip(-ROAD_HALF,ROAD_HALF,grad(ctx,0,HORIZON,0,410,[[0,'#929992'],[.13,'#757c78'],[.48,'#565e60'],[1,'#3a4143']]));
+  for(const side of [-1,1]){const x=side*6.28;strip(x-.05,x+.05,'#b9beb4');const kerb=side*7.42;strip(kerb-.08,kerb+.08,'#9c8b67');}
   // Longitudinal wear in wheel paths, subtle rather than distracting.
-  for(const center of [-3.6,0,3.6]){strip(center-.89,center-.5,'#212a2b0d');strip(center+.5,center+.89,'#212a2b0d');}
+  for(const center of [-3.6,0,3.6]){strip(center-.91,center-.49,'#212a2b10');strip(center+.49,center+.91,'#212a2b10');strip(center-.1,center+.10,'#b7bdb40a');}
   for(const side of [-1,1]){const edge=side*ROAD_HALF;strip(edge-.045,edge+.045,'#f2f1e7');}
   for(const z of recycledDepths(phase,12,21,6)){let end=Math.min(FAR,z+5.0);if(end>z)for(const x of [-1.8,1.8])patch(x-.055,x+.055,z,end,'#f6f5eb');}
   // Sparse deterministic surface seams (phase-locked and no per-frame random generator).
-  for(const z of recycledDepths(phase,30,9,13)){if(z<110)patch(-ROAD_HALF,ROAD_HALF,z,z+.025,'#1c27251e');}
+  for(const z of recycledDepths(phase,30,9,13)){if(z<110){patch(-ROAD_HALF,ROAD_HALF,z,z+.035,'#1c272531');patch(-ROAD_HALF,ROAD_HALF,z+.035,z+.055,'#b1b8b21f');}}
+  // Roadside gravel and verge details follow the same closed phase. Eco omits the decorative tufts.
+  if(quality==='balanced')for(const z of recycledDepths(phase,12,21,4)){if(z>92)continue;for(const side of [-1,1]){const x=side*7.62,near=Math.max(z0,z-.2),far=Math.min(FAR,z+.3);patch(x-.24,x+.24,near,far,'#514c342d');const [u,v]=pr(side*8.15,z),h=FOCAL*.14/z;stroke(ctx,u-h,v,u+h*.15,v-h*2.2,'#53643e',Math.max(.5,h*.25));stroke(ctx,u+h,v,u+h*.15,v-h*1.5,'#79804e',Math.max(.5,h*.18));}}
   // A second, sparser line of trees supplies depth/parallax in balanced mode.
   if(quality==='balanced')for(const z of recycledDepths(phase,60,5,39)){for(const side of [-1,1]){const n=Math.floor((phase+z)/60)%20,variant=n%2;const [x,y]=pr(side*(20+(n%3)*3),z),h=(4.8+variant*.8)*FOCAL/z,w=h*96/116;if(x+w>=0&&x-w<=VW)ctx.drawImage(trees[variant],x-w/2,y-h,w,h);}}
   // Guardrail rails are static world-space bands, posts and reflectors recycle.
-  for(const side of [-1,1]){const x=side*7.1;strip(x-.075,x+.075,'#424e4a');const railPoint=(h,z)=>{const [u,v]=pr(x,z);return [u,v-h*FOCAL/z];};poly(ctx,[railPoint(.72,FAR),railPoint(.85,FAR),railPoint(.85,NEAR),railPoint(.72,NEAR)],'#aab7b2');}
+  for(const side of [-1,1]){const x=side*7.1;strip(x-.075,x+.075,'#424e4a');const railPoint=(h,z)=>{const [u,v]=pr(x,z);return [u,v-h*FOCAL/z];};poly(ctx,[railPoint(.63,FAR),railPoint(.86,FAR),railPoint(.86,NEAR),railPoint(.63,NEAR)],'#717f7b');poly(ctx,[railPoint(.76,FAR),railPoint(.86,FAR),railPoint(.86,NEAR),railPoint(.76,NEAR)],'#c0cac4');}
   for(const z of recycledDepths(phase,20,13,9))for(const side of [-1,1]){const [x,y]=pr(side*7.1,z),h=.85*FOCAL/z,w=Math.max(1,.10*FOCAL/z);box(ctx,x-w/2,y-h,w,h,'#7f8e89');box(ctx,x-w/2,y-h,w,Math.max(1,h*.26),'#e4e8df');}
   // Fixed object budget; eco sparsifies the same recycled world without changing lane geometry.
   const spacing=quality==='eco'?40:30;const depths=recycledDepths(phase,spacing,Math.ceil(FAR/spacing)+1,17);
@@ -137,15 +180,15 @@ function createScene(ctx,createCanvas){
   const left=s.indicator==='left',right=s.indicator==='right';
   // Dynamic mirror indicator is intentionally an alert cue, not a sensor interpretation.
   for(const [x,side,active] of [[18,'L',left],[792,'R',right]]){const dashPhase=phase%12;for(let i=0;i<3;i++){const u=(i*4+dashPhase)%12/12,y=287+u*u*40;stroke(ctx,x+75,y,x+75,y+2+u*5,'#ecebe0',1+u*.6);}rounded(ctx,x+9,278,22,18,6,active?'#ba9c52':'#233943');txt(ctx,side,x+20,291,11,active?'#17232a':'#d7e5df');if(active){stroke(ctx,x+16,331,x+132,331,'#f4cc71',3);}}
-  txt(ctx,String(Math.round(s.speedKmh)),249,428,42,'#edf5f2');txt(ctx,'km/h',249,444,11,'#9bb2b8');
-  // Thin speed arc, no unsupported engine RPM or actual vehicle signal.
-  ctx.strokeStyle='#3d535a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(249,422,108,32,0,Math.PI*1.06,Math.PI*1.94);ctx.stroke();
-  ctx.strokeStyle='#72ddbe';ctx.beginPath();ctx.ellipse(249,422,108,32,0,Math.PI*1.06,Math.PI*(1.06+.88*s.speedKmh/130));ctx.stroke();
-  txt(ctx,'◀',144,416,20,left?'#83e3a8':'#3e5b55');txt(ctx,'▶',354,416,20,right?'#83e3a8':'#3e5b55');
-  txt(ctx,'SIMULATED VEHICLE',500,399,11,'#84aab5','left');txt(ctx,s.paused?'PAUSED':'DRIVE',706,399,11,s.paused?'#c3c4b8':'#7de3bd','right');
-  for(let i=0;i<3;i++){rounded(ctx,511+i*59,411,51,35,5,i===s.lane?'#2b8e82':'#263943');txt(ctx,String(i+1),536+i*59,434,16,i===s.lane?'#effaf5':'#82999f');}
+  // Large speed digits with a single bounded progress arc and readable digital indicators.
+  txt(ctx,String(Math.round(s.speedKmh)),249,422,42,'#f1f8f6');txt(ctx,'km/h',249,438,11,'#b6cbcc');
+  ctx.strokeStyle='#3d535a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*1.94);ctx.stroke();
+  ctx.strokeStyle='#77e0bd';ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*(1.06+.88*s.speedKmh/130));ctx.stroke();
+  txt(ctx,'◀',144,416,17,left?'#83e3a8':'#456461');txt(ctx,'▶',354,416,17,right?'#83e3a8':'#456461');
+  txt(ctx,'SIMULATED VEHICLE',500,395,11,'#84aab5','left');txt(ctx,s.paused?'PAUSED':'DRIVE',706,395,11,s.paused?'#c3c4b8':'#7de3bd','right');
+  for(let i=0;i<3;i++){rounded(ctx,511+i*59,407,51,36,6,i===s.lane?'#2b8e82':'#263943');txt(ctx,String(i+1),536+i*59,431,16,i===s.lane?'#effaf5':'#82999f');}
   txt(ctx,`Lane ${s.lane+1} / 3`,500,467,12,'#c7dce0','left');txt(ctx,s.indicator?`${s.indicator.toUpperCase()} CHECK`:'NO MANEUVER',706,467,11,s.indicator?'#f2ce7d':'#92adb4','right');
-  ctx.drawImage(vehicles[left?0:right?2:1],749,423);txt(ctx,'VEHICLE VIEW',800,515,10,'#b5cbcb');
+  ctx.drawImage(vehicles[left?0:right?2:1],749,423);txt(ctx,'SIM VIEW',800,513,10,'#b5cbcb');
   if(a&&a.key!=='NORMAL'&&!s.paused){const color=a.severity==='danger'?'#942537':a.severity==='fault'?'#303a45':'#765521';rounded(ctx,211,70,538,34,8,color);txt(ctx,a.title.toUpperCase(),480,92,14,'#fff');}
   ctx.restore();
  }

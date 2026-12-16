@@ -32,6 +32,16 @@ with sync_playwright() as p:
     expect(page.locator("#alertPanel")).to_have_attribute("data-severity","paused")
     assert page.locator("#warning").bounding_box()["y"] < 300
     assert page.locator("#cameraLaunch").bounding_box()["y"] < 300
+    # Full stationary driving view fits above the fold at a common laptop viewport.
+    page.evaluate("scrollTo(0,0)")
+    assert page.locator("#scene").evaluate("c=>{const r=c.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(page.locator('.header-nav a[href="#drivePanel"]')).to_have_attribute("aria-current","location")
+    page.locator('.header-nav a[href="#audioPanel"]').click()
+    expect(page.locator('.header-nav a[href="#audioPanel"]')).to_have_attribute("aria-current","location")
+    page.locator('.header-nav a[href="#drivePanel"]').click()
+    expect(page.locator('.header-nav a[href="#drivePanel"]')).to_have_attribute("aria-current","location")
+    page.evaluate("scrollTo(0,0)")
     assert page.locator("#scene").evaluate("(c)=>{const a=c.getContext('2d').getImageData(100,50,1,1).data;return a[3]===255;}")
     expect(page.locator("#sceneQuality")).to_have_value("auto")
     assert page.locator("#scene").evaluate("c=>c.width===960&&c.height===540")
