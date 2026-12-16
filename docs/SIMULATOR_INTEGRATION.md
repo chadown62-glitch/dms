@@ -41,3 +41,11 @@ Existing baseline gates, approved real speed source, independently labelled reco
 - Local native suite 150/150 (140 core + simulator, 10 evidence review). Independent seeded simulation: 100,000 observations, 3,542 crossings, 513 verified checks and 3,029 missed checks, zero oracle divergences and 128 bounded event records. No physical gaze accuracy claim.
 - SCRUM-112 software story closed after visual inspection and simulator CI. 112, 113 and 117 are software-closed; TC-24 physical rendering endurance, all draft requirement approvals and TC-30 remain open.
 - Runtime candidate for operator stationary test: 8b019e2f8b4b8038d1ae79f2c966178caa8f7f62. Use CPU reference; earlier experimental AUTO/GPU failure remains unresolved. Current full DMS/real inference CI results tracked on PR #30.
+
+
+## Camera setup usability correction (operator feedback, 16 Dec 2026)
+The original perception source dropdown was below the road and the real camera controls were buried inside a nested full DMS page. The operator could not find a camera connection control. This is a usability defect, not evidence of physical camera incompatibility.
+- Dedicated top-level Connect camera button; compact, side-by-side camera/control panel with direct native device listing, probe, explicit external-model consent, Start camera, Calibrate forward, Stop/reset, status, preview and report export.
+- Synthetic remains the no-camera default. Selecting camera opens setup only, not hardware. Switching to replay/synthetic replaces the embedded session and resets direction commissioning. Hardware access still needs localhost/HTTPS and browser permission.
+- Standalone DMS layout and inference/rule engine are unchanged; embedded layout reuses the actual controls.
+- Verification: the 26 local simulator tests and loopback delivery check passed; browser coverage now includes first-screen discoverability, source switches, consent gate and emulated-device probe. Physical Femto Bolt and live model calibration remain separate gates; do not mark them passed from emulated video.

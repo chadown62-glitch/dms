@@ -15,10 +15,29 @@ function audioFor(a,t){
 }
 $('audio').onchange=async()=>{if(!$('audio').checked){stopSound();return;}try{audioContext??=new (window.AudioContext||window.webkitAudioContext)();await audioContext.resume();}catch{$('audio').checked=false;$('sourceStatus').textContent='Audio unavailable; visual alerts remain active.';}};
 $('volume').oninput=()=>{if(Number($('volume').value)===0)stopSound();};
-$('perception').onchange=()=>{
- keys.clear();sim.pause();source=$('perception').value;resetPerception();$('syntheticControls').hidden=source!=='synthetic';$('cameraControls').hidden=source==='synthetic';
- const f=$('dmsFrame');if(source==='synthetic'){f.removeAttribute('src');}else if(location.origin==='null'){ $('sourceStatus').textContent='Camera integration requires localhost or HTTPS. Open via the existing launcher.'; }else {f.src='DMS.html?simulator=1';}
-};
+function selectSource(next){
+ if(next===source)return;
+ keys.clear();sim.pause();source=next;$('perception').value=source;resetPerception();$('orientation').value='0';
+ $('syntheticControls').hidden=source!=='synthetic';$('cameraControls').hidden=source==='synthetic';$('workspace').dataset.live=String(source!=='synthetic');
+ $('cameraLaunch').textContent=source==='camera'?'Disconnect / synthetic mode':source==='video'?'Switch to live camera':'Connect camera';
+ const f=$('dmsFrame');
+ if(source==='synthetic'){f.removeAttribute('src');return;}
+ $('cameraHeading').textContent=source==='camera'?'Live camera setup':'Local video replay setup';
+ if(location.origin==='null'||!window.isSecureContext){f.removeAttribute('src');$('cameraHelp').textContent='Camera requires localhost or HTTPS. Run bash Launch_Simulator.command in Terminal; do not open Simulator.html directly.';return;}
+ $('cameraHelp').textContent='Loading camera controls…';
+ f.src='DMS.html?simulator=1&source='+source;
+}
+$('perception').onchange=()=>selectSource($('perception').value);
+$('cameraLaunch').onclick=()=>selectSource(source==='camera'?'synthetic':'camera');
+$('dmsFrame').addEventListener('load',()=>{
+ if(source==='synthetic'||location.origin==='null'||!window.isSecureContext)return;
+ try{
+  const doc=$('dmsFrame').contentDocument;
+  if(doc?.getElementById('embeddedQuick')){
+   $('cameraHelp').textContent=source==='camera'?'Choose a camera, optionally probe it, approve the model download and press Start camera.':'Approve the model download and select a local test video.';
+  }else $('cameraHelp').textContent='Camera controls failed to load. Reopen using Launch_Simulator.command and check that all project files are present.';
+ }catch{$('cameraHelp').textContent='Camera setup could not be opened. Use the localhost launcher.';}
+});
 $('orientation').onchange=()=>{supervisor.invalidate();lastMessage=null;};
 window.addEventListener('message',event=>{
  if(source==='synthetic'||location.origin==='null'||event.origin!==location.origin||event.source!==$('dmsFrame').contentWindow||event.data?.type!=='dms-perception-v1')return;
@@ -52,7 +71,7 @@ function process(s,t){
 function showWarning(a,s,t){
  const el=$('warning');if(el.textContent!==a.text){el.textContent=a.text;el.dataset.severity=a.severity;}
  const z=source==='synthetic'?$('gaze').value:lastMessage?.zone||'unknown';
- const label=(source==='synthetic'?'SYNTHETIC TEST':source==='camera'?'LIVE CAMERA PROXY':'LOCAL VIDEO REPLAY')+' · gaze '+z+' · provisional 2 s / 200 ms policy'+(source!=='synthetic'&&Number($('orientation').value)===0?' · direction mapping not commissioned':'')+(source!=='synthetic'&&location.origin==='null'?' · use localhost launcher':'');
+ const label=(source==='synthetic'?'SYNTHETIC TEST':source==='camera'?'LIVE CAMERA PROXY':'LOCAL VIDEO REPLAY')+' · gaze '+z+' · provisional 2 s / 200 ms policy'+(source!=='synthetic'&&Number($('orientation').value)===0?' · direction mapping not commissioned':'')+(source!=='synthetic'&&(location.origin==='null'||!window.isSecureContext)?' · use localhost launcher':'');
  if($('sourceStatus').textContent!==label)$('sourceStatus').textContent=label;
  if(!s.paused)audioFor(a,t);else stopSound();
 }

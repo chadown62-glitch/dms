@@ -223,3 +223,28 @@ async function start(kind,file){stop();const id=epoch;calibrationSummary=null;ob
 
  }catch(e){if(id===epoch)stop('Cannot start vision: '+e.message,'FAULT');else if(loaded)closeModel(loaded);}finally{clearTimeout(timeout);}}
 $('inputProfile').onchange=()=>{if(['loading','camera','video'].includes(mode))stop('Inference input resolution changed. Start a new session and recalibrate.','FAULT');};$('inferenceDelegate').onchange=()=>{if(['loading','camera','video'].includes(mode))stop('Inference backend changed. Start a new session and recalibrate.','FAULT');setText('delegateActual','Not running');};$('driverZone').onchange=()=>{if(['loading','camera','video'].includes(mode))stop('Driver zone changed. Start a new session and recalibrate.','FAULT');};$('consent').onchange=()=>{if(!$('consent').checked&&['loading','camera','video'].includes(mode))stop('External vision consent withdrawn; camera/video stopped.','FAULT');};$('speed').oninput=()=>{$('speedValue').textContent=$('speed').value+' km/h';};$('run').onclick=()=>runSimulation(DMS.scenarios[Number($('scenario').value)]);$('manual').onchange=()=>manual();$('manualStart').onclick=()=>manual();$('stop').onclick=()=>{const probing=mode==='probe'||mode==='probe-loading';stop();if(probing)cameraReport('Probe cancelled; any late camera stream will be released.');};$('live').onclick=()=>start('camera');$('discoverCameras').onclick=()=>discoverCameras();$('probeCamera').onclick=()=>probeCamera();$('file').onchange=e=>{let f=e.target.files[0];if(f)start('video',f);e.target.value='';};$('calibrate').onclick=()=>{if(!['camera','video'].includes(mode))return;base=null;observationMetrics?.interrupt('operator_calibration');samples=new DMS.CalibrationWindow();calibrationSummary=samples.snapshot();$('calibrationReport').textContent='Starting calibration…';engine.prev='unknown';engine.run=0;engine.episodeFactor=null;engine.recovery=0;show(engine.fail('Calibration in progress'));status('Hold a natural forward gaze for at least 2 seconds.');};$('export').onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify({prototype:'0.4.0-rc.1',buildFingerprint:document.querySelector('meta[name="dms-build"]').content,currentMode:mode,visionEvidence:visionEvidence?{...visionEvidence,calibrationCurrentlyValid:visionEvidence.active&&!!base,overlayAtExport:$('landmarkOverlay').checked}:null,calibration:calibrationSummary,observationMetrics:observationMetrics?.snapshot()??null,pipelineMetrics:pipelineMetrics?.snapshot()??null,events:[...log].reverse()},null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='dms-events.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='idle')stop('Paused because page became hidden. Restart required.','FAULT');});window.addEventListener('pagehide',()=>{if(mode!=='idle')stop('Page closed.');});for(let i=0;i<DMS.scenarios.length;i++)$('scenario').add(new Option(DMS.scenarios[i].name,i));show(engine.output);
+
+// A focused embedded presentation, using the same real camera controls and handlers.
+// The standalone DMS page retains its original layout. No permission is requested by opening this panel.
+if(simulatorEmbedded){
+ const replay=new URLSearchParams(location.search).get('source')==='video';
+ const main=document.querySelector('main'),quick=document.createElement('section'),details=document.createElement('details');
+ quick.id='embeddedQuick';quick.setAttribute('aria-label',replay?'Video replay controls':'Live camera controls');
+ const heading=document.createElement('h2');heading.textContent=replay?'Video replay':'Camera connection';quick.append(heading);
+ const step=document.createElement('p');step.className='embedded-step';step.textContent=replay?'1. Approve the model download. 2. Choose a test video. 3. Calibrate forward.':'1. Choose or probe a camera. 2. Approve the model download. 3. Start camera. 4. Calibrate forward.';quick.append(step);
+ const move=(id,target=quick)=>target.append($(id));
+ const label=(id,target=quick)=>{const el=document.querySelector('label[for="'+id+'"]');if(el)target.append(el);move(id,target);};
+ const controls=(...ids)=>{const group=document.createElement('div');group.className='controls embedded-buttons';ids.forEach(id=>move(id,group));quick.append(group);};
+ if(!replay){label('cameraDevice');controls('discoverCameras','probeCamera');move('cameraReport');}
+ quick.append($('consent').closest('label'));
+ if(replay){label('file');controls('calibrate','stop');}else controls('live','calibrate','stop');
+ move('message');move('calibrationReport');
+ const preview=document.createElement('div');preview.className='embedded-preview';move('cameraView',preview);quick.append(preview);
+ const metrics=document.createElement('div');metrics.className='embedded-status';move('state',metrics);move('quality',metrics);quick.append(metrics);
+ const settings=document.createElement('details');settings.className='embedded-settings';const settingsHeading=document.createElement('summary');settingsHeading.textContent='Camera performance settings (CPU by default)';settings.append(settingsHeading);label('inferenceDelegate',settings);label('inputProfile',settings);label('driverZone',settings);settings.append($('landmarkOverlay').closest('label'));move('delegateActual',settings);quick.append(settings);
+ controls('export');
+ const summary=document.createElement('summary');summary.textContent='Advanced DMS diagnostics';details.append(summary);
+ const grid=main.querySelector('.grid');details.append(grid);
+ main.replaceChildren(quick,details);
+ document.documentElement.classList.add('simulator-embedded');
+}

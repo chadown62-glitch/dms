@@ -32,7 +32,7 @@ See [privacy/dependency review](docs/PRIVACY_DEPENDENCY_REVIEW.md). Vendor docum
 For a stationary demo, double-click `Launch_Simulator.command` on macOS, or use
 `python3 -m http.server 8000 --bind 127.0.0.1` from the extracted project
 and open http://localhost:8000/Simulator.html. The Mac launcher serves only the allowlisted UI assets.
-The page starts paused, synthetic gaze selected and sound off. Select a gaze zone, start, then
+The page starts paused, synthetic gaze selected and sound off. The **Connect camera** button is at the top, beside the source selector. It opens the dedicated camera panel next to the road; the camera remains off until you explicitly click Probe camera or Start camera. Choose the device, approve the model download, click Start camera, then Calibrate forward. For offline simulation, select a gaze zone, start, then
 use left/right, up/down and Escape. To test real perception choose Live camera, use the embedded
 DMS controls to consent, start the camera, calibrate forward, and actively commission the raw left/right
 mapping while stationary. Select Local replay for local video. Do not mix simulated and camera evidence.

@@ -1,4 +1,4 @@
-"""Browser smoke test using only repository files; no camera or external downloads."""
+"""Browser smoke test: local fixture and browser-emulated camera; no hardware or external models."""
 import json
 import os
 from pathlib import Path
@@ -6,14 +6,14 @@ from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 files={"/Simulator.html":("Simulator.html","text/html"),"/src/simulator_core.js":("src/simulator_core.js","application/javascript"),"/src/simulator_ui.js":("src/simulator_ui.js","application/javascript"),"/src/core.js":("src/core.js","application/javascript"),"/src/simulator_supervision.js":("src/simulator_supervision.js","application/javascript"),"/src/simulator_vehicle.js":("src/simulator_vehicle.js","application/javascript"),"/DMS.html":("DMS.html","text/html")}
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
+    browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"),args=["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream"])
     page=browser.new_page(viewport={"width":1280,"height":900})
     errors=[]; unexpected=[]
     page.on("pageerror",lambda e: errors.append(str(e)))
     def route(r):
         from urllib.parse import urlparse
         u=urlparse(r.request.url)
-        if u.netloc=="simulator.test" and u.path in files:
+        if u.netloc=="localhost:8765" and u.path in files:
             path,mime=files[u.path]
             r.fulfill(status=200,body=(root/path).read_bytes(),content_type=mime)
         else:
@@ -21,9 +21,11 @@ with sync_playwright() as p:
             r.abort()
     page.route("**/*",route)
     page.clock.install()
-    page.goto("http://simulator.test/Simulator.html")
+    page.goto("http://localhost:8765/Simulator.html")
     expect(page.locator("#lane")).to_have_text("2 / 3")
     expect(page.locator("#status")).to_contain_text("Paused")
+    expect(page.locator("#cameraLaunch")).to_be_visible()
+    assert page.locator("#cameraLaunch").bounding_box()["y"] < 300
     assert page.locator("#scene").evaluate("(c)=>{const a=c.getContext('2d').getImageData(100,50,1,1).data;return a[3]===255;}")
     page.locator("#start").click()
     page.locator("#gaze").select_option("left")
@@ -62,7 +64,8 @@ with sync_playwright() as p:
     expect(page.locator("#lane")).to_have_text("2 / 3")
     expect(page.locator("#speed")).to_have_text("50 km/h")
     # Invalid/missing camera bridge cannot qualify a check; no external model requested.
-    page.locator("#perception").select_option("camera")
+    page.locator("#cameraLaunch").click()
+    expect(page.locator("#perception")).to_have_value("camera")
     expect(page.locator("#syntheticControls")).to_be_hidden()
     expect(page.locator("#cameraControls")).to_be_visible()
     page.locator("#start").click()
@@ -77,6 +80,13 @@ with sync_playwright() as p:
     page.locator("#start").click()
     frame=page.frame_locator("#dmsFrame")
     expect(frame.locator("#state")).to_be_visible()
+    expect(frame.locator("#embeddedQuick")).to_be_visible()
+    expect(frame.locator("#live")).to_be_visible()
+    expect(frame.locator("#probeCamera")).to_be_visible()
+    expect(frame.locator("#consent")).not_to_be_checked()
+    expect(frame.locator("#calibrate")).to_be_disabled()
+    assert frame.locator("#live").bounding_box()["y"] < 700
+    expect(page.locator("#cameraHelp")).to_contain_text("Start camera")
     def injection(zone, calibrated=True, offset=0, source="camera", epoch=99):
         frame.locator("body").evaluate("""(el,o)=>{const parent=window.parent;parent.postMessage({
           type:'dms-perception-v1',source:o.source,epoch:o.epoch,zone:o.zone,calibrated:o.calibrated,
@@ -106,6 +116,30 @@ with sync_playwright() as p:
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors,errors
+    assert not unexpected,unexpected
+    # Real browser camera API exercised against Chromium's emulated video device.
+    # No actual hardware, no external model and no perception accuracy claim.
+    probe=browser.new_page(viewport={"width":1280,"height":800})
+    probe.route("**/*",route)
+    probe.context.grant_permissions(["camera"],origin="http://localhost:8765")
+    probe.goto("http://localhost:8765/Simulator.html")
+    probe.locator("#cameraLaunch").click()
+    camera=probe.frame_locator("#dmsFrame")
+    expect(camera.locator("#live")).to_be_visible()
+    assert camera.locator("#live").bounding_box()["y"] < 700
+    camera.locator("#live").click()
+    expect(camera.locator("#message")).to_contain_text("approve the external model")
+    camera.locator("#discoverCameras").click()
+    expect(camera.locator("#cameraReport")).to_contain_text("selectable camera(s)")
+    camera.locator("#probeCamera").click()
+    expect(camera.locator("#cameraReport")).to_contain_text("Probe passed: 3 distinct decoded frames",timeout=20000)
+    expect(camera.locator("#calibrate")).to_be_disabled()
+    probe.screenshot(path="artifacts/simulator-camera-setup.png",full_page=True)
+    probe.locator("#perception").select_option("video")
+    expect(camera.locator("#file")).to_be_visible()
+    expect(camera.locator("#live")).not_to_be_visible()
+    probe.locator("#perception").select_option("synthetic")
+    expect(probe.locator("#cameraControls")).to_be_hidden()
     assert not unexpected,unexpected
     browser.close()
     print("PASS: rendering, simulated left/right check, missing camera fail-closed, export, reset and responsive layout")
