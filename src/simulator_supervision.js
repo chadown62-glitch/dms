@@ -81,15 +81,16 @@ function soundPattern(alert,volume){
 }
 class SoundPolicy{
  constructor(){this.reset();}
- reset(){this.lastSignature=null;this.lastRank=0;this.lastTime=-Infinity;}
+ reset(){this.lastSignature=null;this.lastRank=0;this.lastTime=-Infinity;this.lastFaultTime=-Infinity;}
  next(alert,t,enabled,volume){
   const pattern=enabled?soundPattern(alert,volume):null;
   if(!pattern){this.lastSignature=null;return null;}
   if(!Number.isFinite(t)||t<this.lastTime)return null;
   const signature=alert.key+':'+(alert.stage||'active'), rank=presentation(alert.key,alert.stage).rank;
   if(signature===this.lastSignature)return null;
+  if(alert.key==='FAULT'&&t-this.lastFaultTime<3000)return null;
   if(t-this.lastTime<650&&rank<=this.lastRank)return null;
-  this.lastSignature=signature;this.lastRank=rank;this.lastTime=t;return pattern;
+  this.lastSignature=signature;this.lastRank=rank;this.lastTime=t;if(alert.key==='FAULT')this.lastFaultTime=t;return pattern;
  }
 }
 // Presentation transitions only, never individual frames. The bounded log does not prove a warning was heard.

@@ -70,7 +70,7 @@ test('sound signatures bounded and distinguish urgency, no tone for paused/norma
 test('flapping equal priorities debounced; pause/reset re-arms warning',()=>{
  const p=new SoundPolicy(), fault=selectAlert({state:'FAULT'},null,false), normal=selectAlert({state:'FORWARD'},null,true);
  a.ok(p.next(fault,0,true,.08));a.equal(p.next(normal,100,true,.08),null);a.equal(p.next(fault,120,true,.08),null);
- a.ok(p.next(fault,700,true,.08));p.reset();a.ok(p.next(fault,720,true,.08));
+ a.equal(p.next(fault,700,true,.08),null);a.ok(p.next(fault,3000,true,.08));p.reset();a.ok(p.next(fault,3020,true,.08));
 });
 test('bounded alert timeline logs transitions including pause, source and crossing phase, not frames',()=>{
  const log=new AlertHistory(), normal=selectAlert({state:'FORWARD'},null,true),

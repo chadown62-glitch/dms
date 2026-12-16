@@ -98,7 +98,8 @@ with sync_playwright() as p:
     expect(frame.locator("#probeCamera")).to_be_visible()
     expect(frame.locator("#consent")).not_to_be_checked()
     expect(frame.locator("#calibrate")).to_be_disabled()
-    assert frame.locator("#live").bounding_box()["y"] < 700
+    page.screenshot(path="artifacts/simulator-camera-layout.png",full_page=True)
+    assert frame.locator("#live").bounding_box()["y"] < 700, frame.locator("#live").bounding_box()
     expect(page.locator("#cameraHelp")).to_contain_text("Start camera")
     def injection(zone, calibrated=True, offset=0, source="camera", epoch=99):
         frame.locator("body").evaluate("""(el,o)=>{const parent=window.parent;parent.postMessage({

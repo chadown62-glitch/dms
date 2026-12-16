@@ -73,7 +73,7 @@ $('audioTest').onclick=async()=>{
 function selectSource(next){
  if(next===source)return;
  keys.clear();sim.pause();stopSound();soundPolicy.reset();source=next;$('perception').value=source;resetPerception();$('orientation').value='0';
- $('syntheticControls').hidden=source!=='synthetic';$('cameraControls').hidden=source==='synthetic';$('workspace').dataset.live=String(source!=='synthetic');
+ $('syntheticControls').hidden=source!=='synthetic';$('cameraControls').hidden=source==='synthetic';$('mappingPanel').hidden=source==='synthetic';$('workspace').dataset.live=String(source!=='synthetic');
  $('cameraLaunch').textContent=source==='camera'?'Disconnect / synthetic mode':source==='video'?'Switch to live camera':'Connect camera';
  const f=$('dmsFrame');
  if(source==='synthetic'){f.removeAttribute('src');return;}
@@ -137,8 +137,9 @@ function showWarning(a,s,t){
  setText('gazeState',s.paused?'Not monitoring':!valid?'Unverified / unknown':z==='closed'?'Eyes closed':z==='away'?'Off center':z.charAt(0).toUpperCase()+z.slice(1));
  for(const side of ['left','right']){
   const check=!s.paused&&supervisor.check(side,t,t);
-  const c=$(side+'Card');c.dataset.ready=String(Boolean(check));
+  const c=$(side+'Card');
   const pending=s.maneuver?.direction===side&&!s.maneuver.crossed, missed=supervisor.alert?.direction===side;
+  c.dataset.ready=String(Boolean(check&&!missed));c.dataset.missed=String(Boolean(!s.paused&&missed));
   setText(side+'Check',s.paused?'Not monitoring':missed?'Missed at crossing':check?'Recent check observed':pending?'Check not verified':'No recent check');
  }
  if(alertHistory.observe(a,s.simElapsedMs,source)){
