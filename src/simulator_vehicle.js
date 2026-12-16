@@ -22,8 +22,8 @@ function viewTransform([px,py,pz],yaw=0){
  // Elevated rear-quarter camera: higher world points are closer, not farther.
  return [X,Y*cb+Z*sb,-Y*sb+Z*cb+8.5];
 }
-function draw(ctx,x,y,w,h,yaw=0){
- ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.fillStyle='#122333';ctx.fillRect(x,y,w,h);
+function draw(ctx,x,y,w,h,yaw=0,options={}){
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();if(options.background!==false){ctx.fillStyle='#122333';ctx.fillRect(x,y,w,h);}
  // Rotate actual world-space mesh; transform to elevated camera space.
  const transform=v=>viewTransform(v,yaw);
  const projected=faces.map(f=>{const v=f.v.map(transform);return {v,color:f.color,depth:v.reduce((n,p)=>n+p[2],0)/v.length};}).sort((a,b)=>b.depth-a.depth);
@@ -56,6 +56,10 @@ function txt(c,s,x,y,size,color,align='center',weight=600){c.fillStyle=color;c.f
 function drawAircraft(c,x,y,scale,color='#e7f2eb'){
  c.save();c.translate(x,y);c.scale(scale,scale);c.fillStyle='#213944';c.beginPath();c.moveTo(-33,0);c.lineTo(-15,-3);c.lineTo(-8,-11);c.lineTo(-3,-11);c.lineTo(-6,-3);c.lineTo(22,-1.5);c.lineTo(33,0);c.lineTo(22,1.5);c.lineTo(-6,3);c.lineTo(-3,11);c.lineTo(-8,11);c.lineTo(-15,3);c.lineTo(-28,6);c.lineTo(-33,5);c.lineTo(-30,1);c.closePath();c.fill();c.strokeStyle='#ffffffaa';c.lineWidth=1.1;c.stroke();c.restore();
 }
+function drawTrain(c,x,y,scale){
+ c.save();c.translate(x,y);c.scale(scale,scale);c.fillStyle='#27343a';c.fillRect(-8,25,178,4);for(let i=0;i<3;i++){const bx=i*56;c.fillStyle=i===0?'#344e5a':'#38525c';c.fillRect(bx,1,51,24);c.fillStyle='#a5bdc0';for(let j=0;j<4;j++)c.fillRect(bx+5+j*11,5,7,8);c.fillStyle='#c2cec5';c.fillRect(bx+49,4,3,18);c.fillStyle='#151d21';for(const wx of [bx+10,bx+39]){c.beginPath();c.arc(wx,29,4,0,Math.PI*2);c.fill();}}c.fillStyle='#d3b86e';c.fillRect(0,23,163,2);c.restore();
+}
+function drawWings(c,cx,cy,progress){const p=Math.max(0,Math.min(1,progress)),span=18+100*p;for(const sign of [-1,1]){c.beginPath();c.moveTo(cx+sign*7,cy);c.lineTo(cx+sign*span,cy-30*p);c.lineTo(cx+sign*(span-8),cy-7*p);c.lineTo(cx+sign*8,cy+6);c.closePath();c.fillStyle='#b9d1d6';c.fill();c.strokeStyle='#e7f2ef';c.lineWidth=1.5;c.stroke();c.beginPath();c.moveTo(cx+sign*10,cy);c.lineTo(cx+sign*(span-9),cy-12*p);c.strokeStyle='#527b88';c.stroke();}}
 function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 function makeTree(c,variant){
  // Small cached sprites: shaded umbrella pines and cypresses, drawn far-to-near.
@@ -154,7 +158,7 @@ function createScene(ctx,createCanvas){
  const landscape=layer(VW,VH,makeLandscape),cockpit=layer(VW,VH,makeCockpit);
  const trees=[0,1].map(i=>layer(96,116,c=>makeTree(c,i)));
  const vehicles=[-.2,0,.2].map(yaw=>layer(103,77,c=>draw(c,0,0,103,77,yaw)));
- function drawScene(s,a,quality='balanced'){
+ function drawScene(s,a,quality='balanced',viewMode='cockpit'){
   const q=profile(quality),cameraX=s.x*3.6,phase=s.roadPhaseM,pr=(x,z)=>projectRoad(x,z,cameraX),z0=NEAR,z1=FAR;
   ctx.save();ctx.setTransform(q.width/VW,0,0,q.height/VH,0,0);ctx.drawImage(landscape,0,0);
   const strip=(left,right,fill)=>poly(ctx,[pr(left,z1),pr(right,z1),pr(right,z0),pr(left,z0)],fill);
@@ -179,30 +183,42 @@ function createScene(ctx,createCanvas){
   // Fixed object budget; eco sparsifies the same recycled world without changing lane geometry.
   const spacing=quality==='eco'?40:30;const depths=recycledDepths(phase,spacing,Math.ceil(FAR/spacing)+1,17);
   for(let i=0;i<depths.length;i++){const z=depths[i],segment=(Math.floor((phase+z)/spacing))%(1200/spacing);for(const side of [-1,1]){const variant=(segment+(side===1?2:0))%3===0?1:0;const [x,y]=pr(side*(10.3+(segment%4)*1.6),z),h=(variant===1?5.5:6.5)*FOCAL/z,w=h*96/116;if(x+w<0||x-w>VW||y-h>VH)continue;ellipse(ctx,x,y,w*.43,Math.max(1,w*.09),'#26372555');ctx.drawImage(trees[variant],x-w/2,y-h,w,h);}}
-  ctx.drawImage(cockpit,0,0);
+  if(viewMode==='cockpit')ctx.drawImage(cockpit,0,0);
   const left=s.indicator==='left',right=s.indicator==='right';
   // Dynamic mirror indicator is intentionally an alert cue, not a sensor interpretation.
   for(const [x,side,active] of [[18,'L',left],[792,'R',right]]){const dashPhase=phase%12;for(let i=0;i<3;i++){const u=(i*4+dashPhase)%12/12,y=287+u*u*40;stroke(ctx,x+75,y,x+75,y+2+u*5,'#ecebe0',1+u*.6);}rounded(ctx,x+9,278,22,18,6,active?'#ba9c52':'#233943');txt(ctx,side,x+20,291,11,active?'#17232a':'#d7e5df');if(active){stroke(ctx,x+16,331,x+132,331,'#f4cc71',3);}}
-  // Aircraft overtaking sequence is a purely illustrative, bounded vector animation.
-  const flight=s.aircraftPass;
-  if(flight){
-   if(flight.phase==='approach'||flight.phase==='overtaking'||flight.phase==='receding'){
-    const p=Math.min(1,flight.elapsedMs/6200);let ax,ay,as;
-    if(p<.37){const q=p/.37;ax=592+198*q;ay=137-25*q;as=.22+.48*q;}
-    else if(p<.73){const q=(p-.37)/.36;ax=790+38*q;ay=112+15*q;as=.70+.12*q;}
-    else{const q=(p-.73)/.27;ax=828+90*q;ay=127+12*q;as=.82-.35*q;}
-    for(let i=0;i<7;i++){const u=(i*37+Math.floor(flight.elapsedMs/90)*13)%VW;stroke(ctx,u,35+(i%4)*22,u-10-(i%3)*7,34+(i%4)*22,'#f1f7f359',.8);}
-    if(ax<830)drawAircraft(ctx,ax,ay,as);
-    if(flight.phase!=='approach'){rounded(ctx,347,120,266,25,7,'#10232bd9');txt(ctx,'OVERTAKING AIRCRAFT  |  SIMULATION',480,137,10,'#e3f2ef');}
-   }else{
-    drawAircraft(ctx,864,303,.16,'#f4f3e7');
-    rounded(ctx,335,120,290,25,7,'#14352fd9');txt(ctx,'AIRCRAFT PASSED  |  SIMULATION',480,137,11,'#a8f4dc');
+  // Train overtake, drift, wing deployment and takeoff are stylized simulation-only effects.
+  const stunt=s.stuntSequence,stuntPhase=stunt?.phase;
+  if(stunt&&(stuntPhase==='train_approach'||stuntPhase==='train_overtake')){
+   const k=Math.min(1,stunt.elapsedMs/2800),tx=820-320*k,ty=198+16*k,scale=.48+.42*k;
+   drawTrain(ctx,tx,ty,scale);
+   rounded(ctx,331,111,298,25,7,'#10232bd9');txt(ctx,'TRAIN OVERTAKE  |  SIMULATION',480,128,11,'#e3f2ef');
+  }else if(stuntPhase==='drift'){
+   rounded(ctx,355,111,250,25,7,'#5d331ed9');txt(ctx,'DRIFT  |  SIMULATION',480,128,12,'#ffe2a1');
+   for(let i=0;i<5;i++){stroke(ctx,372+i*18,425+i*2,340+i*18,430+i*2,'#d7e5df75',2);}
+  }else if(stuntPhase==='wings_deploy'){
+   rounded(ctx,343,111,274,25,7,'#17384bd9');txt(ctx,'WINGS DEPLOYING  |  SIMULATION',480,128,11,'#d2f3ff');
+  }else if(stuntPhase==='takeoff'||stuntPhase==='airborne'){
+   rounded(ctx,352,111,256,25,7,'#17384bd9');txt(ctx,'AIRBORNE  |  SIMULATION',480,128,11,'#d2f3ff');
+   for(let i=0;i<5;i++)stroke(ctx,380+i*32,164,368+i*32,184,'#f1f7f359',1);
+  }
+  if(viewMode==='thirdPerson'){
+   const takeoff=stuntPhase==='takeoff'?Math.min(1,(stunt.elapsedMs-5600)/2600):stuntPhase==='airborne'?1:0;
+   const drifting=stuntPhase==='drift'?Math.sin(stunt.elapsedMs/85)*.30:stuntPhase==='takeoff'?.18:0;
+   const y=347-takeoff*158,scale=1-takeoff*.28,cx=480,cy=y+48*scale;
+   ctx.save();ctx.translate(cx,cy);ctx.scale(scale,scale);ctx.translate(-cx,-cy);
+   draw(ctx,cx-105,y,210,157,drifting,{background:false});
+   if(stuntPhase==='wings_deploy'||stuntPhase==='takeoff'||stuntPhase==='airborne'){
+    const wingProgress=stuntPhase==='wings_deploy'?Math.min(1,(stunt.elapsedMs-4200)/1400):1;
+    drawWings(ctx,cx,cy+18,wingProgress);
    }
+   if(stuntPhase==='airborne')stroke(ctx,cx-90,cy+18,cx+90,cy+18,'#d7e6ea80',2);
+   ctx.restore();
   }
   // Large speed digits with a single bounded progress arc and readable digital indicators.
   txt(ctx,String(Math.round(s.speedKmh)),249,416,42,'#f1f8f6');txt(ctx,'km/h',249,430,11,'#b6cbcc');
   ctx.strokeStyle='#3d535a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*1.94);ctx.stroke();
-  ctx.strokeStyle=s.speedKmh>=400?'#f0cf75':'#77e0bd';ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*(1.06+.88*s.speedKmh/400));ctx.stroke();
+  ctx.strokeStyle=s.speedKmh>=500?'#f0cf75':'#77e0bd';ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*(1.06+.88*s.speedKmh/500));ctx.stroke();
   txt(ctx,'◀',144,416,17,left?'#83e3a8':'#456461');txt(ctx,'▶',354,416,17,right?'#83e3a8':'#456461');
   txt(ctx,'SIMULATED VEHICLE',500,395,11,'#84aab5','left');txt(ctx,s.paused?'PAUSED':'DRIVE',706,395,11,s.paused?'#c3c4b8':'#7de3bd','right');
   for(let i=0;i<3;i++){rounded(ctx,511+i*59,407,51,36,6,i===s.lane?'#2b8e82':'#263943');txt(ctx,String(i+1),536+i*59,431,16,i===s.lane?'#effaf5':'#82999f');}

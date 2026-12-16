@@ -103,3 +103,11 @@ The original perception source dropdown was below the road and the real camera c
 ### Exact-head verification — fb0dae6 (16 Dec 2026)
 - Simulator verification [49813496014](https://github.com/chadown62-glitch/dms/actions/runs/49813496014) passed deterministic and Chromium jobs. Browser coverage held throttle through 400 km/h, verified the aircraft pass phase and event export, then verified the completed pass and exactly one pass event. Native core/supervision suite passed 40/40 locally.
 - Physical Femto Bolt commissioning, actual road-speed input, vehicle dynamics, human-factors review and real aircraft-relative performance remain outside this stationary illustrative simulation and are not claimed as validated.
+
+
+## 16 Dec 2026 — 500 km/h stunt sequence and third-person view
+- Simulation cap raised to 500 km/h, with the same bounded acceleration model and lane policy timing derived from the configured ceiling.
+- At 500 km/h, one resettable cinematic plays: the car passes a stylized train, drifts, unfolds visual wings, takes off and stays in an airborne scene state. Each phase is exported as bounded simulator events. Reset rearms the sequence.
+- Added a cockpit / third-person view toggle button and V shortcut. The stunt automatically enters third-person for visibility; resetting returns the camera to cockpit.
+- This is an illustrative stationary-game animation only. Wings are visual, with no aerodynamic, flight, vehicle-control or real train interaction model. No DMS camera policy changes.
+- Added deterministic phase, uniqueness and reset coverage plus browser checks for the view toggle, top-speed trigger, train pass and persistent airborne state.

@@ -99,7 +99,7 @@ with sync_playwright() as p:
     assert [e["type"] for e in data["supervision"]["events"]]==["directional_check_observed","missed_directional_check"],data["supervision"]["events"]
     page.locator("#reset").click()
     expect(page.locator("#lane")).to_have_text("2 / 3")
-    expect(page.locator("#speed")).to_have_text("50 / 400 km/h")
+    expect(page.locator("#speed")).to_have_text("50 / 500 km/h")
     # Invalid/missing camera bridge cannot qualify a check; no external model requested.
     page.locator("#cameraLaunch").click()
     expect(page.locator("#perception")).to_have_value("camera")
@@ -179,29 +179,36 @@ with sync_playwright() as p:
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path="artifacts/simulator-mobile.png",full_page=True)
-    # Reach 400 km/h with the simulation throttle and verify the aircraft cinematic events.
+    # Verify the view toggle, 500 km/h limit and full train/drift/flight cinematic.
+    page.locator("#viewToggle").click()
+    expect(page.locator("#viewToggle")).to_have_attribute("aria-pressed","true")
+    page.keyboard.press("v")
+    expect(page.locator("#viewToggle")).to_have_attribute("aria-pressed","false")
     page.locator("#reset").click()
     page.locator("#start").click()
     page.locator("#scene").focus()
     page.keyboard.down("ArrowUp")
-    page.clock.run_for(30000)
-    expect(page.locator("#speed")).to_have_text("400 / 400 km/h")
-    expect(page.locator("#status")).to_contain_text("Overtaking aircraft in the simulation")
-    with page.expect_download() as aircraft_start:
+    page.clock.run_for(45000)
+    expect(page.locator("#speed")).to_have_text("500 / 500 km/h")
+    expect(page.locator("#viewToggle")).to_have_attribute("aria-pressed","true")
+    expect(page.locator("#status")).to_contain_text("simulation")
+    with page.expect_download() as stunt_start:
         page.locator("#export").click()
-    pass_data=json.loads(Path(aircraft_start.value.path()).read_text())
-    assert pass_data["speedKmh"]==400
-    assert pass_data["aircraftPass"]["phase"] in ("overtaking","receding"),pass_data["aircraftPass"]
-    assert sum(e["type"]=="aircraft_overtake_started" for e in pass_data["events"])==1
-    page.screenshot(path="artifacts/simulator-aircraft-overtake.png",full_page=True)
+    stunt_data=json.loads(Path(stunt_start.value.path()).read_text())
+    assert stunt_data["speedKmh"]==500
+    assert stunt_data["stuntSequence"]["phase"] in ("train_approach","train_overtake","drift","wings_deploy","takeoff","airborne"),stunt_data["stuntSequence"]
+    assert sum(e["type"]=="stunt_sequence_started" for e in stunt_data["events"])==1
+    assert sum(e["type"]=="train_overtaken" for e in stunt_data["events"])==1
+    page.screenshot(path="artifacts/simulator-third-person-train.png",full_page=True)
+    page.clock.run_for(9000)
+    expect(page.locator("#status")).to_contain_text("Airborne in the simulation")
+    with page.expect_download() as airborne:
+        page.locator("#export").click()
+    flight_data=json.loads(Path(airborne.value.path()).read_text())
+    assert flight_data["stuntSequence"]["phase"]=="airborne"
+    assert sum(e["type"]=="car_airborne" for e in flight_data["events"])==1
+    page.screenshot(path="artifacts/simulator-third-person-flight.png",full_page=True)
     page.keyboard.up("ArrowUp")
-    page.clock.run_for(4000)
-    expect(page.locator("#status")).to_contain_text("Aircraft passed at simulated 400 km/h")
-    with page.expect_download() as aircraft_passed:
-        page.locator("#export").click()
-    passed_data=json.loads(Path(aircraft_passed.value.path()).read_text())
-    assert passed_data["aircraftPass"]["phase"]=="passed"
-    assert sum(e["type"]=="aircraft_overtake_passed" for e in passed_data["events"])==1
     assert not errors,errors
     assert not unexpected,unexpected
     # Real browser camera API exercised against Chromium's emulated video device.
@@ -243,4 +250,4 @@ with sync_playwright() as p:
     expect(probe.locator("#cameraControls")).to_be_hidden()
     assert not unexpected,unexpected
     browser.close()
-    print("PASS: rendering, 400 km/h physics, aircraft cinematic, camera safety logic and responsive layout")
+    print("PASS: 500 km/h physics, train drift flight cinematic, third-person view, camera logic and responsive layout")
