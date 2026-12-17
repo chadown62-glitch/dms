@@ -195,7 +195,7 @@ with sync_playwright() as p:
     expect(page.locator("#garage-car")).to_have_value("coupe")
     page.locator('.header-nav a[href="#drivePanel"]').click()
     page.screenshot(path="artifacts/simulator-mobile.png",full_page=True)
-    # Verify unlimited high-speed acceleration and the staged stunt cinematic.
+    # Verify measured sporty acceleration, the automatic DCT dashboard and the 500 km/h stunt.
     page.locator("#viewToggle").click()
     expect(page.locator("#viewToggle")).to_have_attribute("aria-pressed","true")
     page.keyboard.press("v")
@@ -204,29 +204,44 @@ with sync_playwright() as p:
     page.locator("#start").click()
     page.locator("#scene").focus()
     page.keyboard.down("ArrowUp")
-    page.clock.run_for(1500)
+    for _ in range(420):
+        page.clock.run_for(100)
+        speed=float(page.locator("#speed").inner_text().split(" ")[0].replace(",",""))
+        if speed>=500:
+            break
+    assert speed>=500, f"Sporty car did not reach the cinematic threshold: {speed} km/h"
+    expect(page.locator("#gear")).to_have_text("7")
+    expect(page.locator("#rpm")).to_contain_text("rpm")
+    assert page.locator("#tachometer").evaluate("(el) => Number(el.value)")>0
     expect(page.locator("#speed")).to_contain_text("km/h · NO LIMIT")
     expect(page.locator("#viewToggle")).to_have_attribute("aria-pressed","true")
+    page.clock.run_for(1600)
     expect(page.locator("#status")).to_contain_text("Passing the simulated train")
     with page.expect_download() as stunt_start:
         page.locator("#export").click()
     stunt_data=json.loads(Path(stunt_start.value.path()).read_text())
     assert stunt_data["speedKmh"]>500
+    assert stunt_data["gear"]==7 and 850<=stunt_data["engineRpm"]<=12000
     assert stunt_data["stuntSequence"]["phase"]=="train_overtake",stunt_data["stuntSequence"]
     assert sum(e["type"]=="stunt_sequence_started" for e in stunt_data["events"])==1
     assert sum(e["type"]=="train_overtaken" for e in stunt_data["events"])==1
     page.screenshot(path="artifacts/simulator-third-person-train.png",full_page=True)
     page.clock.run_for(30000)
-    assert float(page.locator("#speed").inner_text().split(" ")[0].replace(",",""))>6000000
+    speed=float(page.locator("#speed").inner_text().split(" ")[0].replace(",",""))
+    assert speed>500 and speed<1000
     expect(page.locator("#status")).to_contain_text("Airborne in the simulation")
     with page.expect_download() as airborne:
         page.locator("#export").click()
     flight_data=json.loads(Path(airborne.value.path()).read_text())
-    assert flight_data["speedKmh"]>6000000
+    assert 500<flight_data["speedKmh"]<1000
     assert flight_data["maxSpeedKmh"] is None
+    assert flight_data["speedLimit"]=="unlimited"
+    assert flight_data["gear"]==7 and flight_data["engineRpm"]>0
     assert flight_data["stuntSequence"]["phase"]=="airborne"
     assert sum(e["type"]=="car_airborne" for e in flight_data["events"])==1
     page.screenshot(path="artifacts/simulator-third-person-flight.png",full_page=True)
+    page.keyboard.up("ArrowUp")
+
     page.keyboard.up("ArrowUp")
     assert not errors,errors
     assert not unexpected,unexpected

@@ -124,3 +124,10 @@ The original perception source dropdown was below the road and the real camera c
 - Simulator snapshots label the top speed as unlimited. The HUD groups large speed values and the canvas gauge saturates visually without affecting the reported number. Unthrottled drag remains bounded; braking is increased correspondingly.
 - Deterministic and browser tests verify unbounded increase past 6,000,000 km/h, no configured maximum, and that the 500 km/h stunt still runs once and ends airborne. DMS validation deliberately rejects such unrealistic values as vehicle speed; this feature is confined to the virtual visualization.
 - No physical vehicle or flight behavior is represented.
+
+
+## 17 Dec 2026 — sports-car acceleration and automatic transmission
+- Replaced the prior exaggerated throttle with a progressive response, a seven-speed automatic dual-clutch sport gearbox, short shift interruptions, a torque curve, engine RPM, braking and speed-dependent aerodynamic drag.
+- Added a digital dashboard with gear, tachometer and redline cues to both the page telemetry and cockpit display. Gear-shift events and current gear/RPM are included in simulator context exports.
+- There is no programmed speed limiter or hard upper-speed clamp. The speed curve follows the simulated engine, gearing and aerodynamic drag; the 500 km/h train/drift/flight trigger remains in place for this fictional high-performance vehicle.
+- Added deterministic checks for throttle ramp, seven-gear progression, RPM and the absence of a configured speed ceiling; browser smoke checks the dashboard and 500 km/h cinematic. The feature remains a stationary visual simulator, not measured vehicle dynamics.

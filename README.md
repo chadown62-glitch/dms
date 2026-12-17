@@ -50,7 +50,7 @@ The original procedural cockpit includes speed indicator, illustrative mirrors, 
 
 ### Unlimited simulated speed, stunt sequence and camera view
 
-The stationary simulator starts at 50 km/h. Hold **↑** for an extremely aggressive 10,000× throttle boost; there is no configured speed cap. The test campaign verifies speeds above 6,000,000 km/h. Hold **↓** to brake. At the first simulated crossing of 500 km/h, the resettable cinematic passes a stylized train, drifts, deploys visual wings and takes off into a persistent airborne scene. Use the **Third-person view** button or press **V** to switch between cockpit and third-person views; the stunt automatically switches to third-person and Reset returns to cockpit view. Speed, train and flight are illustrative stationary-simulation data only, not a physical driving or flight model.
+The stationary simulator starts at 50 km/h. Hold **↑** for progressive sport-car acceleration; the automatic 7-speed dual-clutch gearbox shifts through the gears, with gear and engine RPM shown on the digital dashboard. Hold **↓** to brake. There is no software speed limiter; engine power, gearing and aerodynamic drag shape the simulated speed. At the first crossing of 500 km/h, the resettable cinematic passes a stylized train, drifts, deploys visual wings and takes off into a persistent airborne scene. Use the **Third-person view** button or press **V** to switch between cockpit and third-person views; the stunt automatically switches to third-person and Reset returns to cockpit view. Speed, train and flight are illustrative stationary-simulation data only, not a physical driving or flight model.
 
 
 ### Garage and car customization

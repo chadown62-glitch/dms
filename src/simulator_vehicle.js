@@ -224,11 +224,13 @@ function createScene(ctx,createCanvas){
    if(stuntPhase==='airborne')stroke(ctx,cx-90,cy+18,cx+90,cy+18,'#d7e6ea80',2);
    ctx.restore();
   }
-  // Large speed digits with a single bounded progress arc and readable digital indicators.
+  // Digital speed, transmission gear and an engine-speed bar that turns red near redline.
   const speedText=s.speedKmh<100000000?Math.round(s.speedKmh).toLocaleString('en-US'):Number(s.speedKmh).toExponential(2);txt(ctx,speedText,249,416,speedText.length>8?22:speedText.length>6?30:42,'#f1f8f6');txt(ctx,'km/h',249,430,11,'#b6cbcc');
   ctx.strokeStyle='#3d535a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*1.94);ctx.stroke();
-  ctx.strokeStyle=s.speedKmh>=500?'#f0cf75':'#77e0bd';ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*(1.06+.88*Math.min(1,s.speedKmh/500)));ctx.stroke();
+  ctx.strokeStyle='#77e0bd';ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*(1.06+.88*Math.min(1,s.speedKmh/650)));ctx.stroke();
   txt(ctx,'◀',144,416,17,left?'#83e3a8':'#456461');txt(ctx,'▶',354,416,17,right?'#83e3a8':'#456461');
+  rounded(ctx,371,396,69,50,7,'#102027');txt(ctx,'SPORT',405,407,8,'#a8c0c2');txt(ctx,String(s.gear),405,434,23,'#edf6ef');txt(ctx,'DCT',405,444,8,'#a8c0c2');
+  rounded(ctx,145,443,209,7,3,'#293b40');rounded(ctx,145,443,209*Math.min(1,s.engineRpm/s.redlineRpm),7,3,s.engineRpm>s.redlineRpm*.88?'#df735d':'#62d9b4');txt(ctx,Math.round(s.engineRpm).toLocaleString('en-US')+' RPM',250,466,9,'#b6cbcc');
   txt(ctx,'SIMULATED VEHICLE',500,395,11,'#84aab5','left');txt(ctx,s.paused?'PAUSED':'DRIVE',706,395,11,s.paused?'#c3c4b8':'#7de3bd','right');
   for(let i=0;i<3;i++){rounded(ctx,511+i*59,407,51,36,6,i===s.lane?'#2b8e82':'#263943');txt(ctx,String(i+1),536+i*59,431,16,i===s.lane?'#effaf5':'#82999f');}
   txt(ctx,`Lane ${s.lane+1} / 3`,500,467,12,'#c7dce0','left');txt(ctx,s.indicator?`${s.indicator.toUpperCase()} CHECK`:'NO MANEUVER',706,467,11,s.indicator?'#f2ce7d':'#92adb4','right');
