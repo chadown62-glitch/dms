@@ -117,3 +117,10 @@ The original perception source dropdown was below the road and the real camera c
 - Added a Garage menu and interactive preview with four procedural body presets, paint and wheel colors, multi-spoke/aero/rally wheel styles, ride-height adjustment, rear spoiler/track wing, stripe liveries and underbody lighting.
 - Build settings persist in local browser storage, restore across reloads, can be reset, and feed the third-person rendered vehicle. No external models or assets were added.
 - Browser checks cover each control, persistence state, preview rendering and reset. Presets are visual only and do not claim changes to vehicle handling or real automotive fitment.
+
+
+## 17 Dec 2026 — unlimited high-power simulated acceleration
+- Removed the simulator's hard speed clamp. Virtual throttle now applies 240,000 km/h per second (10,000× the prior 24 km/h/s base acceleration); the independent 500 km/h stunt trigger remains a one-shot threshold crossing.
+- Simulator snapshots label the top speed as unlimited. The HUD groups large speed values and the canvas gauge saturates visually without affecting the reported number. Unthrottled drag remains bounded; braking is increased correspondingly.
+- Deterministic and browser tests verify unbounded increase past 6,000,000 km/h, no configured maximum, and that the 500 km/h stunt still runs once and ends airborne. DMS validation deliberately rejects such unrealistic values as vehicle speed; this feature is confined to the virtual visualization.
+- No physical vehicle or flight behavior is represented.

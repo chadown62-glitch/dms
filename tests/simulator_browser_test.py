@@ -99,7 +99,7 @@ with sync_playwright() as p:
     assert [e["type"] for e in data["supervision"]["events"]]==["directional_check_observed","missed_directional_check"],data["supervision"]["events"]
     page.locator("#reset").click()
     expect(page.locator("#lane")).to_have_text("2 / 3")
-    expect(page.locator("#speed")).to_have_text("50 / 500 km/h")
+    expect(page.locator("#speed")).to_have_text("50 km/h · NO LIMIT")
     # Invalid/missing camera bridge cannot qualify a check; no external model requested.
     page.locator("#cameraLaunch").click()
     expect(page.locator("#perception")).to_have_value("camera")
@@ -195,7 +195,7 @@ with sync_playwright() as p:
     expect(page.locator("#garage-car")).to_have_value("coupe")
     page.locator('.header-nav a[href="#drivePanel"]').click()
     page.screenshot(path="artifacts/simulator-mobile.png",full_page=True)
-    # Verify the view toggle, 500 km/h limit and full train/drift/flight cinematic.
+    # Verify unlimited high-speed acceleration and the staged stunt cinematic.
     page.locator("#viewToggle").click()
     expect(page.locator("#viewToggle")).to_have_attribute("aria-pressed","true")
     page.keyboard.press("v")
@@ -204,28 +204,26 @@ with sync_playwright() as p:
     page.locator("#start").click()
     page.locator("#scene").focus()
     page.keyboard.down("ArrowUp")
-    page.clock.run_for(30000)
-    # Wait specifically for the visible train-pass phase, rather than taking a late airborne screenshot.
-    for _ in range(450):
-        if "Passing the simulated train" in page.locator("#status").inner_text():
-            break
-        page.clock.run_for(100)
-    expect(page.locator("#speed")).to_have_text("500 / 500 km/h")
+    page.clock.run_for(1500)
+    expect(page.locator("#speed")).to_contain_text("km/h · NO LIMIT")
     expect(page.locator("#viewToggle")).to_have_attribute("aria-pressed","true")
     expect(page.locator("#status")).to_contain_text("Passing the simulated train")
     with page.expect_download() as stunt_start:
         page.locator("#export").click()
     stunt_data=json.loads(Path(stunt_start.value.path()).read_text())
-    assert stunt_data["speedKmh"]==500
+    assert stunt_data["speedKmh"]>500
     assert stunt_data["stuntSequence"]["phase"]=="train_overtake",stunt_data["stuntSequence"]
     assert sum(e["type"]=="stunt_sequence_started" for e in stunt_data["events"])==1
     assert sum(e["type"]=="train_overtaken" for e in stunt_data["events"])==1
     page.screenshot(path="artifacts/simulator-third-person-train.png",full_page=True)
-    page.clock.run_for(9000)
+    page.clock.run_for(30000)
+    assert float(page.locator("#speed").inner_text().split(" ")[0].replace(",",""))>6000000
     expect(page.locator("#status")).to_contain_text("Airborne in the simulation")
     with page.expect_download() as airborne:
         page.locator("#export").click()
     flight_data=json.loads(Path(airborne.value.path()).read_text())
+    assert flight_data["speedKmh"]>6000000
+    assert flight_data["maxSpeedKmh"] is None
     assert flight_data["stuntSequence"]["phase"]=="airborne"
     assert sum(e["type"]=="car_airborne" for e in flight_data["events"])==1
     page.screenshot(path="artifacts/simulator-third-person-flight.png",full_page=True)
@@ -271,4 +269,4 @@ with sync_playwright() as p:
     expect(probe.locator("#cameraControls")).to_be_hidden()
     assert not unexpected,unexpected
     browser.close()
-    print("PASS: 500 km/h physics, train drift flight cinematic, third-person view, camera logic and responsive layout")
+    print("PASS: unlimited acceleration, 6,000,000+ km/h, train drift flight cinematic and garage")

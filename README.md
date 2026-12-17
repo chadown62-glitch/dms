@@ -48,9 +48,9 @@ The original procedural cockpit includes speed indicator, illustrative mirrors, 
 
 **Graphics → Auto (camera friendly)** is the default: 960 × 540 at a 30 FPS visual cap in synthetic mode, and 768 × 432 at a 20 FPS visual cap for camera or video replay. Balanced and Eco can also be chosen manually. This changes only the simulator visualization, not the camera inference resolution, observation cadence, speed policy or alert thresholds. A paused, unchanged scene is not redrawn. The visual mirrors are illustrative and cannot establish actual blind-spot clearance.
 
-### Simulated speed, stunt sequence and camera view
+### Unlimited simulated speed, stunt sequence and camera view
 
-The stationary simulator starts at 50 km/h. Hold **↑** to accelerate toward a simulated 500 km/h limit and **↓** to brake. Power tapers with speed, aerodynamic drag slows coasting, braking strengthens at speed, and lane changes take longer as speed rises. At 500 km/h, the resettable cinematic passes a stylized train, drifts, deploys visual wings and takes off into a persistent airborne scene. Use the **Third-person view** button or press **V** to switch between cockpit and third-person views; the stunt automatically switches to third-person and Reset returns to cockpit view. All vehicle, speed and flight effects are illustrative stationary-simulation data only, not a physical driving or flight model.
+The stationary simulator starts at 50 km/h. Hold **↑** for an extremely aggressive 10,000× throttle boost; there is no configured speed cap. The test campaign verifies speeds above 6,000,000 km/h. Hold **↓** to brake. At the first simulated crossing of 500 km/h, the resettable cinematic passes a stylized train, drifts, deploys visual wings and takes off into a persistent airborne scene. Use the **Third-person view** button or press **V** to switch between cockpit and third-person views; the stunt automatically switches to third-person and Reset returns to cockpit view. Speed, train and flight are illustrative stationary-simulation data only, not a physical driving or flight model.
 
 
 ### Garage and car customization

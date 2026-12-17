@@ -225,9 +225,9 @@ function createScene(ctx,createCanvas){
    ctx.restore();
   }
   // Large speed digits with a single bounded progress arc and readable digital indicators.
-  txt(ctx,String(Math.round(s.speedKmh)),249,416,42,'#f1f8f6');txt(ctx,'km/h',249,430,11,'#b6cbcc');
+  const speedText=s.speedKmh<100000000?Math.round(s.speedKmh).toLocaleString('en-US'):Number(s.speedKmh).toExponential(2);txt(ctx,speedText,249,416,speedText.length>8?22:speedText.length>6?30:42,'#f1f8f6');txt(ctx,'km/h',249,430,11,'#b6cbcc');
   ctx.strokeStyle='#3d535a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*1.94);ctx.stroke();
-  ctx.strokeStyle=s.speedKmh>=500?'#f0cf75':'#77e0bd';ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*(1.06+.88*s.speedKmh/500));ctx.stroke();
+  ctx.strokeStyle=s.speedKmh>=500?'#f0cf75':'#77e0bd';ctx.beginPath();ctx.ellipse(249,410,108,31,0,Math.PI*1.06,Math.PI*(1.06+.88*Math.min(1,s.speedKmh/500)));ctx.stroke();
   txt(ctx,'◀',144,416,17,left?'#83e3a8':'#456461');txt(ctx,'▶',354,416,17,right?'#83e3a8':'#456461');
   txt(ctx,'SIMULATED VEHICLE',500,395,11,'#84aab5','left');txt(ctx,s.paused?'PAUSED':'DRIVE',706,395,11,s.paused?'#c3c4b8':'#7de3bd','right');
   for(let i=0;i<3;i++){rounded(ctx,511+i*59,407,51,36,6,i===s.lane?'#2b8e82':'#263943');txt(ctx,String(i+1),536+i*59,431,16,i===s.lane?'#effaf5':'#82999f');}
