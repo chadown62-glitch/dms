@@ -84,8 +84,7 @@ function selectDriverFace(faces,zone='all'){
 // A detected face with sane spatial landmarks is distinct from valid eye geometry.
 // This does not establish identity or make an UNKNOWN observation valid.
 function hasSpatialFace(lm){
- const a=lm?.[234],b=lm?.[454];
- return !!a&&!!b&&[a,b].every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1)&&Math.hypot(a.x-b.x,a.y-b.y)>=.08;
+ return spatialSignature(lm)!==null;
 }
 // Ephemeral spatial evidence, not identity recognition. Only used to
 // decide whether rejected calibration samples require discarding a window.
@@ -205,6 +204,17 @@ function classify(f,base){
  return 'forward';
 }
 
+function directionalProxy(f,base,obs,orientation){
+ if(obs==='forward'||obs==='closed')return obs;
+ if(obs!=='away'||!f||!base||![1,-1].includes(orientation))return 'unknown';
+ const [hx,ex,hy,ey]=['headX','eyeX','headY','eyeY'].map(k=>f[k]-base[k]);
+ if(![hx,ex,hy,ey].every(Number.isFinite)||Math.abs(hy)>.075||Math.abs(ey)>.065)return 'away';
+ const head=Math.abs(hx)>.10?Math.sign(hx):0,eye=Math.abs(ex)>.15?Math.sign(ex):0;
+ if((head&&eye&&head!==eye)||(!head&&!eye))return 'away';
+ // Raw camera x must be mapped by a stationary left/right commissioning check.
+ return (head||eye)*orientation<0?'left':'right';
+}
+
 function observationReason(f,base,faceCount,obs){
  if(faceCount===0)return 'no_face';
  if(faceCount!==1)return 'multiple_faces';
@@ -219,17 +229,81 @@ function observationReason(f,base,faceCount,obs){
  }
  return obs==='away'?'off_center':'forward';
 }
+// Diagnostic-only breakdown of the original uncertainty categories. No thresholds
+// are relaxed; the decision and continuity engines never consume these details.
+function observationDetail(f,base,reason){
+ if(reason==='eye_visibility'){
+  if(lidOnlyValid(f))return 'lid_only_not_confirmed';
+  if(!valid(f)||!valid(base))return 'geometry_unavailable';
+  const a=f.openA<base.openA*.55,b=f.openB<base.openB*.55;
+  return a&&b?'both_apertures_low':a?'aperture_a_low':b?'aperture_b_low':'eye_visibility_other';
+ }
+ if(reason==='ambiguous_gaze'&&valid(f)&&valid(base)){
+  const axes=[['head_x_transition','headX',.075],['head_y_transition','headY',.055],['eye_x_transition','eyeX',.11],['eye_y_transition','eyeY',.05]].filter(([,k,limit])=>Math.abs(f[k]-base[k])>limit).map(([name])=>name);
+  return axes.length===1?axes[0]:axes.length>1?'multiple_transition_axes':'gaze_transition_other';
+ }
+ return reason;
+}
+// Short self-directed bench samples. Instructed targets are not independently
+// verified labels, and these observations cannot affect warning decisions.
+const TRIAL_TARGETS=['forward','left','right','down','closed'];
+const TRIAL_ZONES=['forward','left','right','away','closed','unknown'];
+class GuidedObservationTrial {
+ constructor(){this.active=null;this.records=[];}
+ start(target,calibrationId=null){
+  if(this.active||!TRIAL_TARGETS.includes(target))return false;
+  this.active={target,calibrationId,first:null,last:null,previous:null,durationsMs:{},reasonDurationMs:{},observedMs:0};
+  return true;
+ }
+ finish(status,reason=null){
+  if(!this.active)return false;
+  const a=this.active;
+  this.records.push({target:a.target,calibrationId:a.calibrationId,status,reason,observedMs:a.observedMs,durationsMs:{...a.durationsMs},reasonDurationMs:{...a.reasonDurationMs}});
+  this.records=this.records.slice(-12);this.active=null;return true;
+ }
+ cancel(reason='operator_cancelled'){return this.finish('aborted',reason);}
+ record(t,rawZone,detail,calibrated){
+  const a=this.active;if(!a)return false;
+  if(!calibrated)return this.cancel('calibration_invalid');
+  if(!Number.isFinite(t)||t<0||(a.last!==null&&(t<=a.last||t-a.last>DEFAULTS.maxGapMs)))return this.cancel('frame_discontinuity');
+  const zone=TRIAL_ZONES.includes(rawZone)?rawZone:'unknown';
+  const why=typeof detail==='string'&&/^[a-z_]{1,60}$/.test(detail)?detail:'unspecified';
+  if(a.first===null)a.first=t;
+  if(a.last!==null){
+   const dt=Math.max(0,Math.min(t,a.first+4000)-Math.max(a.last,a.first+1000));
+   if(dt){const p=a.previous;a.durationsMs[p.zone]=(a.durationsMs[p.zone]||0)+dt;a.reasonDurationMs[p.detail]=(a.reasonDurationMs[p.detail]||0)+dt;a.observedMs+=dt;}
+  }
+  a.last=t;a.previous={zone,detail:why};
+  if(t-a.first>=4000)this.finish('completed');
+  return true;
+ }
+ snapshot(){const a=this.active;return {schema:'guided-observation-1',groundTruth:false,orientation:'raw camera image direction, not mapped driver direction',settlingMs:1000,sampleMs:3000,active:a?{target:a.target,calibrationId:a.calibrationId,elapsedMs:a.first===null?0:a.last-a.first,observedMs:a.observedMs}:null,records:this.records.map(r=>({...r,durationsMs:{...r.durationsMs},reasonDurationMs:{...r.reasonDurationMs}}))};}
+}
+// Only a candidate image orientation, based on self-reported stationary samples.
+// No automatic mapping or independent accuracy claim.
+function suggestDirectionMapping(records,calibrationId){
+ if(!Array.isArray(records)||!Number.isSafeInteger(calibrationId)||calibrationId<=0)return 0;
+ const dominant=target=>{
+  const r=records.findLast(x=>x.target===target&&x.calibrationId===calibrationId);
+  if(!r||r.status!=='completed'||r.observedMs!==3000)return null;
+  const d=r.durationsMs||{},total=Object.values(d).reduce((a,b)=>a+b,0);
+  if(total!==3000||Object.values(d).some(x=>!Number.isFinite(x)||x<0))return null;
+  return d.left>=2400?'left':d.right>=2400?'right':null;
+ };
+ const l=dominant('left'),r=dominant('right');
+ return !l||!r||l===r?0:l==='left'?1:-1;
+}
 class ObservationMetrics {
- constructor(){this.frames=0;this.reasons={};this.observations={};this.durationMs={};this.reasonDurationMs={};this.calibratedMs=0;this.calibratedUnknownMs=0;this.uncalibratedMs=0;this.interruptions={};this.unobservedGapMs=0;this.last=null;this.previous=null;}
- record(t,obs,reason,calibrated=false){
+ constructor(){this.frames=0;this.reasons={};this.observations={};this.durationMs={};this.reasonDurationMs={};this.qualityDetails={};this.detailDurationMs={};this.calibratedMs=0;this.calibratedUnknownMs=0;this.uncalibratedMs=0;this.interruptions={};this.unobservedGapMs=0;this.last=null;this.previous=null;}
+ record(t,obs,reason,calibrated=false,detail=reason){
   if(!Number.isFinite(t)||t<0||(this.last!==null&&t<=this.last))return false;
-  this.frames++;this.reasons[reason]=(this.reasons[reason]||0)+1;this.observations[obs]=(this.observations[obs]||0)+1;
-  if(this.last!==null){const dt=t-this.last;if(dt>DEFAULTS.maxGapMs||this.previous===null)this.unobservedGapMs+=dt;else{const p=this.previous;this.durationMs[p.obs]=(this.durationMs[p.obs]||0)+dt;this.reasonDurationMs[p.reason]=(this.reasonDurationMs[p.reason]||0)+dt;if(p.calibrated){this.calibratedMs+=dt;if(p.obs==='unknown')this.calibratedUnknownMs+=dt;}else this.uncalibratedMs+=dt;}}
-  this.last=t;this.previous={obs,reason,calibrated:calibrated===true};return true;
+  this.frames++;this.reasons[reason]=(this.reasons[reason]||0)+1;this.observations[obs]=(this.observations[obs]||0)+1;this.qualityDetails[detail]=(this.qualityDetails[detail]||0)+1;
+  if(this.last!==null){const dt=t-this.last;if(dt>DEFAULTS.maxGapMs||this.previous===null)this.unobservedGapMs+=dt;else{const p=this.previous;this.durationMs[p.obs]=(this.durationMs[p.obs]||0)+dt;this.reasonDurationMs[p.reason]=(this.reasonDurationMs[p.reason]||0)+dt;this.detailDurationMs[p.detail]=(this.detailDurationMs[p.detail]||0)+dt;if(p.calibrated){this.calibratedMs+=dt;if(p.obs==='unknown')this.calibratedUnknownMs+=dt;}else this.uncalibratedMs+=dt;}}
+  this.last=t;this.previous={obs,reason,detail,calibrated:calibrated===true};return true;
  }
  interrupt(reason='unspecified'){this.previous=null;this.note(reason);}
  note(reason='unspecified'){this.interruptions[reason]=(this.interruptions[reason]||0)+1;}
- snapshot(){return {frames:this.frames,reasons:{...this.reasons},observations:{...this.observations},durationMs:{...this.durationMs},reasonDurationMs:{...this.reasonDurationMs},calibratedMs:this.calibratedMs,calibratedUnknownMs:this.calibratedUnknownMs,calibratedUnknownFraction:this.calibratedMs?this.calibratedUnknownMs/this.calibratedMs:null,uncalibratedMs:this.uncalibratedMs,interruptions:{...this.interruptions},unobservedGapMs:this.unobservedGapMs,clock:'effective video presentation time',groundTruth:false};}
+ snapshot(){return {frames:this.frames,reasons:{...this.reasons},observations:{...this.observations},durationMs:{...this.durationMs},reasonDurationMs:{...this.reasonDurationMs},qualityDetails:{...this.qualityDetails},detailDurationMs:{...this.detailDurationMs},calibratedMs:this.calibratedMs,calibratedUnknownMs:this.calibratedUnknownMs,calibratedUnknownFraction:this.calibratedMs?this.calibratedUnknownMs/this.calibratedMs:null,uncalibratedMs:this.uncalibratedMs,interruptions:{...this.interruptions},unobservedGapMs:this.unobservedGapMs,clock:'effective video presentation time',groundTruth:false};}
 }
 
 
@@ -312,5 +386,5 @@ const scenarios=[
  {name:'Deceleration cannot relax ongoing distraction',steps:[['away',1000,130],['away',600,30]],expect:'DISTRACTED'},
  {name:'Missing speed: strict fallback',steps:[['away',1600,null]],expect:'DISTRACTED'}
 ];
-const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,observationReason,ObservationMetrics,processingFresh,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
+const api={Engine,DEFAULTS,SPEED_POINTS,speedPolicy,selectDriverFace,hasSpatialFace,spatialSignature,spatiallyConsistent,inferenceInputSize,features,calibrate,CalibrationWindow,classify,directionalProxy,observationReason,observationDetail,GuidedObservationTrial,suggestDirectionMapping,ObservationMetrics,processingFresh,PipelineMetrics,FaceContinuity,scenarios};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.DMS=api;
 })(globalThis);

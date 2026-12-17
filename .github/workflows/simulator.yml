@@ -1,0 +1,37 @@
+name: Simulator verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  deterministic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check src/simulator_ui.js
+      - run: node --check src/simulator_supervision.js
+      - run: node --check src/simulator_vehicle.js
+      - run: bash Launch_DMS.command --check
+      - run: node --test tests/simulator_core.test.cjs tests/simulator_supervision.test.cjs
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/simulator_browser_test.py
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator-warning-preview
+          path: artifacts/simulator-*.png
+          if-no-files-found: warn

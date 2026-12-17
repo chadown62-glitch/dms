@@ -293,5 +293,26 @@ with sync_playwright() as p:
     frames(3200,3200);expect(state).to_have_text('FORWARD')
     page.locator('#stop').click()
     print('PASS: stale inference rejected; warning retained; pending calibration restarts')
+    start();frames(0,100);page.locator('#calibrate').click();frames(200,2200)
+    expect(state).to_have_text('FORWARD')
+    page.locator('#guidedObservation summary').click()
+    expect(page.locator('#trialStart')).to_be_enabled()
+    page.locator('#trialTarget').select_option('forward')
+    page.locator('#trialStart').click()
+    frames(2300,6300)
+    expect(page.locator('#trialResults')).to_contain_text('forward · completed')
+    data=export_report()
+    assert data['guidedObservation']['groundTruth'] is False
+    r=data['guidedObservation']['records'][0]
+    assert r['observedMs']==3000 and r['durationsMs']=={'forward':3000},r
+    assert data['observationMetrics']['detailDurationMs']['forward']>0
+    page.locator('#trialTarget').select_option('left')
+    page.locator('#trialStart').click();frames(6400,6500)
+    page.evaluate('window.testWall+=600')
+    expect(state).to_have_text('FAULT',timeout=2000)
+    expect(page.locator('#trialResults')).to_contain_text('aborted')
+    expect(page.locator('#trialStart')).to_be_disabled()
+    page.locator('#stop').click()
+    print('PASS: guided self-reported sample uses fresh calibrated frames, exports duration, aborts on stall')
     assert not errors,errors;print('PASS: no uncaught application errors during injected vision faults')
     browser.close()

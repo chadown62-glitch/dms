@@ -5,13 +5,13 @@ const fs=require('node:fs');
 const {Engine}=require('../src/core.js');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../src/app.js'),'utf8');
 function harness(){
- const showSource=source.split('\n').find(l=>l.startsWith('function show(r)'));
+ const showSource=source.split('\n').find(l=>l.startsWith('function show(r,'));
  const setTextSource=source.split('\n').find(l=>l.startsWith('function setText('));
  assert.ok(showSource&&setTextSource);
  const elements=new Map(),$=id=>{if(!elements.has(id))elements.set(id,{dataset:{},replaceChildren(){}});return elements.get(id)};
  const document={createElement:()=>({})};
- const runtime=new Function('$','document',`let mode='manual',prevState='',log=[];${setTextSource};${showSource};return {show,events:()=>log.slice().reverse(),setMode:m=>mode=m};`)($,document);
- return {...runtime,$};
+ const bridge=[];const runtime=new Function('$','document','simulatorPublish',`let mode='manual',prevState='',log=[];${setTextSource};${showSource};return {show,events:()=>log.slice().reverse(),setMode:m=>mode=m};`)($,document,(zone,r)=>bridge.push([zone,r.state]));
+ return {...runtime,$,bridge};
 }
 test('same state and speed but changed reason creates an event',()=>{
  const h=harness(),engine=new Engine();
@@ -22,6 +22,7 @@ test('same state and speed but changed reason creates an event',()=>{
  assert.equal(h.events().length,2);
  assert.equal(h.events()[1].reason,'Injected ambiguous geometry');
  assert.equal(h.$('reason').textContent,'Injected ambiguous geometry');
+ assert.deepEqual(h.bridge,[['unknown','UNKNOWN'],['unknown','UNKNOWN'],['unknown','UNKNOWN']]);
 });
 test('timer snapshots agree with engine and UI; unchanged timer alone is not a transition',()=>{
  const h=harness(),e=new Engine();let r;
@@ -40,4 +41,14 @@ test('source changes retained, bounded export contains no raw frame fields',()=>
  for(let i=0;i<120;i++)h.show({...r,reason:'test reason '+i});
  assert.equal(h.events().length,100);
  for(const x of h.events())assert.deepEqual(Object.keys(x).sort(),['activeWarning','awayMs','closureMs','criticalMs','cumulativeLimitMs','cumulativeMs','mode','potentialMs','reason','speedKmh','speedSource','speedStatus','state','time','warningMs'].sort());
+});
+
+test('frame-owned bridge publishing renders UNKNOWN without a duplicate message',()=>{
+ const h=harness(),engine=new Engine();
+ const r=engine.step('unknown',0,null);
+ h.show(r,false);
+ assert.equal(h.$('state').textContent,'UNKNOWN');
+ assert.deepEqual(h.bridge,[]);
+ h.show(engine.fail('Stream stopped','FAULT'));
+ assert.deepEqual(h.bridge,[['unknown','FAULT']]);
 });
