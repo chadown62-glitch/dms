@@ -79,7 +79,7 @@ with sync_playwright() as p:
     page.keyboard.down("ArrowUp")
     page.clock.run_for(1000)
     page.keyboard.up("ArrowUp")
-    assert int(page.locator("#speed").inner_text().split()[0])>50
+    assert int(page.locator("#speed").inner_text().split()[0].replace(",",""))>50
     page.keyboard.press("Escape")
     expect(page.locator("#status")).to_contain_text("Paused")
     with page.expect_download() as download:
