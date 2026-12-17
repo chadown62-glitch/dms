@@ -46,7 +46,7 @@ class DrivingSimulator {
   const engineForce=34*GEAR_ACCELERATION[this.gear-1]*torqueFactor(Math.min(rpm,REDLINE_RPM))*powerFade*this.throttle;
   const aerodynamicDrag=AERO_DRAG*oldSpeed*oldSpeed;
   const shifting=this.shiftRemainingMs>0;
-  const netAcceleration=shifting?0:engineForce-aerodynamicDrag-(brake?BRAKE_DECELERATION_KMH_S:0);
+  const netAcceleration=(shifting?0:engineForce)-aerodynamicDrag-(brake?BRAKE_DECELERATION_KMH_S:0);
   this.speed=Math.max(0,oldSpeed+netAcceleration*dt/1000);
   this.shiftRemainingMs=Math.max(0,this.shiftRemainingMs-dt);
   this.engineRpm=engineRpm(this.speed,this.gear);
